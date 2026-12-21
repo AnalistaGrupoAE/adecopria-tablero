@@ -133,6 +133,7 @@
   .btn-ghost.big{height:54px;border-radius:14px;padding:0 18px;display:inline-flex;align-items:center;gap:8px}
   .btn-ghost.big svg{width:18px;height:18px}
   .toolbar .seg button{padding:8px 14px;font-size:13px}
+  .sortby{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sortby>span{font-size:13px;color:var(--muted);font-weight:600}
 
   /* tarjetas de institución */
   .inst-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
@@ -545,7 +546,7 @@
       <div class="toolbar">
         <div class="bigsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           <input type="search" id="qInst" placeholder="Buscar institución por nombre o NIT" aria-label="Buscar institución"></div>
-        <div class="seg" id="instSeg"><button data-k="tot" class="on" type="button">Más inscritos</button><button data-k="pct" type="button">Mayor tasa</button><button data-k="pend" type="button">Más no certificados</button><button data-k="k" type="button">Nombre</button></div>
+        <div class="sortby"><span>Ordenar por:</span><div class="seg" id="instSeg"><button data-k="tot" class="on" type="button">Inscritos</button><button data-k="pct" type="button">% certificados</button><button data-k="pend" type="button">No certificados</button><button data-k="k" type="button">Nombre</button></div></div>
       </div>
       <div class="grid">
         <div class="card s7">
