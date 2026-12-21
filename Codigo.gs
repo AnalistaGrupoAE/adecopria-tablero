@@ -12,6 +12,7 @@
  */
 
 const HOJA_UNIVERSO = 'CERTIFICADOS AFILIADOS';
+const HOJA_GENERAL = 'PROYECTO GENERAL';
 
 // Las credenciales se leen de Propiedades del script (Configuración del
 // proyecto > Propiedades del script): TABLERO_USUARIO y TABLERO_CLAVE.
@@ -40,13 +41,16 @@ function doPost(e) {
     return json_({ ok: false, error: 'Usuario o clave incorrectos' });
   }
 
-  const sh = SpreadsheetApp.getActive().getSheetByName(HOJA_UNIVERSO);
-  if (!sh) return json_({ ok: false, error: 'No existe la pestaña ' + HOJA_UNIVERSO });
+  const ss = SpreadsheetApp.getActive();
+  const nombreHoja = body.informe === 'general' ? HOJA_GENERAL : HOJA_UNIVERSO;
+  const sh = ss.getSheetByName(nombreHoja);
+  if (!sh) return json_({ ok: false, error: 'No existe la pestaña ' + nombreHoja });
 
   // Certificado en PDF: solo se entregan archivos que estén en la columna LINK DRIVE de la hoja
   if (body.accion === 'pdf') {
     const id = String(body.id || '').replace(/[^\w-]/g, '');
-    const links = sh.getDataRange().getDisplayValues().map(r => r.join(' ')).join('\n');
+    const links = [HOJA_UNIVERSO, HOJA_GENERAL].map(n => ss.getSheetByName(n)).filter(Boolean)
+      .map(h => h.getDataRange().getDisplayValues().map(r => r.join(' ')).join('\n')).join('\n');
     if (!id || links.indexOf('/d/' + id) < 0) return json_({ ok: false, error: 'Certificado no encontrado en la hoja' });
     try {
       const blob = DriveApp.getFileById(id).getBlob();
@@ -63,6 +67,7 @@ function doPost(e) {
   return json_({
     ok: true,
     generado: Utilities.formatDate(new Date(), 'America/Bogota', 'yyyy-MM-dd HH:mm'),
+    informe: body.informe === 'general' ? 'general' : 'afiliados',
     encabezados: encabezados,
     filas: filas
   });
