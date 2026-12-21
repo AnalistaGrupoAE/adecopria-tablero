@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#032b7a">
 <meta name="robots" content="noindex, nofollow">
 <title>Tablero Afiliados PFCE 2026 · ADECOPRIA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,6 +106,90 @@
   .map-legend{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11.5px;color:var(--muted)}
   .map-legend .bar{width:160px;height:8px;border-radius:4px;margin:5px 0 3px}
   .map-legend .ends{display:flex;justify-content:space-between}
+
+  /* pestañas */
+  .tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(3,43,122,.04)}
+  .tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .tabs button{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;padding:15px 18px 13px;font-weight:600;font-size:14.5px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+  .tabs button svg{width:18px;height:18px}
+  .tabs button:hover{color:var(--navy)}
+  .tabs button.on{color:var(--navy);border-bottom-color:var(--sena)}
+  .tabs .cnt{background:#eef2f8;color:var(--navy);border-radius:999px;padding:2px 8px;font-size:12px}
+  .tabs button.on .cnt{background:var(--navy);color:#fff}
+  .view{animation:fadein .35s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .bigsearch{flex:1 1 420px;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;height:54px;transition:border-color .2s,box-shadow .2s}
+  .bigsearch:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,72,168,.1)}
+  .bigsearch svg{width:22px;height:22px;color:var(--muted);flex:none}
+  .bigsearch input{border:0;outline:0;font-size:16px;flex:1;min-width:0;background:transparent;color:var(--ink);height:100%}
+  .btn-ghost.big{height:54px;border-radius:14px;padding:0 18px;display:inline-flex;align-items:center;gap:8px}
+  .btn-ghost.big svg{width:18px;height:18px}
+  .toolbar .seg button{padding:8px 14px;font-size:13px}
+
+  /* tarjetas de institución */
+  .inst-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+  .icard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;text-align:left;font:inherit;color:inherit}
+  .icard:hover{border-color:var(--blue);box-shadow:0 10px 28px -14px rgba(3,43,122,.35);transform:translateY(-2px)}
+  .icard .top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .icard .nm{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:16px;color:var(--navy);line-height:1.2}
+  .icard .meta{font-size:12px;color:var(--muted);margin-top:3px}
+  .icard .ring2{width:58px;height:58px;flex:none}
+  .icard .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .icard .nums div{background:#f6f8fb;border-radius:10px;padding:7px 9px}
+  .icard .nums b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:19px}
+  .icard .nums span{font-size:11.5px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{font-size:11.5px;border-radius:999px;padding:3px 8px;background:#eef2f8;color:var(--navy);font-weight:600}
+  .chip i{font-style:normal;font-weight:500;color:var(--muted)}
+  mark{background:#fff3c4;color:inherit;border-radius:3px;padding:0 1px}
+
+  /* detalle de institución */
+  dialog#instDlg{border:0;border-radius:18px;padding:0;width:min(1100px,96vw);max-height:92vh;box-shadow:0 30px 80px rgba(3,43,122,.35)}
+  dialog#instDlg::backdrop{background:rgba(3,20,60,.5);backdrop-filter:blur(2px)}
+  .idlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2;flex-wrap:wrap}
+  .idlg-head h3{margin:0;font-family:"Bricolage Grotesque",sans-serif;color:var(--navy);font-size:22px}
+  .idlg-body{padding:16px 20px 22px}
+  .idlg-body h4{margin:18px 0 8px;color:var(--navy);font-size:14px}
+  .ikpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .ikpis div{border:1.5px solid var(--kc,var(--line));border-radius:12px;padding:10px 12px}
+  .ikpis b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:24px;color:var(--kv,var(--ink))}
+  .ikpis span{font-size:12px;color:var(--muted)}
+  .iaf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .iaf > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px}
+  .iaf b{color:var(--navy)}
+  .iaf .bar2{height:6px;border-radius:3px;background:var(--pend-soft);margin-top:6px;overflow:hidden}
+  .iaf .bar2 span{display:block;height:100%;background:var(--cert)}
+
+  /* base de datos */
+  .tbl-wrap.base{max-height:none;border-radius:14px 14px 0 0}
+  #tPer th.sort:after{content:"";display:inline-block;width:0;height:0;margin-left:5px;vertical-align:2px;border:4px solid transparent}
+  #tPer th.sort.asc:after{border-bottom-color:var(--navy);border-top:0}
+  #tPer th.sort.desc:after{border-top-color:var(--navy);border-bottom:0}
+  #tPer tbody tr:nth-child(even) td{background:#fafbfd}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .pager .pg{display:flex;gap:6px;align-items:center}
+  .pager button{border:1px solid var(--line);background:#fff;border-radius:8px;min-width:36px;height:34px;padding:0 10px;cursor:pointer;color:var(--navy);font-weight:600}
+  .pager button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .pager button:disabled{opacity:.4;cursor:default}
+  .pager select{border:1px solid var(--line);border-radius:8px;height:34px;padding:0 8px}
+
+  /* mosaico de municipios */
+  .treemap{position:relative;width:100%;height:380px;border-radius:12px;overflow:hidden;background:#eef1f5}
+  .tm{position:absolute;box-sizing:border-box;border:2px solid #fff;border-radius:8px;padding:7px 9px;overflow:hidden;cursor:pointer;transition:filter .2s,transform .2s;display:flex;flex-direction:column;justify-content:space-between}
+  .tm:hover{filter:brightness(1.06);z-index:2}
+  .tm .t{font-weight:700;font-size:13px;line-height:1.15}
+  .tm .v{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:20px;line-height:1}
+  .tm .s{font-size:11px;opacity:.9}
+  .tm.sm .v{font-size:14px}.tm.sm .s{display:none}.tm.xs .t,.tm.xs .s{display:none}.tm.xs .v{font-size:12px}
+
+  @media (max-width:760px){
+    .bigsearch{flex-basis:100%;height:50px}.btn-ghost.big{height:46px;flex:1}
+    .ikpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tabs button{padding:13px 10px 11px;font-size:13.5px;flex:1;justify-content:center}.tabs .lg{display:none}
+    .treemap{height:420px}
+  }
   /* instituciones */
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:#f7f9fb}
   .seg button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted);cursor:pointer}
@@ -174,6 +259,45 @@
     .act span{display:none}
     .kpi{min-height:0;grid-column:span 6;padding:12px 14px}.kpi .ico{display:none}.kpi .ring{width:52px;height:52px}.kpi.t,.kpi:first-child{grid-column:span 12}.kpi .hint{font-size:11px}
     .grid{gap:12px}
+  }
+
+  @media (max-width:760px){
+    #tPer,#iPer{min-width:0}
+    #tPer thead,#iPer thead{display:none}
+    #tPer tbody tr,#iPer tbody tr{display:block;border:1px solid var(--line);border-radius:14px;margin:10px;padding:10px 14px;background:#fff!important}
+    #iPer tbody tr{margin:10px 0}
+    #tPer td,#iPer td{display:flex;justify-content:space-between;align-items:center;gap:14px;border:0;padding:5px 0;text-align:right;background:transparent!important;max-width:none!important;white-space:normal!important;overflow-wrap:anywhere}
+    #tPer td::before,#iPer td::before{content:attr(data-l);color:var(--muted);font-size:12px;text-align:left;flex:none}
+    #tPer td:last-child,#iPer td:last-child{display:block;padding-top:9px;margin-top:4px;border-top:1px dashed var(--line)}
+    #tPer td:last-child::before,#iPer td:last-child::before{display:none}
+    #tPer .acts,#iPer .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    #tPer .act,#iPer .act{justify-content:center;padding:10px 8px;font-size:13px;white-space:normal;text-align:center}
+    #tPer .act span,#iPer .act span{display:inline}
+    .tbl-wrap.base{border-radius:14px}
+    .pager{justify-content:center;text-align:center}
+    .inst-grid{grid-template-columns:1fr}
+    dialog#instDlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
+    .idlg-head h3{font-size:18px}
+    .ikpis b{font-size:20px}
+    dialog#viewer{--vw:96vw;border-radius:12px}
+    .vbar .act span{display:inline}
+    main.wrap{padding-top:14px}
+    .card{padding:14px}
+    .card h2{font-size:16px}
+    .map-wrap{height:min(78vw,420px)}
+  }
+  @media (max-width:380px){ #tPer .acts,#iPer .acts{grid-template-columns:1fr} .tabs .cnt{display:none} .band h1{font-size:20px} }
+  @supports (padding:max(0px)){ .wrap{padding-left:max(clamp(12px,2.6vw,36px),env(safe-area-inset-left));padding-right:max(clamp(12px,2.6vw,36px),env(safe-area-inset-right))} footer.foot .wrap{padding-bottom:max(8px,env(safe-area-inset-bottom))} }
+
+  .ftoggle{display:none}
+  @media (max-width:760px){
+    .ftoggle{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+    .ftoggle svg{width:16px;height:16px}
+    .ftoggle span:not(:empty){background:var(--pend);color:#2a1a00;border-radius:999px;padding:1px 8px;font-size:12px}
+    .band .filters{display:none}
+    .band.open .filters{display:grid}
+    .band .wrap{padding-top:16px;padding-bottom:18px}
+    .kpi .lbl{font-size:12px}.kpi .val{font-size:26px}
   }
   .btn{border:0;cursor:pointer;color:#fff;border-radius:8px}
   @property --pct{syntax:"<percentage>";inherits:true;initial-value:0%}
@@ -275,7 +399,8 @@
       <h1>Inscritos y certificados de AF1 a AF7</h1>
       <div class="conv">CONVENIO CO1.PCCNTR.10056264 · ADECOPRIA</div>
     </div>
-    <div class="filters">
+    <button class="ftoggle" id="ftoggle" type="button" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>Filtros <span id="fcount"></span></button>
+    <div class="filters" id="filters">
       <label>Acción de formación<select id="fAF"><option value="">Todas</option></select></label>
       <label>Modalidad<select id="fMod"><option value="">Todas</option><option>Virtual</option><option>Presencial</option><option>Híbrida</option></select></label>
       <label>Departamento<select id="fDep"><option value="">Todos</option></select></label>
@@ -284,6 +409,12 @@
       <button class="reset" id="reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Limpiar filtros</button>
     </div>
   </div></section>
+
+  <nav class="tabs" id="tabs" aria-label="Vistas del tablero"><div class="wrap">
+    <button type="button" data-v="resumen" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Resumen<span class="lg"> gráfico</span></button>
+    <button type="button" data-v="inst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01"/></svg>Instituciones <span class="cnt" id="tabInstN"></span></button>
+    <button type="button" data-v="base"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>Base<span class="lg"> de datos</span> <span class="cnt" id="tabBaseN"></span></button>
+  </div></nav>
 
   <main class="wrap">
     <div class="grid">
@@ -294,6 +425,7 @@
         <svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="bg" cx="40" cy="40" r="32"/><circle class="fg" id="kRing" cx="40" cy="40" r="32" stroke-dasharray="201.06" stroke-dashoffset="201.06"/></svg></div>
     </div>
 
+    <section class="view" id="v-resumen">
     <div class="grid">
       <div class="card s4">
         <h2>Panorama general</h2><p class="sub">Cómo se reparten los inscritos de las instituciones afiliadas.</p>
@@ -335,42 +467,58 @@
         <p class="muted" style="margin:8px 0 0">Límites: DANE, Marco Geoestadístico Nacional.</p>
       </div>
       <div class="card s4">
-        <div class="head"><div><h2>Por departamento</h2><p class="sub">Clic en una barra para filtrar.</p></div></div>
-        <div class="chart" id="wDep"><canvas id="cDep"></canvas></div>
+        <div class="head"><div><h2>Por departamento</h2><p class="sub">Clic en un sector o en una fila para filtrar.</p></div></div>
+        <div class="chart" style="height:210px"><canvas id="cDep"></canvas></div>
         <div class="tbl-wrap" style="max-height:none;margin-top:12px"><table id="tDep"></table></div>
       </div>
     </div>
 
     <div class="grid">
       <div class="card s12">
-        <div class="head"><div><h2>Municipios con más inscritos</h2><p class="sub">Los 12 municipios con más participantes. Clic en una barra para filtrar por su departamento.</p></div>
-          <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span></div></div>
-        <div class="chart" id="wMun"><canvas id="cMun"></canvas></div>
+        <div class="head"><div><h2>Municipios</h2><p class="sub">El tamaño de cada bloque es la cantidad de inscritos; el color, el porcentaje de certificados. Clic para filtrar por su departamento.</p></div>
+          <div class="scale" style="margin:0;min-width:220px"><span>0%</span><span class="g"></span><span>100% certificados</span></div></div>
+        <div class="treemap" id="treemap"></div>
       </div>
     </div>
+    </section>
 
-    <div class="grid">
-      <div class="card s12">
-        <div class="head"><div><h2>Instituciones afiliadas</h2><p class="sub">Clic en una institución para ver solo sus datos.</p></div>
-          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-            <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span></div>
-            <div class="seg" id="instSeg"><button data-k="tot" class="on" type="button">Más inscritos</button><button data-k="pct" type="button">Mayor tasa</button><button data-k="k" type="button">Nombre</button></div>
-          </div></div>
-        <div class="inst-list" id="instList"></div>
-        <button class="more" id="instMore" type="button"></button>
+    <section class="view hidden" id="v-inst">
+      <div class="toolbar">
+        <div class="bigsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="search" id="qInst" placeholder="Buscar institución por nombre o NIT" aria-label="Buscar institución"></div>
+        <div class="seg" id="instSeg"><button data-k="tot" class="on" type="button">Más inscritos</button><button data-k="pct" type="button">Mayor tasa</button><button data-k="pend" type="button">Más pendientes</button><button data-k="k" type="button">Nombre</button></div>
       </div>
-    </div>
+      <p class="muted" id="instCount" style="margin:0 0 12px"></p>
+      <div class="inst-grid" id="instGrid"></div>
+    </section>
 
-    <div class="grid">
-      <div class="card s12">
-        <div class="head"><div><h2>Participantes <span class="muted" id="cntP"></span></h2><p class="sub">Previsualiza o descarga el certificado de cada persona.</p></div>
-          <div class="search"><input type="search" id="q" placeholder="Buscar nombre, cédula o correo" aria-label="Buscar participante"><button class="btn-ghost" id="csv" type="button">Descargar CSV</button></div></div>
-        <div class="tbl-wrap"><table id="tPer"></table></div>
+    <section class="view hidden" id="v-base">
+      <div class="toolbar">
+        <div class="bigsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="search" id="q" placeholder="Buscar por nombre, cédula, correo, institución o municipio" aria-label="Buscar participante"></div>
+        <button class="btn-ghost big" id="csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Descargar CSV</button>
       </div>
-    </div>
+      <div class="card" style="padding:0">
+        <div class="tbl-wrap base"><table id="tPer"></table></div>
+        <div class="pager" id="pager"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="foot"><div class="wrap"><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><div class="src">Informe de Grupo AE para ADECOPRIA · Convenio CO1.PCCNTR.10056264 · Fuente: cargue SEP y certificados SEP</div><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></div></footer>
+
+
+  <dialog id="instDlg" aria-label="Detalle de la institución">
+    <div class="idlg-head"><div><h3 id="iTitle"></h3><div class="muted" id="iSub"></div></div>
+      <div style="display:flex;gap:8px;align-items:center"><button class="btn-ghost" id="iToBase" type="button">Ver en base de datos</button><button class="x" id="iClose" type="button" aria-label="Cerrar">×</button></div></div>
+    <div class="idlg-body">
+      <div class="ikpis" id="iKpis"></div>
+      <h4>Por acción de formación</h4>
+      <div class="iaf" id="iAF"></div>
+      <h4>Participantes</h4>
+      <div class="tbl-wrap" style="max-height:none"><table id="iPer"></table></div>
+    </div>
+  </dialog>
 
   <dialog id="viewer" aria-label="Certificado">
     <div class="vbar"><div class="vt" id="vTitle"></div>
@@ -456,7 +604,7 @@ $('loginForm').addEventListener('submit', async ev => {
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
-let instSort = 'tot', instAll = false, perSort = null, charts = {};
+let instSort = 'tot', charts = {};
 const ICON_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
 const driveId = u => (String(u).match(/\/d\/([\w-]{20,})/)||String(u).match(/[?&]id=([\w-]{20,})/)||[])[1] || '';
@@ -486,13 +634,11 @@ function iniciar(res){
   $('fInst').innerHTML = '<option value="">Todas</option>' + insts.map(a=>`<option>${esc(a)}</option>`).join('');
   $('login').classList.add('hidden'); $('app').classList.remove('hidden'); window._flowStop();
   render();
+  const hv = location.hash.slice(1); if (['inst','base','resumen'].includes(hv)) verVista(hv, false);
 }
 
 ['fAF','fMod','fDep','fInst','fEst'].forEach(id => $(id).addEventListener('change', render));
-$('q').addEventListener('input', renderPersonas);
-$('reset').onclick = () => { ['fAF','fMod','fDep','fInst','fEst','q'].forEach(id=>$(id).value=''); render(); };
-$('instSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; instSort = b.dataset.k; [...$('instSeg').children].forEach(x=>x.classList.toggle('on', x===b)); renderInst(filtrados()); });
-$('instMore').onclick = () => { instAll = !instAll; renderInst(filtrados()); };
+$('reset').onclick = () => { ['fAF','fMod','fDep','fInst','fEst','q','qInst'].forEach(id=>$(id).value=''); PAGE = 1; render(); };
 
 const filtrados = () => DATA.filter(x => (!$('fAF').value || x.af===$('fAF').value) && (!$('fMod').value || x.mod===$('fMod').value) && (!$('fDep').value || x.dep===$('fDep').value) && (!$('fInst').value || x.inst===$('fInst').value) && (!$('fEst').value || x.est===$('fEst').value));
 const esCert = x => x.est === 'CERTIFICADO';
@@ -553,7 +699,9 @@ function render(){
       layout:{padding:{top:8}},
       plugins:{tooltip:{callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.dataset.yAxisID==='y2'?String(ctx.raw).replace('.',',')+'%':fmt(ctx.raw)}`}}}}});
 
-  renderGeo(rows); renderMap(rows); renderHeat(rows); renderInst(rows); renderPersonas();
+  renderGeo(rows); renderMap(rows); renderHeat(rows);
+  $('tabInstN').textContent = fmt(new Set(rows.map(x=>x.inst)).size); $('tabBaseN').textContent = fmt(rows.length);
+  PAGE = 1; renderVista(); contarFiltros();
 }
 
 
@@ -566,17 +714,6 @@ function hbar(id, wrap, items, onClick){
     options:{indexAxis:'y', interaction:{mode:'index',intersect:false}, scales:{x:{stacked:true,grid:{color:'#eef1f5'}}, y:{stacked:true,grid:{display:false},ticks:{autoSkip:false}}},
       onClick:(e,els)=>{ if(els.length && onClick) onClick(items[els[0].index]); },
       plugins:{tooltip:{callbacks:{footer:its=>{const o=items[its[0].dataIndex]; return `Total ${fmt(o.tot)} · ${pctTxt(o.pct)} certificados`;}}}}}});
-}
-function renderGeo(rows){
-  const dep = agrupar(rows,'dep').sort((a,b)=>b.tot-a.tot);
-  hbar('cDep','wDep', dep, o => { $('fDep').value = o.k; render(); });
-  const nm = {}; rows.forEach(x=>{ (nm[x.dep]=nm[x.dep]||new Set()).add(x.mun); });
-  $('tDep').innerHTML = '<thead><tr><th>Departamento</th><th class="n">Municipios</th><th class="n">Inscritos</th><th class="n">% cert.</th></tr></thead><tbody>' +
-    dep.map(o=>`<tr class="click" data-dep="${esc(o.k)}"><td>${esc(tcase(o.k))}</td><td class="n">${fmt(nm[o.k]?nm[o.k].size:0)}</td><td class="n">${fmt(o.tot)}</td><td class="n">${pctTxt(o.pct)}</td></tr>`).join('') + '</tbody>';
-  $('tDep').querySelectorAll('tr.click').forEach(el=>el.onclick=()=>{ $('fDep').value = el.dataset.dep; render(); });
-  const munDep = {}; rows.forEach(x=>munDep[x.mun]=x.dep);
-  const mun = agrupar(rows,'mun').sort((a,b)=>b.tot-a.tot).slice(0,12);
-  hbar('cMun','wMun', mun, o => { $('fDep').value = munDep[o.k] || ''; render(); });
 }
 
 
@@ -660,36 +797,139 @@ function renderHeat(rows){
   el.innerHTML = afs.length ? html : '<div class="muted">Sin datos</div>';
 }
 
-function renderInst(rows){
-  let g = agrupar(rows,'inst');
-  g.sort(instSort==='k' ? (a,b)=>a.k.localeCompare(b.k,'es') : instSort==='pct' ? (a,b)=>(b.pct-a.pct)||(b.tot-a.tot) : (a,b)=>(b.tot-a.tot)||(b.pct-a.pct));
-  const LIM = 16, show = instAll ? g : g.slice(0, LIM), max = Math.max(1, ...g.map(o=>o.tot));
-  $('instList').innerHTML = show.map(o => `<div class="irow" data-inst="${esc(o.k)}" title="${esc(o.k)} · NIT ${esc(o.nit)}">
-      <div class="iname">${esc(o.k)}</div>
-      <div class="ibar" style="width:${Math.max(6,o.tot/max*100).toFixed(1)}%"><span class="c" style="width:0" data-w="${(o.pct*100).toFixed(1)}%"></span><span class="p" style="width:0" data-w="${(100-o.pct*100).toFixed(1)}%"></span></div>
-      <div class="inum"><b>${fmt(o.c)}</b> / ${fmt(o.tot)} · ${Math.round(o.pct*100)}%</div></div>`).join('') || '<div class="muted">Sin datos</div>';
-  requestAnimationFrame(()=>requestAnimationFrame(()=>$('instList').querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w)));
-  $('instList').querySelectorAll('.irow').forEach(el => el.onclick = () => { $('fInst').value = el.dataset.inst; render(); window.scrollTo({top:0,behavior:'smooth'}); });
-  $('instMore').classList.toggle('hidden', g.length <= LIM);
-  $('instMore').textContent = instAll ? 'Ver menos' : `Ver las ${g.length} instituciones`;
-}
 
+
+$('ftoggle').onclick = () => { const b = document.querySelector('.band'); const o = b.classList.toggle('open'); $('ftoggle').setAttribute('aria-expanded', o); };
+function contarFiltros(){ const n = ['fAF','fMod','fDep','fInst','fEst'].filter(id=>$(id).value).length; $('fcount').textContent = n ? n : ''; }
+// ---------- Vistas ----------
+let VISTA = 'resumen';
+function verVista(v, push=true){
+  VISTA = v; ['resumen','inst','base'].forEach(k => $('v-'+k).classList.toggle('hidden', k!==v));
+  [...$('tabs').querySelectorAll('button')].forEach(b => b.classList.toggle('on', b.dataset.v===v));
+  if (push){ history.replaceState(null,'','#'+v); const t = $('tabs'); if (t.getBoundingClientRect().top < 0 || window.scrollY > t.offsetTop) window.scrollTo({top:t.offsetTop, behavior:'smooth'}); const on = t.querySelector('button.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'center'}); }
+  if (v==='resumen'){ Object.values(charts).forEach(c=>c.resize()); }
+  renderVista();
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) verVista(b.dataset.v); });
+function renderVista(){ const rows = filtrados();
+  if (VISTA==='inst') renderInst(rows); else if (VISTA==='base') renderPersonas(); }
+
+// ---------- Departamentos (dona) y municipios (mosaico) ----------
+const PAL = ['#032b7a','#39a935','#e9a23b','#0048a8','#1f7a5a','#7cc1ff','#b8730f','#8fd19e','#5a6b8c','#f2c879'];
+function renderGeo(rows){
+  const dep = agrupar(rows,'dep').sort((a,b)=>b.tot-a.tot);
+  chart('cDep', {type:'doughnut', data:{labels:dep.map(o=>tcase(o.k)), datasets:[{data:dep.map(o=>o.tot), backgroundColor:dep.map((o,i)=>PAL[i%PAL.length]), borderColor:'#fff', borderWidth:3, hoverOffset:6}]},
+    options:{cutout:'62%', onClick:(e,els)=>{ if(els.length){ $('fDep').value = dep[els[0].index].k; render(); } },
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>{ const o=dep[ctx.dataIndex]; return ` ${tcase(o.k)}: ${fmt(o.tot)} inscritos · ${pctTxt(o.pct)} certificados`; }}}}}});
+  const nm = {}; rows.forEach(x=>{ (nm[x.dep]=nm[x.dep]||new Set()).add(x.mun); });
+  const tot = rows.length || 1;
+  $('tDep').innerHTML = '<thead><tr><th>Departamento</th><th class="n">Municipios</th><th class="n">Inscritos</th><th class="n">% cert.</th></tr></thead><tbody>' +
+    dep.map((o,i)=>`<tr class="click" data-dep="${esc(o.k)}"><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PAL[i%PAL.length]};margin-right:7px"></i>${esc(tcase(o.k))} <span class="muted">${Math.round(o.tot/tot*100)}%</span></td><td class="n">${fmt(nm[o.k]?nm[o.k].size:0)}</td><td class="n">${fmt(o.tot)}</td><td class="n">${pctTxt(o.pct)}</td></tr>`).join('') + '</tbody>';
+  $('tDep').querySelectorAll('tr.click').forEach(el=>el.onclick=()=>{ $('fDep').value = el.dataset.dep; render(); });
+  renderTreemap(rows);
+}
+function squarify(items, x, y, w, h){ // algoritmo squarified simple
+  const out = []; let rest = items.slice(); const total = rest.reduce((a,o)=>a+o.v,0) || 1; const scale = (w*h)/total;
+  rest = rest.map(o=>({...o, a:o.v*scale}));
+  while (rest.length){
+    const horiz = w >= h, side = horiz ? h : w; let row = [], best = Infinity;
+    for (let i=0;i<rest.length;i++){ const r = rest.slice(0,i+1), s = r.reduce((a,o)=>a+o.a,0);
+      const worst = Math.max(...r.map(o=>Math.max((side*side*o.a)/(s*s), (s*s)/(side*side*o.a))));
+      if (worst <= best){ best = worst; row = r; } else break; }
+    const s = row.reduce((a,o)=>a+o.a,0), thick = s/side; let off = 0;
+    row.forEach(o=>{ const len = o.a/thick; out.push(horiz ? {...o, x, y:y+off, w:thick, h:len} : {...o, x:x+off, y, w:len, h:thick}); off += len; });
+    if (horiz){ x += thick; w -= thick; } else { y += thick; h -= thick; }
+    rest = rest.slice(row.length);
+  }
+  return out;
+}
+function renderTreemap(rows){
+  const el = $('treemap'); const W = el.clientWidth || 900, H = el.clientHeight || 380;
+  const munDep = {}; rows.forEach(x=>munDep[x.mun]=x.dep);
+  let mun = agrupar(rows,'mun').sort((a,b)=>b.tot-a.tot);
+  const TOP = 18; if (mun.length > TOP){ const rest = mun.slice(TOP); const o = {k:'OTROS MUNICIPIOS', tot:0, c:0, p:0, otros:rest.length}; rest.forEach(r=>{o.tot+=r.tot;o.c+=r.c;o.p+=r.p;}); o.pct=o.tot?o.c/o.tot:0; mun = mun.slice(0,TOP).concat([o]); }
+  const tiles = squarify(mun.map(o=>({...o, v:o.tot})), 0, 0, W, H);
+  el.innerHTML = tiles.map((t,i)=>{ const dark = t.pct > .62 || t.k==='OTROS MUNICIPIOS'; const bg = t.k==='OTROS MUNICIPIOS' ? '#5a6b8c' : heatColor(t.pct);
+    const cls = (t.w<90||t.h<56) ? ((t.w<56||t.h<34)?'xs':'sm') : '';
+    return `<div class="tm ${cls}" data-i="${i}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${bg};color:${dark?'#fff':'#14213d'}" title="${esc(tcase(t.k))}${t.otros?' ('+t.otros+')':''}: ${fmt(t.tot)} inscritos, ${fmt(t.c)} certificados (${pctTxt(t.pct)})">
+      <div class="t">${esc(tcase(t.k))}${t.otros?' ('+t.otros+')':''}</div><div><div class="v">${fmt(t.tot)}</div><div class="s">${Math.round(t.pct*100)}% certificados</div></div></div>`; }).join('') || '<div class="muted" style="padding:16px">Sin datos</div>';
+  el.querySelectorAll('.tm').forEach(d => d.onclick = () => { const t = tiles[+d.dataset.i]; if (t.k!=='OTROS MUNICIPIOS'){ $('fDep').value = munDep[t.k] || ''; render(); } });
+}
+window.addEventListener('resize', () => { clearTimeout(window._tmT); window._tmT = setTimeout(()=>{ if (DATA.length && VISTA==='resumen') renderTreemap(filtrados()); }, 200); });
+
+// ---------- Instituciones ----------
+const hl = (txt, q) => { const s = esc(txt); if (!q) return s; const i = s.toLowerCase().indexOf(q.toLowerCase()); return i<0 ? s : s.slice(0,i)+'<mark>'+s.slice(i,i+q.length)+'</mark>'+s.slice(i+q.length); };
+function ringSvg(p, size=58){ const r=23, L=2*Math.PI*r; return `<svg class="ring2" viewBox="0 0 58 58"><circle cx="29" cy="29" r="${r}" fill="none" stroke="#fbe3bd" stroke-width="7"/><circle cx="29" cy="29" r="${r}" fill="none" stroke="#1f7a5a" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${(L*(1-p)).toFixed(1)}" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032b7a" font-family="Bricolage Grotesque">${Math.round(p*100)}%</text></svg>`; }
+function renderInst(rows){
+  const q = $('qInst').value.trim();
+  let g = agrupar(rows,'inst');
+  const dep = {}, afs = {}; rows.forEach(x=>{ (dep[x.inst]=dep[x.inst]||{})[x.dep]=((dep[x.inst]||{})[x.dep]||0)+1; const a=(afs[x.inst]=afs[x.inst]||{}); a[x.af]=a[x.af]||{t:0,c:0}; a[x.af].t++; if(esCert(x)) a[x.af].c++; });
+  if (q){ const ql = q.toLowerCase(); g = g.filter(o => o.k.toLowerCase().includes(ql) || String(o.nit).includes(q)); }
+  g.sort(instSort==='k' ? (a,b)=>a.k.localeCompare(b.k,'es') : instSort==='pct' ? (a,b)=>(b.pct-a.pct)||(b.tot-a.tot) : instSort==='pend' ? (a,b)=>(b.p-a.p)||(b.tot-a.tot) : (a,b)=>(b.tot-a.tot)||(b.pct-a.pct));
+  $('instCount').textContent = `${fmt(g.length)} instituciones · ${fmt(g.reduce((a,o)=>a+o.tot,0))} inscritos`;
+  $('instGrid').innerHTML = g.map(o => { const d = Object.entries(dep[o.k]||{}).sort((a,b)=>b[1]-a[1])[0]; const af = Object.entries(afs[o.k]||{}).sort((a,b)=>a[0].localeCompare(b[0],'es',{numeric:true}));
+    return `<button class="icard" type="button" data-inst="${esc(o.k)}">
+      <div class="top"><div><div class="nm">${hl(o.k,q)}</div><div class="meta">NIT ${hl(o.nit,q)}${d?' · '+esc(tcase(d[0])):''}</div></div>${ringSvg(o.pct)}</div>
+      <div class="nums"><div><b>${fmt(o.tot)}</b><span>Inscritos</span></div><div><b style="color:var(--cert)">${fmt(o.c)}</b><span>Certificados</span></div><div><b style="color:#b8730f">${fmt(o.p)}</b><span>Pendientes</span></div></div>
+      <div class="chips">${af.map(([k,v])=>`<span class="chip">${k} <i>${v.c}/${v.t}</i></span>`).join('')}</div></button>`; }).join('') || '<div class="card muted">No hay instituciones con ese nombre o NIT.</div>';
+}
+$('qInst').addEventListener('input', () => renderInst(filtrados()));
+$('instSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; instSort = b.dataset.k; [...$('instSeg').children].forEach(x=>x.classList.toggle('on', x===b)); renderInst(filtrados()); });
+$('instGrid').addEventListener('click', e => { const c = e.target.closest('.icard'); if (c) abrirInst(c.dataset.inst); });
+
+let INST_ACT = '';
+function filaCert(x){ const id = driveId(x.link);
+  return id ? `<div class="acts"><button class="act" type="button" data-id="${id}" data-nom="${esc(x.nom)}" data-af="${esc(x.af)}" aria-label="Previsualizar certificado de ${esc(x.nom)}">${ICON_EYE}<span>Previsualizar certificado</span></button><button class="act dl" type="button" data-dl="${id}" data-nom="${esc(x.nom)}" data-af="${esc(x.af)}" aria-label="Descargar certificado de ${esc(x.nom)}">${ICON_DL}<span>Descargar certificado</span></button></div>` : '<span class="muted">Sin certificado</span>'; }
+function abrirInst(nombre){
+  INST_ACT = nombre; const rows = filtrados().filter(x=>x.inst===nombre); const c = rows.filter(esCert).length, t = rows.length;
+  $('iTitle').textContent = nombre; $('iSub').textContent = `NIT ${rows[0]?rows[0].nit:''} · ${fmt(new Set(rows.map(x=>x.mun)).size)} municipios`;
+  $('iKpis').innerHTML = `<div><b>${fmt(t)}</b><span>Inscritos</span></div><div style="--kc:var(--cert);--kv:var(--cert)"><b>${fmt(c)}</b><span>Certificados</span></div><div style="--kc:var(--pend);--kv:#b8730f"><b>${fmt(t-c)}</b><span>No certificados</span></div><div style="--kc:var(--sena)"><b>${pctTxt(t?c/t:0)}</b><span>% certificados</span></div>`;
+  const af = agrupar(rows,'af').sort((a,b)=>a.k.localeCompare(b.k,'es',{numeric:true}));
+  $('iAF').innerHTML = af.map(o=>`<div><b>${o.k}</b> · ${MOD[o.k]||''}<div>${fmt(o.c)} de ${fmt(o.tot)} certificados</div><div class="bar2"><span style="width:${(o.pct*100).toFixed(1)}%"></span></div></div>`).join('');
+  rows.sort((a,b)=>a.af.localeCompare(b.af,'es',{numeric:true}) || a.nom.localeCompare(b.nom,'es'));
+  $('iPer').innerHTML = '<thead><tr><th>AF</th><th>Grupo</th><th>Cédula</th><th>Nombre</th><th>Municipio</th><th>Estado</th><th>Certificado</th></tr></thead><tbody>' + rows.map(x=>`<tr><td>${esc(x.af)}</td><td>${esc(x.g)}</td><td>${esc(x.doc)}</td><td>${esc(x.nom)}</td><td>${esc(tcase(x.mun))}</td><td><span class="pill ${esCert(x)?'c':'p'}">${esCert(x)?'Certificado':'No certificado'}</span></td><td>${filaCert(x)}</td></tr>`).join('') + '</tbody>';
+  const IL=['AF','Grupo','Cédula','Nombre','Municipio','Estado','Certificado']; $('iPer').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=IL[i]));
+  const d = $('instDlg'); if (d.showModal) d.showModal(); else d.setAttribute('open','');
+}
+const cerrarInst = () => { const d=$('instDlg'); if (d.close) d.close(); else d.removeAttribute('open'); };
+$('iClose').onclick = cerrarInst;
+$('instDlg').addEventListener('click', e => { if (e.target === $('instDlg')) return cerrarInst();
+  const p = e.target.closest('button[data-id]'); if (p) return abrirVisor(p.dataset.id, p.dataset.nom, p.dataset.af);
+  const dl = e.target.closest('button[data-dl]'); if (dl) return descargar(dl.dataset.dl, dl); });
+$('iToBase').onclick = () => { cerrarInst(); $('fInst').value = INST_ACT; verVista('base'); render(); };
+
+// ---------- Base de datos ----------
+let PAGE = 1, PER = 50, SORT = {k:'af', d:1};
+const COLS = [['af','AF'],['mod','Modalidad'],['g','Grupo'],['doc','Cédula'],['nom','Nombre'],['mail','Correo'],['inst','Institución'],['mun','Municipio'],['est','Estado'],[null,'Certificado']];
 function personasVisibles(){
   const q = $('q').value.trim().toLowerCase();
-  return filtrados().filter(x => !q || [x.nom,x.doc,x.mail,x.inst].some(v => String(v).toLowerCase().includes(q)));
+  const rows = filtrados().filter(x => !q || [x.nom,x.doc,x.mail,x.inst,x.mun,x.dep].some(v => String(v).toLowerCase().includes(q)));
+  const k = SORT.k, d = SORT.d;
+  return rows.sort((a,b)=> String(a[k]).localeCompare(String(b[k]),'es',{numeric:true})*d || a.nom.localeCompare(b.nom,'es'));
 }
-
 function renderPersonas(){
-  const rows = personasVisibles();
-  $('cntP').textContent = '(' + fmt(rows.length) + ')';
-  const show = rows.slice(0, 1000);
-  $('tPer').innerHTML = '<thead><tr><th>AF</th><th>Modalidad</th><th>Grupo</th><th>Cédula</th><th>Nombre</th><th>Correo</th><th>Institución</th><th>Estado</th><th>Certificado</th></tr></thead><tbody>' +
-    show.map(x => { const id = driveId(x.link);
-      return `<tr><td>${esc(x.af)}</td><td>${esc(x.mod)}</td><td>${esc(x.g)}</td><td>${esc(x.doc)}</td><td>${esc(x.nom)}</td><td>${esc(x.mail)}</td><td>${esc(x.inst)}</td>
-      <td><span class="pill ${esCert(x)?'c':'p'}">${esCert(x)?'Certificado':'No certificado'}</span></td>
-      <td>${id?`<div class="acts"><button class="act" type="button" data-id="${id}" data-nom="${esc(x.nom)}" data-af="${esc(x.af)}" aria-label="Previsualizar certificado de ${esc(x.nom)}">${ICON_EYE}<span>Previsualizar certificado</span></button><button class="act dl" type="button" data-dl="${id}" data-nom="${esc(x.nom)}" data-af="${esc(x.af)}" aria-label="Descargar certificado de ${esc(x.nom)}">${ICON_DL}<span>Descargar certificado</span></button></div>`:'<span class="muted">Sin certificado</span>'}</td></tr>`; }).join('') + '</tbody>' +
-    (rows.length > show.length ? `<tfoot><tr><td colspan="9" class="muted">Mostrando 1.000 de ${fmt(rows.length)}. Usa los filtros o el buscador, o descarga el CSV.</td></tr></tfoot>` : '');
+  const rows = personasVisibles(), q = $('q').value.trim();
+  const pages = Math.max(1, Math.ceil(rows.length/PER)); if (PAGE > pages) PAGE = pages;
+  const show = rows.slice((PAGE-1)*PER, PAGE*PER);
+  $('tPer').innerHTML = '<thead><tr>' + COLS.map(([k,t])=>k?`<th class="sort ${SORT.k===k?(SORT.d>0?'asc':'desc'):''}" data-k="${k}">${t}</th>`:`<th>${t}</th>`).join('') + '</tr></thead><tbody>' +
+    show.map(x => `<tr><td>${esc(x.af)}</td><td>${esc(x.mod)}</td><td>${esc(x.g)}</td><td>${hl(x.doc,q)}</td><td>${hl(x.nom,q)}</td><td>${hl(x.mail,q)}</td><td>${hl(x.inst,q)}</td><td>${hl(tcase(x.mun),q)}</td>
+      <td><span class="pill ${esCert(x)?'c':'p'}">${esCert(x)?'Certificado':'No certificado'}</span></td><td>${filaCert(x)}</td></tr>`).join('') + '</tbody>' +
+    (rows.length ? '' : `<tfoot><tr><td colspan="10" class="muted" style="padding:24px">No hay participantes con esa búsqueda.</td></tr></tfoot>`);
+  const from = rows.length ? (PAGE-1)*PER+1 : 0, to = Math.min(PAGE*PER, rows.length);
+  const nums = []; for (let i=Math.max(1,PAGE-2); i<=Math.min(pages,PAGE+2); i++) nums.push(i);
+  $('pager').innerHTML = `<div>Mostrando <b>${fmt(from)}–${fmt(to)}</b> de <b>${fmt(rows.length)}</b> participantes</div>
+    <div class="pg"><select id="per" aria-label="Filas por página">${[25,50,100,200].map(n=>`<option ${n===PER?'selected':''}>${n}</option>`).join('')}</select>
+    <button type="button" data-p="${PAGE-1}" ${PAGE<=1?'disabled':''} aria-label="Anterior">‹</button>${nums.map(n=>`<button type="button" data-p="${n}" class="${n===PAGE?'on':''}">${n}</button>`).join('')}<button type="button" data-p="${PAGE+1}" ${PAGE>=pages?'disabled':''} aria-label="Siguiente">›</button></div>`;
+  $('tPer').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=COLS[i]?COLS[i][1]:''));
+  $('per').onchange = e => { PER = +e.target.value; PAGE = 1; renderPersonas(); };
 }
+$('pager').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; PAGE = +b.dataset.p; renderPersonas(); $('v-base').scrollIntoView({behavior:'smooth', block:'start'}); });
+$('q').addEventListener('input', () => { PAGE = 1; renderPersonas(); });
+$('tPer').addEventListener('click', e => {
+  const th = e.target.closest('th[data-k]'); if (th){ const k = th.dataset.k; SORT = {k, d: SORT.k===k ? -SORT.d : 1}; renderPersonas(); return; }
+  const p = e.target.closest('button[data-id]'); if (p) return abrirVisor(p.dataset.id, p.dataset.nom, p.dataset.af);
+  const d = e.target.closest('button[data-dl]'); if (d) return descargar(d.dataset.dl, d);
+});
 
 const PDFS = new Map();
 async function traerPdf(id){
@@ -717,10 +957,6 @@ async function abrirVisor(id, nom, af){
   catch(e){ $('vMsg').textContent = e.message; }
 }
 function cerrarVisor(){ const d = $('viewer'); VID=''; $('vFrame').src = 'about:blank'; if (d.close) d.close(); else d.removeAttribute('open'); }
-$('tPer').addEventListener('click', e => {
-  const p = e.target.closest('button[data-id]'); if (p) return abrirVisor(p.dataset.id, p.dataset.nom, p.dataset.af);
-  const d = e.target.closest('button[data-dl]'); if (d) return descargar(d.dataset.dl, d);
-});
 $('vDown').onclick = () => { if (VID) descargar(VID, $('vDown')); };
 $('vClose').onclick = cerrarVisor;
 $('viewer').addEventListener('click', e => { if (e.target === $('viewer')) cerrarVisor(); });
