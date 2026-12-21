@@ -169,7 +169,11 @@
   .iaf .bar2 span{display:block;height:100%;background:var(--cert)}
 
   /* base de datos */
-  .tbl-wrap.base{max-height:none;border-radius:14px 14px 0 0}
+  .tbl-wrap.base,#instTblWrap{max-height:min(68vh,680px)!important;overflow:auto;border-radius:14px 14px 0 0;overscroll-behavior:contain}
+  #instTblWrap{border-radius:0 0 14px 14px}
+  .tbl-wrap.base thead th,#tInst thead th{position:sticky;top:0;z-index:3;background:#f7f9fc;box-shadow:inset 0 -1px 0 var(--line)}
+  .tbl-wrap.base::-webkit-scrollbar,#instTblWrap::-webkit-scrollbar{width:10px;height:10px}
+  .tbl-wrap.base::-webkit-scrollbar-thumb,#instTblWrap::-webkit-scrollbar-thumb{background:#c9d3e2;border-radius:10px;border:2px solid #fff}
   #tPer th.sort:after{content:"";display:inline-block;width:0;height:0;margin-left:5px;vertical-align:2px;border:4px solid transparent}
   #tPer th.sort.asc:after{border-bottom-color:var(--navy);border-top:0}
   #tPer th.sort.desc:after{border-top-color:var(--navy);border-bottom:0}
@@ -303,7 +307,7 @@
     #tPer .acts,#iPer .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     #tPer .act,#iPer .act{justify-content:center;padding:10px 8px;font-size:13px;white-space:normal;text-align:center}
     #tPer .act span,#iPer .act span{display:inline}
-    .tbl-wrap.base{border-radius:14px}
+    .tbl-wrap.base,#instTblWrap{border-radius:14px;max-height:72vh!important}
     .pager{justify-content:center;text-align:center}
     .inst-grid{grid-template-columns:1fr}
     dialog#instDlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
@@ -1020,7 +1024,7 @@ function renderPersonas(){
   $('tPer').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=COLS[i]?COLS[i][1]:''));
   $('per').onchange = e => { PER = +e.target.value; PAGE = 1; renderPersonas(); };
 }
-$('pager').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; PAGE = +b.dataset.p; renderPersonas(); $('v-base').scrollIntoView({behavior:'smooth', block:'start'}); });
+$('pager').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; PAGE = +b.dataset.p; renderPersonas(); document.querySelector('.tbl-wrap.base').scrollTop = 0; });
 $('q').addEventListener('input', () => { PAGE = 1; renderPersonas(); });
 $('tPer').addEventListener('click', e => {
   const th = e.target.closest('th[data-k]'); if (th){ const k = th.dataset.k; SORT = {k, d: SORT.k===k ? -SORT.d : 1}; renderPersonas(); return; }
