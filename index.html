@@ -502,7 +502,7 @@
     <div class="logos"><img class="fce" src="assets/fce.png" alt="Formación Continua Especializada, convocatoria DNSFT-0001-FCE-2026"><img class="aliados" src="assets/aliados.png" alt="SENA, ADECOPRIA y Advanced Education"></div>
     <div class="deck" id="deck" aria-hidden="true"><div class="tally" id="tally"></div></div>
     <div class="copy">
-      <h2><span class="w">Resultados de formación</span> <span class="w">de los afiliados.</span></h2>
+      <h2><span class="w">Resultados de formación</span> <span class="w">y certificación SENA.</span></h2>
     </div>
     <div class="foot"><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></div>
   </div>
@@ -754,7 +754,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '18';
+const BUILD = '19';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
