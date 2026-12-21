@@ -14,55 +14,147 @@
     --cert:#1f7a5a; --cert-soft:#dcefe6; --pend:#e9a23b; --pend-soft:#fbefd9; --acc:#0048a8;
     --radius:12px;
   }
+  
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Instrument Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
-  .brand{background:#fff;border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .brand img.fce{height:52px} .brand img.aliados{height:46px}
-  header{background:var(--navy);color:#fff;padding:24px 28px 26px;position:relative;overflow:hidden}
-  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--sena) var(--pct,0%),var(--pend) var(--pct,0%));transition:--pct 1.2s}
-  header .wrap{max-width:1280px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
-  header .eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#bfe6b7;font-weight:700}
-  header h1{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:700;letter-spacing:-.01em}
-  header small{opacity:.85;font-size:12.5px}
-  header button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer;font:inherit}
-  footer{max-width:1280px;margin:0 auto;padding:10px 24px 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  footer img.hash{height:30px} footer img.anos{height:46px}
-  footer .src{font-size:11.5px;color:var(--muted);flex:1;text-align:center}
-  main{max-width:1280px;margin:0 auto;padding:22px 24px 60px}
-  .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;align-items:end}
-  .filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
-  select,input[type=search],input[type=text],input[type=password]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:200px}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-  .kpi{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 2px rgba(20,33,61,.04)}
-  .kpi.c{border-top-color:var(--cert)} .kpi.p{border-top-color:var(--pend)} .kpi.x{background:var(--green);border-color:var(--green);border-top-color:var(--sena);color:#fff} .kpi.x .lbl{color:#bfe6b7}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Instrument Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+  .wrap{width:100%;max-width:1720px;margin:0 auto;padding-left:clamp(12px,2.6vw,36px);padding-right:clamp(12px,2.6vw,36px)}
+  .hidden{display:none!important}
+  button,select,input{font:inherit}
+  :focus-visible{outline:3px solid var(--pend);outline-offset:2px}
+
+  /* barra de marca */
+  .brand{background:#fff;border-bottom:1px solid var(--line)}
+  .brand .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand .fce{height:44px} .brand .aliados{height:38px;margin-left:auto}
+  .btn-out{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:999px;padding:7px 16px 7px 12px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+  .btn-out:hover{background:var(--navy);color:#fff}
+  .btn-out svg{width:18px;height:18px}
+
+  /* banda de título + filtros */
+  .band{background:var(--navy);color:#fff;position:relative}
+  .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--sena) var(--pct,0%),var(--pend) var(--pct,0%));transition:--pct 1.2s}
+  .band .wrap{padding-top:22px;padding-bottom:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
+  .band h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.01em;margin:0}
+  .band .conv{color:#b9c6e4;font-size:13px;margin-top:4px}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .filters label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#cdd7ee}
+  .filters select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23032b7a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:0;border-radius:8px;padding:9px 34px 9px 12px;min-width:170px;max-width:300px;color:var(--ink)}
+  .filters .reset{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:9px 14px;cursor:pointer}
+  .filters .reset:hover{background:rgba(255,255,255,.1)}
+
+  main.wrap{padding-top:22px;padding-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-bottom:16px}
+  .s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+
+  /* KPI: tarjeta completa con borde delgado del color */
+  .kpi{background:#fff;border:1.5px solid var(--kc,var(--blue));border-radius:14px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:104px}
   .kpi .lbl{font-size:13px;color:var(--muted);font-weight:500}
-  .kpi .val{font-family:"Bricolage Grotesque",sans-serif;font-size:34px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
-  .kpi.c .val{color:var(--cert)} .kpi.p .val{color:#c07d16}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
-  .card h2{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;margin:0 0 12px;font-weight:700;color:var(--navy)}
-  .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:10px}
-  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-  .bar-row{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
-  .bar-row .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar{display:flex;height:16px;background:#eef0ee;border-radius:3px;overflow:hidden}
-  .bar span{height:100%;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-  .bar{transition:width .9s cubic-bezier(.2,.8,.2,1)}
-  .bar .c{background:var(--cert)} .bar .p{background:var(--pend)}
-  .bar-row .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .kpi .val{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(28px,2.6vw,38px);font-weight:700;line-height:1.1;margin-top:4px;color:var(--kv,var(--ink));font-variant-numeric:tabular-nums}
+  .kpi .hint{font-size:12px;color:var(--muted);margin-top:2px}
+  .kpi.c{--kc:var(--cert);--kv:var(--cert)} .kpi.p{--kc:var(--pend);--kv:#b8730f} .kpi.t{--kc:var(--sena)}
+  .kpi .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--kc,var(--blue)) 12%,#fff);color:var(--kc,var(--blue));flex:none}
+  .kpi .ico svg{width:24px;height:24px}
+  .ring{width:72px;height:72px;flex:none}
+  .ring circle{fill:none;stroke-width:9}
+  .ring .bg{stroke:#e8f3e7} .ring .fg{stroke:var(--sena);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+  .card h2{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin:0}
+  .card .sub{font-size:12.5px;color:var(--muted);margin:3px 0 12px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .chart{position:relative;width:100%}
+  .h240{height:240px}.h280{height:280px}.h320{height:320px}
+
+  /* modalidad */
+  .modal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+  .mod{border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+  .mod svg{width:100%;max-width:120px;height:auto;display:block;margin:0 auto}
+  .mod .nm{font-weight:600;color:var(--navy);margin-top:6px}
+  .mod .af{font-size:11.5px;color:var(--muted)}
+  .mod .nums{font-size:12.5px;margin-top:4px;color:var(--ink)}
+  .mod .arc{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+
+  /* mapa de grupos */
+  .heat{display:grid;gap:4px;font-size:11.5px}
+  .heat .hcell{border-radius:6px;min-height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-variant-numeric:tabular-nums}
+  .heat .hcell b{font-size:12px}
+  .heat .hcell.empty{background:#f4f6f9}
+  .heat .hh{color:var(--muted);text-align:center;align-self:end;font-weight:600}
+  .heat .rh{color:var(--navy);font-weight:700;display:flex;align-items:center}
+  .scale{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-top:10px}
+  .scale span.g{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#fbe3bd,#d8efd5,#39a935)}
+
+  /* instituciones */
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:#f7f9fb}
+  .seg button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted);cursor:pointer}
+  .seg button.on{background:var(--navy);color:#fff}
+  .inst-list{columns:2;column-gap:40px;margin-top:6px}
+  .irow{break-inside:avoid}
+  .irow{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed #edf0f4;cursor:pointer}
+  .irow:hover .iname{color:var(--blue)}
+  .iname{font-size:13px;line-height:1.25;color:var(--ink)}
+  .ibar{height:14px;background:#eef1f5;border-radius:4px;overflow:hidden;display:flex}
+  .ibar span{height:100%;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .ibar .c{background:var(--cert)} .ibar .p{background:var(--pend)}
+  .inum{text-align:right;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .inum b{color:var(--ink);font-weight:600}
+  .more{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;color:var(--navy);font-weight:600}
+
+  /* tablas */
+  .tbl-wrap{overflow:auto;max-height:520px;border-radius:8px;-webkit-overflow-scrolling:touch}
   table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{font-size:12px;color:var(--muted);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:#fff}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:#fff;z-index:1;white-space:nowrap}
+  th.sort{cursor:pointer;user-select:none}
   td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-  tr.click{cursor:pointer} tr.click:hover td{background:#f7f9f8}
-  .scroll{max-height:460px;overflow:auto}
-  .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+  tr.click{cursor:pointer} tr.click:hover td{background:#f7f9fc}
+  #tPer{min-width:980px}
+  .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap}
   .pill.c{background:var(--cert-soft);color:var(--cert)} .pill.p{background:var(--pend-soft);color:#a8670c}
-  .row-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-  .btn{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit}
-  .btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--line)}
+  .acts{display:flex;gap:6px;flex-wrap:wrap}
+  .act{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;color:var(--navy);cursor:pointer;text-decoration:none;white-space:nowrap;font-weight:600}
+  .act:hover{border-color:var(--navy)}
+  .act.dl{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .act.dl:hover{background:var(--blue)}
+  .act svg{width:15px;height:15px}
+  .search{display:flex;gap:8px;flex-wrap:wrap}
+  .search input{border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:240px;max-width:100%}
+  .btn-ghost{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;color:var(--navy);font-weight:600;cursor:pointer}
   .muted{color:var(--muted);font-size:12px}
-  a{color:var(--acc)}
+
+  /* visor de certificado */
+  dialog#viewer{border:0;border-radius:16px;padding:0;width:min(980px,96vw);height:min(92vh,880px);max-height:none;box-shadow:0 30px 80px rgba(3,43,122,.35);overflow:hidden}
+  dialog#viewer::backdrop{background:rgba(3,20,60,.55);backdrop-filter:blur(2px)}
+  .vbar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .vbar .vt{font-weight:600;color:var(--navy);flex:1;min-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vbody{height:calc(100% - 62px);background:#eef1f5}
+  .vbody iframe{width:100%;height:100%;border:0}
+  .x{border:0;background:#f1f4f8;border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:20px;line-height:1;color:var(--navy)}
+
+  footer.foot{border-top:1px solid var(--line);background:#fff}
+  footer.foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  footer.foot .hash{height:20px} footer.foot .anos{height:30px}
+  footer.foot .src{font-size:11.5px;color:var(--muted);flex:1;text-align:center;min-width:200px}
+
+  @media (max-width:1280px){.s3{grid-column:span 6}.s4{grid-column:span 6}.s8,.s7,.s5{grid-column:span 12}.inst-list{columns:1}}
+  @media (max-width:1280px) and (min-width:900px){.s4.full-md{grid-column:span 12}}
+  @media (max-width:760px){
+    .s3,.s4,.s6{grid-column:span 12}
+    .brand .fce{height:34px}.brand .aliados{height:28px;margin-left:0}
+    .brand .wrap{justify-content:space-between}
+    .btn-out span{display:none}.btn-out{padding:7px}
+    .filters{width:100%}.filters label{flex:1 1 140px}.filters select{min-width:0;width:100%;max-width:none}
+    .irow{grid-template-columns:minmax(0,1fr) 78px;grid-template-areas:"n v" "b b"}
+    .irow .iname{grid-area:n}.irow .ibar{grid-area:b}.irow .inum{grid-area:v}
+    .search input{min-width:0;flex:1}
+    .act span{display:none}
+    .kpi{min-height:0;grid-column:span 6;padding:12px 14px}.kpi .ico{display:none}.kpi .ring{width:48px;height:48px}.kpi .hint{font-size:11px}
+    .grid{gap:12px}
+  }
+  .btn{border:0;cursor:pointer;color:#fff;border-radius:8px}
   @property --pct{syntax:"<percentage>";inherits:true;initial-value:0%}
   /* login */
   #login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);background:#f6f8fb}
@@ -125,8 +217,6 @@
   @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
   @media (max-width:900px){#login{grid-template-columns:1fr}.stage{min-height:58vh;padding:20px}.stage .logos .fce{height:40px}.stage .logos .aliados{height:34px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-  .hidden{display:none!important}
-  @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 90px}}
 </style>
 </head>
 <body>
@@ -136,8 +226,8 @@
     <div class="logos"><img class="fce" src="assets/fce.png" alt="Formación Continua Especializada, convocatoria DNSFT-0001-FCE-2026"><img class="aliados" src="assets/aliados.png" alt="SENA, ADECOPRIA y Advanced Education"></div>
     <div class="deck" id="deck" aria-hidden="true"><div class="tally" id="tally"></div></div>
     <div class="copy">
-      <h2><span class="w">De la inscripción</span><br><span class="w">al certificado.</span></h2>
-      <p>Siete acciones de formación, una meta: que cada participante de las instituciones afiliadas termine con su certificado.</p>
+      <h2><span class="w">Formación continua</span><br><span class="w">para nuestros afiliados.</span></h2>
+      <p>Seguimiento de inscritos y certificados de las instituciones afiliadas en las siete acciones de formación del PFCE 2026.</p>
     </div>
     <div class="foot"><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></div>
   </div>
@@ -150,80 +240,112 @@
       <div class="err" id="err" role="alert"></div>
       <button class="btn" type="submit" id="go">Ingresar</button>
     </form>
-    <p class="note">Los datos se cargan solo después de ingresar y no quedan guardados en este navegador.</p>
   </div>
 </section>
 
 <div id="app" class="hidden">
-  <div class="brand"><img class="fce" src="assets/fce.png" alt="Formación Continua Especializada"><img class="aliados" src="assets/aliados.png" alt="SENA, ADECOPRIA y Advanced Education"></div>
-  <header><div class="wrap">
+  <div class="brand"><div class="wrap">
+    <img class="fce" src="assets/fce.png" alt="Formación Continua Especializada">
+    <img class="aliados" src="assets/aliados.png" alt="SENA, ADECOPRIA y Advanced Education">
+    <button class="btn-out" id="logout" type="button" title="Cerrar sesión"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Salir</span></button>
+  </div></div>
+
+  <section class="band"><div class="wrap">
     <div>
-            <h1>Inscritos y certificados de AF1 a AF7</h1>
-      <small id="stamp"></small>
+      <h1>Inscritos y certificados de AF1 a AF7</h1>
+      <div class="conv">CONVENIO CO1.PCCNTR.10056264 · ADECOPRIA</div>
     </div>
-    <button id="logout">Salir</button>
-  </div></header>
-  <main>
     <div class="filters">
       <label>Acción de formación<select id="fAF"><option value="">Todas</option></select></label>
+      <label>Modalidad<select id="fMod"><option value="">Todas</option><option>Virtual</option><option>Presencial</option><option>Híbrida</option></select></label>
       <label>Institución<select id="fInst"><option value="">Todas</option></select></label>
-      <label>Estado<select id="fEst"><option value="">Todos</option><option>CERTIFICADO</option><option>NO CERTIFICADO</option></select></label>
-      <button class="btn ghost" id="reset" type="button">Limpiar filtros</button>
+      <label>Estado<select id="fEst"><option value="">Todos</option><option value="CERTIFICADO">Certificado</option><option value="NO CERTIFICADO">No certificado</option></select></label>
+      <button class="reset" id="reset" type="button">Limpiar filtros</button>
+    </div>
+  </div></section>
+
+  <main class="wrap">
+    <div class="grid">
+      <div class="kpi s3"><div><div class="lbl">Inscritos</div><div class="val" id="kTot">0</div><div class="hint" id="kInst">0 instituciones</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div></div>
+      <div class="kpi c s3"><div><div class="lbl">Certificados</div><div class="val" id="kCert">0</div><div class="hint">Con PDF en Drive</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div></div>
+      <div class="kpi p s3"><div><div class="lbl">No certificados</div><div class="val" id="kPend">0</div><div class="hint">Inscritos sin certificado</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div></div>
+      <div class="kpi t s3"><div><div class="lbl">Tasa de certificación</div><div class="val" id="kPct">0%</div><div class="hint">Certificados sobre inscritos</div></div>
+        <svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="bg" cx="40" cy="40" r="32"/><circle class="fg" id="kRing" cx="40" cy="40" r="32" stroke-dasharray="201.06" stroke-dashoffset="201.06"/></svg></div>
     </div>
 
-    <div class="kpis">
-      <div class="kpi"><div class="lbl">Inscritos</div><div class="val" id="kTot">0</div></div>
-      <div class="kpi c"><div class="lbl">Certificados</div><div class="val" id="kCert">0</div></div>
-      <div class="kpi p"><div class="lbl">No certificados</div><div class="val" id="kPend">0</div></div>
-      <div class="kpi x"><div class="lbl">% certificación</div><div class="val" id="kPct">0%</div></div>
-    </div>
-
-    <div class="grid2">
-      <div class="card">
-        <h2>Por acción de formación</h2>
-        <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span></div>
-        <div id="byAF"></div>
+    <div class="grid">
+      <div class="card s4">
+        <h2>Panorama general</h2><p class="sub">Cómo se reparten los inscritos de las instituciones afiliadas.</p>
+        <div class="chart h240"><canvas id="cDonut"></canvas></div>
       </div>
-      <div class="card">
-        <h2>Instituciones con más inscritos</h2>
-        <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span></div>
-        <div id="byInstTop"></div>
+      <div class="card s4">
+        <h2>Por modalidad</h2><p class="sub">Virtual, presencial e híbrida: certificados sobre inscritos.</p>
+        <div class="modal-grid" id="modGrid"></div>
+      </div>
+      <div class="card s4 full-md">
+        <div class="head"><div><h2>Tasa de certificación por AF</h2><p class="sub">Porcentaje de inscritos que ya tienen certificado.</p></div>
+          <div class="legend"><span><i style="background:var(--blue)"></i>Virtual</span><span><i style="background:var(--sena)"></i>Presencial</span><span><i style="background:var(--pend)"></i>Híbrida</span></div></div>
+        <div class="chart h240"><canvas id="cRate"></canvas></div>
       </div>
     </div>
 
-    <div class="card" style="margin-bottom:18px">
-      <div class="row-head"><h2 style="margin:0">Detalle por institución</h2><span class="muted">Clic en una institución para filtrar</span></div>
-      <div class="scroll"><table id="tInst"></table></div>
+    <div class="grid">
+      <div class="card s7">
+        <div class="head"><div><h2>Inscritos y certificados por acción de formación</h2><p class="sub">Barras: personas. Línea: tasa de certificación.</p></div>
+          <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span><span><i style="background:var(--navy)"></i>% certificación</span></div></div>
+        <div class="chart h320"><canvas id="cAF"></canvas></div>
+      </div>
+      <div class="card s5">
+        <h2>Mapa de grupos</h2><p class="sub">Cada casilla es un grupo: certificados / inscritos. El color muestra la tasa.</p>
+        <div class="heat" id="heat"></div>
+        <div class="scale"><span>0%</span><span class="g"></span><span>100%</span></div>
+      </div>
     </div>
 
-    <div class="card">
-      <div class="row-head">
-        <h2 style="margin:0">Participantes <span class="muted" id="cntP"></span></h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input type="search" id="q" placeholder="Buscar nombre, cédula o correo">
-          <button class="btn ghost" id="csv" type="button">Descargar CSV</button>
-        </div>
+    <div class="grid">
+      <div class="card s12">
+        <div class="head"><div><h2>Instituciones afiliadas</h2><p class="sub">Clic en una institución para ver solo sus datos.</p></div>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span></div>
+            <div class="seg" id="instSeg"><button data-k="tot" class="on" type="button">Más inscritos</button><button data-k="pct" type="button">Mayor tasa</button><button data-k="k" type="button">Nombre</button></div>
+          </div></div>
+        <div class="inst-list" id="instList"></div>
+        <button class="more" id="instMore" type="button"></button>
       </div>
-      <div class="scroll"><table id="tPer"></table></div>
+    </div>
+
+    <div class="grid">
+      <div class="card s12">
+        <div class="head"><div><h2>Participantes <span class="muted" id="cntP"></span></h2><p class="sub">Previsualiza o descarga el certificado de cada persona.</p></div>
+          <div class="search"><input type="search" id="q" placeholder="Buscar nombre, cédula o correo" aria-label="Buscar participante"><button class="btn-ghost" id="csv" type="button">Descargar CSV</button></div></div>
+        <div class="tbl-wrap"><table id="tPer"></table></div>
+      </div>
     </div>
   </main>
-  <footer><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><div class="src">Fuente: cargue SEP, certificados SEP y CRM · Convenio CO1.PCCNTR.10056264 · ADECOPRIA</div><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></footer>
+
+  <footer class="foot"><div class="wrap"><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><div class="src">Fuente: cargue SEP, certificados SEP y CRM · Convenio CO1.PCCNTR.10056264 · ADECOPRIA</div><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></div></footer>
+
+  <dialog id="viewer" aria-label="Certificado">
+    <div class="vbar"><div class="vt" id="vTitle"></div>
+      <a class="act dl" id="vDown" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Descargar certificado</a>
+      <button class="x" id="vClose" type="button" aria-label="Cerrar">×</button></div>
+    <div class="vbody"><iframe id="vFrame" title="Vista previa del certificado" allow="autoplay"></iframe></div>
+  </dialog>
 </div>
 
+<script src="assets/chart.umd.js"></script>
 <script>
+
 // URL de la aplicación web de Apps Script (Implementar > Aplicación web)
 const API_URL = 'https://script.google.com/macros/s/AKfycbz2v4xq98EXX-x2rhmau2_HbXsjDi1z8GIk-FthT9Q0oX1mYZb7ip8MM8NUNHJFtDUx/exec';
-
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('es-CO');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let DATA = [], instSort = {k:'tot', d:-1};
-
+let DATA = [];
 async function cargar(usuario, clave){
   const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({usuario, clave})});
   return r.json();
 }
-
 
 // ---------- Portada: certificados de cada AF que reciben el sello ----------
 (function(){
@@ -284,16 +406,33 @@ $('loginForm').addEventListener('submit', async ev => {
   }catch(e){ $('err').textContent = 'No hay conexión con el servidor de datos. Revisa tu internet e intenta de nuevo.'; }
   finally{ $('go').disabled = false; $('go').textContent = 'Ingresar'; }
 });
-$('logout').onclick = () => { DATA = []; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); window._flowStart(); };
+
+const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
+const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
+let instSort = 'tot', instAll = false, perSort = null, charts = {};
+const ICON_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
+const driveId = u => (String(u).match(/\/d\/([\w-]{20,})/)||String(u).match(/[?&]id=([\w-]{20,})/)||[])[1] || '';
+const urlPrev = id => `https://drive.google.com/file/d/${id}/preview`;
+const urlDown = id => `https://drive.google.com/uc?export=download&id=${id}`;
+
+if (window.Chart) {
+  Chart.defaults.font.family = '"Instrument Sans","Segoe UI",Roboto,Arial,sans-serif';
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = '#5f6b7a';
+  Chart.defaults.plugins.legend.display = false;
+  Chart.defaults.maintainAspectRatio = false;
+}
+
+$('logout').onclick = () => { DATA = []; Object.values(charts).forEach(c=>c.destroy()); charts = {}; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); window._flowStart(); window.scrollTo(0,0); };
 
 function iniciar(res){
   const h = res.encabezados.map(x => x.trim().toUpperCase());
-  const ix = name => h.indexOf(name);
+  const ix = n => h.indexOf(n);
   const col = {af:ix('NUMERO AF'), acc:ix('ACCION DE FORMACION'), g:ix('GRUPO'), doc:ix('NÚMERO IDENTIFICACIÓN'), nom:ix('NOMBRE COMPLETO'),
-    mail:ix('CORREO CRM'), inst:ix('INSTITUCIÓN AFILIADA'), nit:ix('NIT INSTITUCIÓN'), est:ix('ESTADO'), det:ix('DETALLE'), link:ix('LINK DRIVE')};
+    mail:ix('CORREO CRM'), inst:ix('INSTITUCIÓN AFILIADA'), nit:ix('NIT INSTITUCIÓN'), est:ix('ESTADO'), link:ix('LINK DRIVE')};
   DATA = res.filas.map(r => ({af:r[col.af], acc:r[col.acc], g:r[col.g], doc:r[col.doc], nom:r[col.nom], mail:r[col.mail],
-    inst:r[col.inst], nit:r[col.nit], est:(r[col.est]||'').toUpperCase(), det:col.det>=0?r[col.det]:'', link:col.link>=0?r[col.link]:''}));
-  $('stamp').textContent = 'Datos al ' + res.generado + ' · ' + fmt(DATA.length) + ' registros';
+    inst:r[col.inst], nit:r[col.nit], est:(r[col.est]||'').toUpperCase(), link:col.link>=0?r[col.link]:'', mod:MOD[r[col.af]]||''}));
   const afs = [...new Set(DATA.map(x=>x.af))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
   $('fAF').innerHTML = '<option value="">Todas</option>' + afs.map(a=>`<option>${esc(a)}</option>`).join('');
   const insts = [...new Set(DATA.map(x=>x.inst))].sort((a,b)=>a.localeCompare(b,'es'));
@@ -302,78 +441,136 @@ function iniciar(res){
   render();
 }
 
-['fAF','fInst','fEst'].forEach(id => $(id).addEventListener('change', render));
+['fAF','fMod','fInst','fEst'].forEach(id => $(id).addEventListener('change', render));
 $('q').addEventListener('input', renderPersonas);
-$('reset').onclick = () => { $('fAF').value=''; $('fInst').value=''; $('fEst').value=''; $('q').value=''; render(); };
+$('reset').onclick = () => { ['fAF','fMod','fInst','fEst','q'].forEach(id=>$(id).value=''); render(); };
+$('instSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; instSort = b.dataset.k; [...$('instSeg').children].forEach(x=>x.classList.toggle('on', x===b)); renderInst(filtrados()); });
+$('instMore').onclick = () => { instAll = !instAll; renderInst(filtrados()); };
 
-const filtrados = () => DATA.filter(x => (!$('fAF').value || x.af===$('fAF').value) && (!$('fInst').value || x.inst===$('fInst').value) && (!$('fEst').value || x.est===$('fEst').value));
+const filtrados = () => DATA.filter(x => (!$('fAF').value || x.af===$('fAF').value) && (!$('fMod').value || x.mod===$('fMod').value) && (!$('fInst').value || x.inst===$('fInst').value) && (!$('fEst').value || x.est===$('fEst').value));
 const esCert = x => x.est === 'CERTIFICADO';
+const pctTxt = v => (v*100).toFixed(1).replace('.',',') + '%';
 
 function agrupar(rows, key){
   const m = new Map();
   rows.forEach(x => { const k = x[key]; const o = m.get(k) || {k, tot:0, c:0, p:0, nit:x.nit}; o.tot++; esCert(x) ? o.c++ : o.p++; m.set(k,o); });
-  return [...m.values()];
+  return [...m.values()].map(o => ({...o, pct: o.tot ? o.c/o.tot : 0}));
 }
 
-function barras(el, items, label){
-  const max = Math.max(1, ...items.map(o=>o.tot));
-  requestAnimationFrame(()=>requestAnimationFrame(()=>$(el).querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w)));
-  $(el).innerHTML = items.map(o => `
-    <div class="bar-row" title="${esc(o.k)}">
-      <div class="name">${esc(label(o))}</div>
-      <div class="bar" style="width:0" data-w="${(o.tot/max*100).toFixed(1)}%"><span class="c" style="width:0" data-w="${o.tot?o.c/o.tot*100:0}%"></span><span class="p" style="width:0" data-w="${o.tot?o.p/o.tot*100:0}%"></span></div>
-      <div class="num">${fmt(o.c)} / ${fmt(o.tot)}</div>
-    </div>`).join('') || '<div class="muted">Sin datos</div>';
+function chart(id, cfg){
+  if (!window.Chart) return;
+  if (charts[id]) { charts[id].data = cfg.data; charts[id].options = cfg.options; charts[id].update(); return; }
+  charts[id] = new Chart($(id), cfg);
 }
 
 function render(){
   const rows = filtrados();
-  const c = rows.filter(esCert).length, t = rows.length;
+  const c = rows.filter(esCert).length, t = rows.length, pct = t ? c/t : 0;
   const f0 = n => fmt(Math.round(n));
   contar($('kTot'), t, f0); contar($('kCert'), c, f0); contar($('kPend'), t-c, f0);
-  contar($('kPct'), t ? c/t*100 : 0, n => n.toFixed(1).replace('.',',') + '%');
-  document.querySelector('header').style.setProperty('--pct', (t ? c/t*100 : 0).toFixed(1) + '%');
+  contar($('kPct'), pct*100, n => n.toFixed(1).replace('.',',') + '%');
+  $('kInst').textContent = fmt(new Set(rows.map(x=>x.inst)).size) + ' instituciones';
+  $('kRing').style.strokeDashoffset = (201.06*(1-pct)).toFixed(2);
+  document.querySelector('.band').style.setProperty('--pct', (pct*100).toFixed(1) + '%');
 
+  // dona general
+  chart('cDonut', {type:'doughnut', data:{labels:['Certificados','No certificados'], datasets:[{data:[c,t-c], backgroundColor:[COL.cert,COL.pend], borderColor:'#fff', borderWidth:3, hoverOffset:6}]},
+    options:{cutout:'68%', plugins:{legend:{display:true, position:'bottom', labels:{usePointStyle:true, pointStyle:'rectRounded', padding:16}},
+      tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${fmt(ctx.raw)} (${pctTxt(t?ctx.raw/t:0)})`}}}},
+    plugins:[{id:'center', afterDraw(ch){ const {ctx, chartArea:a} = ch; const x=(a.left+a.right)/2, y=(a.top+a.bottom)/2; ctx.save(); ctx.textAlign='center'; ctx.fillStyle=COL.navy;
+      ctx.font='700 26px "Bricolage Grotesque",sans-serif'; ctx.fillText(pctTxt(pct), x, y+4); ctx.font='500 12px "Instrument Sans",sans-serif'; ctx.fillStyle='#5f6b7a'; ctx.fillText('certificados', x, y+22); ctx.restore(); }}]});
+
+  // modalidad
+  const mods = ['Virtual','Presencial','Híbrida'], afm = {Virtual:'AF1 y AF2', Presencial:'AF3 a AF6', 'Híbrida':'AF7'};
+  const gm = Object.fromEntries(agrupar(rows,'mod').map(o=>[o.k,o]));
+  $('modGrid').innerHTML = mods.map(m => { const o = gm[m] || {tot:0,c:0,pct:0}; const L = 2*Math.PI*44;
+    return `<div class="mod"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="#fbefd9" stroke-width="13"/>
+      <circle class="arc" cx="60" cy="60" r="44" fill="none" stroke="${COL.cert}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${L.toFixed(2)}" stroke-dashoffset="${L.toFixed(2)}" data-off="${(L*(1-o.pct)).toFixed(2)}" transform="rotate(-90 60 60)"/>
+      <text x="60" y="66" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="21" fill="${COL.navy}">${o.tot?Math.round(o.pct*100)+'%':'–'}</text></svg>
+      <div class="nm">${m}</div><div class="af">${afm[m]}</div><div class="nums"><b>${fmt(o.c)}</b> de ${fmt(o.tot)}</div></div>`; }).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$('modGrid').querySelectorAll('.arc').forEach(a=>a.style.strokeDashoffset=a.dataset.off)));
+
+  // por AF
   const af = agrupar(rows,'af').sort((a,b)=>a.k.localeCompare(b.k,'es',{numeric:true}));
-  barras('byAF', af, o => o.k);
-  const inst = agrupar(rows,'inst').sort((a,b)=>b.tot-a.tot).slice(0,10);
-  barras('byInstTop', inst, o => o.k);
-  renderInst(rows); renderPersonas();
+  chart('cRate', {type:'bar', data:{labels:af.map(o=>o.k), datasets:[{data:af.map(o=>+(o.pct*100).toFixed(1)), backgroundColor:af.map(o=>({Virtual:COL.blue,Presencial:COL.sena,'Híbrida':COL.pend}[MOD[o.k]]||COL.navy)), borderRadius:6, maxBarThickness:34}]},
+    options:{scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'},grid:{color:'#eef1f5'}},x:{grid:{display:false}}},
+      plugins:{tooltip:{callbacks:{label:ctx=>` ${ctx.raw.toString().replace('.',',')}% · ${MOD[ctx.label]}`}}}}});
+  chart('cAF', {data:{labels:af.map(o=>o.k), datasets:[
+      {type:'line', label:'% certificación', data:af.map(o=>+(o.pct*100).toFixed(1)), yAxisID:'y2', borderColor:COL.navy, backgroundColor:COL.navy, pointRadius:4, pointHoverRadius:6, tension:.35, order:0},
+      {type:'bar', label:'Certificados', data:af.map(o=>o.c), backgroundColor:COL.cert, stack:'s', borderRadius:4, maxBarThickness:56, order:1},
+      {type:'bar', label:'No certificados', data:af.map(o=>o.p), backgroundColor:COL.pend, stack:'s', borderRadius:4, maxBarThickness:56, order:1}]},
+    options:{interaction:{mode:'index',intersect:false}, scales:{x:{stacked:true,grid:{display:false}}, y:{stacked:true,grid:{color:'#eef1f5'},title:{display:true,text:'Personas'}},
+      y2:{position:'right',min:0,max:100,grid:{display:false},ticks:{callback:v=>v+'%'}}},
+      plugins:{tooltip:{callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.dataset.yAxisID==='y2'?String(ctx.raw).replace('.',',')+'%':fmt(ctx.raw)}`}}}}});
+
+  renderHeat(rows); renderInst(rows); renderPersonas();
+}
+
+function heatColor(p){ // naranja suave -> verde SENA
+  const a=[251,227,189], b=[216,239,213], c=[57,169,53];
+  const mix=(x,y,k)=>x.map((v,i)=>Math.round(v+(y[i]-v)*k));
+  const rgb = p<.5 ? mix(a,b,p/.5) : mix(b,c,(p-.5)/.5);
+  return `rgb(${rgb.join(',')})`;
+}
+function renderHeat(rows){
+  const afs = [...new Set(rows.map(x=>x.af))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
+  const gs = [...new Set(rows.map(x=>+x.g))].filter(Boolean).sort((a,b)=>a-b);
+  const m = {}; rows.forEach(x=>{ const k=x.af+'|'+(+x.g); m[k]=m[k]||{t:0,c:0}; m[k].t++; if(esCert(x)) m[k].c++; });
+  const el = $('heat'); el.style.gridTemplateColumns = `44px repeat(${gs.length||1}, minmax(0,1fr))`;
+  let html = '<div></div>' + gs.map(g=>`<div class="hh">G${g}</div>`).join('');
+  afs.forEach(a => { html += `<div class="rh">${a}</div>` + gs.map(g => { const o = m[a+'|'+g];
+    if(!o) return '<div class="hcell empty" title="Sin grupo"></div>';
+    const p = o.c/o.t, dark = p > .72;
+    return `<div class="hcell" style="background:${heatColor(p)};color:${dark?'#fff':'#14213d'}" title="${a} grupo ${g}: ${o.c} de ${o.t} certificados (${pctTxt(p)})"><b>${o.c}/${o.t}</b><span>${Math.round(p*100)}%</span></div>`; }).join(''); });
+  el.innerHTML = afs.length ? html : '<div class="muted">Sin datos</div>';
 }
 
 function renderInst(rows){
-  rows = rows || filtrados();
-  const g = agrupar(rows,'inst').map(o => ({...o, pct: o.tot ? o.c/o.tot : 0}));
-  const k = instSort.k;
-  g.sort((a,b) => (typeof a[k]==='string' ? a[k].localeCompare(b[k],'es') : a[k]-b[k]) * instSort.d);
-  const th = (key, txt, n) => `<th class="${n?'n':''}" data-k="${key}">${txt}${instSort.k===key?(instSort.d>0?' ▲':' ▼'):''}</th>`;
-  $('tInst').innerHTML = `<thead><tr>${th('k','Institución')}${th('nit','NIT')}${th('tot','Inscritos',1)}${th('c','Certificados',1)}${th('p','No certificados',1)}${th('pct','% cert.',1)}</tr></thead><tbody>` +
-    g.map(o => `<tr class="click" data-inst="${esc(o.k)}"><td>${esc(o.k)}</td><td>${esc(o.nit)}</td><td class="n">${fmt(o.tot)}</td><td class="n">${fmt(o.c)}</td><td class="n">${fmt(o.p)}</td><td class="n">${(o.pct*100).toFixed(1).replace('.',',')}%</td></tr>`).join('') + '</tbody>';
-  $('tInst').querySelectorAll('th').forEach(el => el.onclick = () => { const kk = el.dataset.k; instSort = {k:kk, d: instSort.k===kk ? -instSort.d : (kk==='k'||kk==='nit'?1:-1)}; renderInst(); });
-  $('tInst').querySelectorAll('tr.click').forEach(el => el.onclick = () => { $('fInst').value = el.dataset.inst; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  let g = agrupar(rows,'inst');
+  g.sort(instSort==='k' ? (a,b)=>a.k.localeCompare(b.k,'es') : instSort==='pct' ? (a,b)=>(b.pct-a.pct)||(b.tot-a.tot) : (a,b)=>(b.tot-a.tot)||(b.pct-a.pct));
+  const LIM = 16, show = instAll ? g : g.slice(0, LIM), max = Math.max(1, ...g.map(o=>o.tot));
+  $('instList').innerHTML = show.map(o => `<div class="irow" data-inst="${esc(o.k)}" title="${esc(o.k)} · NIT ${esc(o.nit)}">
+      <div class="iname">${esc(o.k)}</div>
+      <div class="ibar" style="width:${Math.max(6,o.tot/max*100).toFixed(1)}%"><span class="c" style="width:0" data-w="${(o.pct*100).toFixed(1)}%"></span><span class="p" style="width:0" data-w="${(100-o.pct*100).toFixed(1)}%"></span></div>
+      <div class="inum"><b>${fmt(o.c)}</b> / ${fmt(o.tot)} · ${Math.round(o.pct*100)}%</div></div>`).join('') || '<div class="muted">Sin datos</div>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$('instList').querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w)));
+  $('instList').querySelectorAll('.irow').forEach(el => el.onclick = () => { $('fInst').value = el.dataset.inst; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  $('instMore').classList.toggle('hidden', g.length <= LIM);
+  $('instMore').textContent = instAll ? 'Ver menos' : `Ver las ${g.length} instituciones`;
 }
 
 function personasVisibles(){
   const q = $('q').value.trim().toLowerCase();
-  return filtrados().filter(x => !q || [x.nom,x.doc,x.mail].some(v => String(v).toLowerCase().includes(q)));
+  return filtrados().filter(x => !q || [x.nom,x.doc,x.mail,x.inst].some(v => String(v).toLowerCase().includes(q)));
 }
 
 function renderPersonas(){
   const rows = personasVisibles();
   $('cntP').textContent = '(' + fmt(rows.length) + ')';
-  const show = rows.slice(0, 800);
-  $('tPer').innerHTML = '<thead><tr><th>AF</th><th>Grupo</th><th>Cédula</th><th>Nombre</th><th>Correo</th><th>Institución</th><th>Estado</th><th>Certificado</th></tr></thead><tbody>' +
-    show.map(x => `<tr><td>${esc(x.af)}</td><td>${esc(x.g)}</td><td>${esc(x.doc)}</td><td>${esc(x.nom)}</td><td>${esc(x.mail)}</td><td>${esc(x.inst)}</td>
-      <td><span class="pill ${esCert(x)?'c':'p'}">${esCert(x)?'Certificado':'No certificado'}</span>${x.det&&!esCert(x)?`<div class="muted">${esc(x.det)}</div>`:''}</td>
-      <td>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Ver PDF</a>`:''}</td></tr>`).join('') + '</tbody>' +
-    (rows.length > show.length ? `<tfoot><tr><td colspan="8" class="muted">Mostrando 800 de ${fmt(rows.length)}. Usa los filtros o el buscador, o descarga el CSV.</td></tr></tfoot>` : '');
+  const show = rows.slice(0, 1000);
+  $('tPer').innerHTML = '<thead><tr><th>AF</th><th>Modalidad</th><th>Grupo</th><th>Cédula</th><th>Nombre</th><th>Correo</th><th>Institución</th><th>Estado</th><th>Certificado</th></tr></thead><tbody>' +
+    show.map(x => { const id = driveId(x.link);
+      return `<tr><td>${esc(x.af)}</td><td>${esc(x.mod)}</td><td>${esc(x.g)}</td><td>${esc(x.doc)}</td><td>${esc(x.nom)}</td><td>${esc(x.mail)}</td><td>${esc(x.inst)}</td>
+      <td><span class="pill ${esCert(x)?'c':'p'}">${esCert(x)?'Certificado':'No certificado'}</span></td>
+      <td>${id?`<div class="acts"><button class="act" type="button" data-id="${id}" data-nom="${esc(x.nom)}" data-af="${esc(x.af)}" aria-label="Previsualizar certificado de ${esc(x.nom)}">${ICON_EYE}<span>Previsualizar certificado</span></button><a class="act dl" href="${urlDown(id)}" target="_blank" rel="noopener" aria-label="Descargar certificado de ${esc(x.nom)}">${ICON_DL}<span>Descargar certificado</span></a></div>`:'<span class="muted">Sin certificado</span>'}</td></tr>`; }).join('') + '</tbody>' +
+    (rows.length > show.length ? `<tfoot><tr><td colspan="9" class="muted">Mostrando 1.000 de ${fmt(rows.length)}. Usa los filtros o el buscador, o descarga el CSV.</td></tr></tfoot>` : '');
 }
+
+$('tPer').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if(!b) return; abrirVisor(b.dataset.id, b.dataset.nom, b.dataset.af); });
+function abrirVisor(id, nom, af){
+  $('vTitle').textContent = `${nom} · ${af}`; $('vFrame').src = urlPrev(id); $('vDown').href = urlDown(id);
+  const d = $('viewer'); if (d.showModal) d.showModal(); else d.setAttribute('open','');
+}
+function cerrarVisor(){ const d = $('viewer'); $('vFrame').src = 'about:blank'; if (d.close) d.close(); else d.removeAttribute('open'); }
+$('vClose').onclick = cerrarVisor;
+$('viewer').addEventListener('click', e => { if (e.target === $('viewer')) cerrarVisor(); });
+$('viewer').addEventListener('cancel', () => { $('vFrame').src = 'about:blank'; });
 
 $('csv').onclick = () => {
   const rows = personasVisibles();
-  const H = ['NUMERO AF','ACCION DE FORMACION','GRUPO','NUMERO IDENTIFICACION','NOMBRE COMPLETO','CORREO CRM','INSTITUCION AFILIADA','NIT','ESTADO','DETALLE','LINK DRIVE'];
+  const H = ['NUMERO AF','MODALIDAD','ACCION DE FORMACION','GRUPO','NUMERO IDENTIFICACION','NOMBRE COMPLETO','CORREO CRM','INSTITUCION AFILIADA','NIT','ESTADO','LINK DRIVE'];
   const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
-  const txt = '\ufeff' + [H.join(';')].concat(rows.map(x => [x.af,x.acc,x.g,x.doc,x.nom,x.mail,x.inst,x.nit,x.est,x.det,x.link].map(q).join(';'))).join('\r\n');
+  const txt = '\ufeff' + [H.join(';')].concat(rows.map(x => [x.af,x.mod,x.acc,x.g,x.doc,x.nom,x.mail,x.inst,x.nit,x.est,x.link].map(q).join(';'))).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})); a.download = 'afiliados_pfce2026.csv'; a.click();
 };
 </script>
