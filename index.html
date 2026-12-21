@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tablero Afiliados PFCE 2026 · ADECOPRIA</title>
+<style>
+  :root{
+    --bg:#f3f5f8; --panel:#ffffff; --ink:#14213d; --muted:#5f6b7a; --line:#e1e6ee;
+    --navy:#032b7a; --blue:#0048a8; --green:#0f3b2e; --sena:#39a935;
+    --cert:#1f7a5a; --cert-soft:#dcefe6; --pend:#e9a23b; --pend-soft:#fbefd9; --acc:#0048a8;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+  .brand{background:#fff;border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand img.fce{height:52px} .brand img.aliados{height:46px}
+  header{background:linear-gradient(115deg,var(--navy) 0%,var(--blue) 60%,#1666c9 100%);color:#fff;padding:26px 28px 30px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(57,169,53,.18)}
+  header .wrap{max-width:1280px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+  header .eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#bfe6b7;font-weight:700}
+  header h1{margin:6px 0 4px;font-size:26px;font-weight:700;letter-spacing:.2px}
+  header small{opacity:.85;font-size:12.5px}
+  header button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer;font:inherit}
+  footer{max-width:1280px;margin:0 auto;padding:10px 24px 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  footer img.hash{height:30px} footer img.anos{height:46px}
+  footer .src{font-size:11.5px;color:var(--muted);flex:1;text-align:center}
+  main{max-width:1280px;margin:0 auto;padding:22px 24px 60px}
+  .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;align-items:end}
+  .filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+  select,input[type=search],input[type=text],input[type=password]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:200px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 2px rgba(20,33,61,.04)}
+  .kpi.c{border-top-color:var(--cert)} .kpi.p{border-top-color:var(--pend)} .kpi.x{background:var(--green);border-color:var(--green);border-top-color:var(--sena);color:#fff} .kpi.x .lbl{color:#bfe6b7}
+  .kpi .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .kpi .val{font-size:30px;font-weight:650;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi.c .val{color:var(--cert)} .kpi.p .val{color:#c07d16}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .card h2{font-size:14px;margin:0 0 12px;font-weight:700;color:var(--navy)}
+  .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+  .bar-row .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar{display:flex;height:16px;background:#eef0ee;border-radius:3px;overflow:hidden}
+  .bar span{height:100%}
+  .bar .c{background:var(--cert)} .bar .p{background:var(--pend)}
+  .bar-row .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:#fff}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tr.click{cursor:pointer} tr.click:hover td{background:#f7f9f8}
+  .scroll{max-height:460px;overflow:auto}
+  .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+  .pill.c{background:var(--cert-soft);color:var(--cert)} .pill.p{background:var(--pend-soft);color:#a8670c}
+  .row-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .btn{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit}
+  .btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--line)}
+  .muted{color:var(--muted);font-size:12px}
+  a{color:var(--acc)}
+  /* login */
+  #login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:18px;background:linear-gradient(115deg,var(--navy),var(--blue))}
+  #login .logos{background:#fff;border-radius:12px;padding:14px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:520px}
+  #login .logos img{height:40px}
+  #login form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px}
+  #login h1{margin:0;font-size:19px;color:var(--acc)}
+  #login input{width:100%}
+  #login .err{color:#c0392b;font-size:13px;min-height:16px}
+  .hidden{display:none!important}
+  @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 90px}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="logos"><img src="assets/fce.png" alt="Formación Continua Especializada"><img src="assets/aliados.png" alt="SENA, ADECOPRIA y Advanced Education"></div>
+  <form id="loginForm" autocomplete="on">
+    <h1>Tablero Afiliados PFCE 2026</h1>
+    <div class="muted">ADECOPRIA · Convenio CO1.PCCNTR.10056264 · Inscritos vs certificados</div>
+    <label class="muted">Usuario<input type="text" id="u" autocomplete="username" required></label>
+    <label class="muted">Clave<input type="password" id="p" autocomplete="current-password" required></label>
+    <div class="err" id="err"></div>
+    <button class="btn" type="submit" id="go">Ingresar</button>
+  </form>
+</section>
+
+<div id="app" class="hidden">
+  <div class="brand"><img class="fce" src="assets/fce.png" alt="Formación Continua Especializada"><img class="aliados" src="assets/aliados.png" alt="SENA, ADECOPRIA y Advanced Education"></div>
+  <header><div class="wrap">
+    <div>
+      <div class="eyebrow">Tablero · Afiliados ADECOPRIA</div>
+      <h1>Inscritos vs certificados · AF1 a AF7</h1>
+      <small id="stamp"></small>
+    </div>
+    <button id="logout">Salir</button>
+  </div></header>
+  <main>
+    <div class="filters">
+      <label>Acción de formación<select id="fAF"><option value="">Todas</option></select></label>
+      <label>Institución<select id="fInst"><option value="">Todas</option></select></label>
+      <label>Estado<select id="fEst"><option value="">Todos</option><option>CERTIFICADO</option><option>NO CERTIFICADO</option></select></label>
+      <button class="btn ghost" id="reset" type="button">Limpiar filtros</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Inscritos</div><div class="val" id="kTot">0</div></div>
+      <div class="kpi c"><div class="lbl">Certificados</div><div class="val" id="kCert">0</div></div>
+      <div class="kpi p"><div class="lbl">No certificados</div><div class="val" id="kPend">0</div></div>
+      <div class="kpi x"><div class="lbl">% certificación</div><div class="val" id="kPct">0%</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Por acción de formación</h2>
+        <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span></div>
+        <div id="byAF"></div>
+      </div>
+      <div class="card">
+        <h2>Instituciones con más inscritos</h2>
+        <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span></div>
+        <div id="byInstTop"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
+      <div class="row-head"><h2 style="margin:0">Detalle por institución</h2><span class="muted">Clic en una institución para filtrar</span></div>
+      <div class="scroll"><table id="tInst"></table></div>
+    </div>
+
+    <div class="card">
+      <div class="row-head">
+        <h2 style="margin:0">Participantes <span class="muted" id="cntP"></span></h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="search" id="q" placeholder="Buscar nombre, cédula o correo">
+          <button class="btn ghost" id="csv" type="button">Descargar CSV</button>
+        </div>
+      </div>
+      <div class="scroll"><table id="tPer"></table></div>
+    </div>
+  </main>
+  <footer><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><div class="src">Fuente: cargue SEP, certificados SEP y CRM · Convenio CO1.PCCNTR.10056264 · ADECOPRIA</div><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></footer>
+</div>
+
+<script>
+// URL de la aplicación web de Apps Script (Implementar > Aplicación web)
+const API_URL = 'https://script.google.com/macros/s/AKfycbz2v4xq98EXX-x2rhmau2_HbXsjDi1z8GIk-FthT9Q0oX1mYZb7ip8MM8NUNHJFtDUx/exec';
+
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('es-CO');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DATA = [], instSort = {k:'tot', d:-1};
+
+async function cargar(usuario, clave){
+  const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({usuario, clave})});
+  return r.json();
+}
+
+$('loginForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Cargando…';
+  try{
+    const res = await cargar($('u').value, $('p').value);
+    if(!res.ok){ $('err').textContent = res.error || 'No se pudo ingresar'; return; }
+    $('p').value = '';
+    iniciar(res);
+  }catch(e){ $('err').textContent = 'No se pudo conectar con el servidor'; }
+  finally{ $('go').disabled = false; $('go').textContent = 'Ingresar'; }
+});
+$('logout').onclick = () => { DATA = []; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); };
+
+function iniciar(res){
+  const h = res.encabezados.map(x => x.trim().toUpperCase());
+  const ix = name => h.indexOf(name);
+  const col = {af:ix('NUMERO AF'), acc:ix('ACCION DE FORMACION'), g:ix('GRUPO'), doc:ix('NÚMERO IDENTIFICACIÓN'), nom:ix('NOMBRE COMPLETO'),
+    mail:ix('CORREO CRM'), inst:ix('INSTITUCIÓN AFILIADA'), nit:ix('NIT INSTITUCIÓN'), est:ix('ESTADO'), det:ix('DETALLE'), link:ix('LINK DRIVE')};
+  DATA = res.filas.map(r => ({af:r[col.af], acc:r[col.acc], g:r[col.g], doc:r[col.doc], nom:r[col.nom], mail:r[col.mail],
+    inst:r[col.inst], nit:r[col.nit], est:(r[col.est]||'').toUpperCase(), det:col.det>=0?r[col.det]:'', link:col.link>=0?r[col.link]:''}));
+  $('stamp').textContent = 'Datos al ' + res.generado + ' · ' + fmt(DATA.length) + ' registros';
+  const afs = [...new Set(DATA.map(x=>x.af))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
+  $('fAF').innerHTML = '<option value="">Todas</option>' + afs.map(a=>`<option>${esc(a)}</option>`).join('');
+  const insts = [...new Set(DATA.map(x=>x.inst))].sort((a,b)=>a.localeCompare(b,'es'));
+  $('fInst').innerHTML = '<option value="">Todas</option>' + insts.map(a=>`<option>${esc(a)}</option>`).join('');
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  render();
+}
+
+['fAF','fInst','fEst'].forEach(id => $(id).addEventListener('change', render));
+$('q').addEventListener('input', renderPersonas);
+$('reset').onclick = () => { $('fAF').value=''; $('fInst').value=''; $('fEst').value=''; $('q').value=''; render(); };
+
+const filtrados = () => DATA.filter(x => (!$('fAF').value || x.af===$('fAF').value) && (!$('fInst').value || x.inst===$('fInst').value) && (!$('fEst').value || x.est===$('fEst').value));
+const esCert = x => x.est === 'CERTIFICADO';
+
+function agrupar(rows, key){
+  const m = new Map();
+  rows.forEach(x => { const k = x[key]; const o = m.get(k) || {k, tot:0, c:0, p:0, nit:x.nit}; o.tot++; esCert(x) ? o.c++ : o.p++; m.set(k,o); });
+  return [...m.values()];
+}
+
+function barras(el, items, label){
+  const max = Math.max(1, ...items.map(o=>o.tot));
+  $(el).innerHTML = items.map(o => `
+    <div class="bar-row" title="${esc(o.k)}">
+      <div class="name">${esc(label(o))}</div>
+      <div class="bar" style="width:${(o.tot/max*100).toFixed(1)}%"><span class="c" style="width:${o.tot?o.c/o.tot*100:0}%"></span><span class="p" style="width:${o.tot?o.p/o.tot*100:0}%"></span></div>
+      <div class="num">${fmt(o.c)} / ${fmt(o.tot)}</div>
+    </div>`).join('') || '<div class="muted">Sin datos</div>';
+}
+
+function render(){
+  const rows = filtrados();
+  const c = rows.filter(esCert).length, t = rows.length;
+  $('kTot').textContent = fmt(t); $('kCert').textContent = fmt(c); $('kPend').textContent = fmt(t-c);
+  $('kPct').textContent = t ? (c/t*100).toFixed(1).replace('.',',') + '%' : '0%';
+
+  const af = agrupar(rows,'af').sort((a,b)=>a.k.localeCompare(b.k,'es',{numeric:true}));
+  barras('byAF', af, o => o.k);
+  const inst = agrupar(rows,'inst').sort((a,b)=>b.tot-a.tot).slice(0,10);
+  barras('byInstTop', inst, o => o.k);
+  renderInst(rows); renderPersonas();
+}
+
+function renderInst(rows){
+  rows = rows || filtrados();
+  const g = agrupar(rows,'inst').map(o => ({...o, pct: o.tot ? o.c/o.tot : 0}));
+  const k = instSort.k;
+  g.sort((a,b) => (typeof a[k]==='string' ? a[k].localeCompare(b[k],'es') : a[k]-b[k]) * instSort.d);
+  const th = (key, txt, n) => `<th class="${n?'n':''}" data-k="${key}">${txt}${instSort.k===key?(instSort.d>0?' ▲':' ▼'):''}</th>`;
+  $('tInst').innerHTML = `<thead><tr>${th('k','Institución')}${th('nit','NIT')}${th('tot','Inscritos',1)}${th('c','Certificados',1)}${th('p','No certificados',1)}${th('pct','% cert.',1)}</tr></thead><tbody>` +
+    g.map(o => `<tr class="click" data-inst="${esc(o.k)}"><td>${esc(o.k)}</td><td>${esc(o.nit)}</td><td class="n">${fmt(o.tot)}</td><td class="n">${fmt(o.c)}</td><td class="n">${fmt(o.p)}</td><td class="n">${(o.pct*100).toFixed(1).replace('.',',')}%</td></tr>`).join('') + '</tbody>';
+  $('tInst').querySelectorAll('th').forEach(el => el.onclick = () => { const kk = el.dataset.k; instSort = {k:kk, d: instSort.k===kk ? -instSort.d : (kk==='k'||kk==='nit'?1:-1)}; renderInst(); });
+  $('tInst').querySelectorAll('tr.click').forEach(el => el.onclick = () => { $('fInst').value = el.dataset.inst; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+}
+
+function personasVisibles(){
+  const q = $('q').value.trim().toLowerCase();
+  return filtrados().filter(x => !q || [x.nom,x.doc,x.mail].some(v => String(v).toLowerCase().includes(q)));
+}
+
+function renderPersonas(){
+  const rows = personasVisibles();
+  $('cntP').textContent = '(' + fmt(rows.length) + ')';
+  const show = rows.slice(0, 800);
+  $('tPer').innerHTML = '<thead><tr><th>AF</th><th>Grupo</th><th>Cédula</th><th>Nombre</th><th>Correo</th><th>Institución</th><th>Estado</th><th>Certificado</th></tr></thead><tbody>' +
+    show.map(x => `<tr><td>${esc(x.af)}</td><td>${esc(x.g)}</td><td>${esc(x.doc)}</td><td>${esc(x.nom)}</td><td>${esc(x.mail)}</td><td>${esc(x.inst)}</td>
+      <td><span class="pill ${esCert(x)?'c':'p'}">${esCert(x)?'Certificado':'No certificado'}</span>${x.det&&!esCert(x)?`<div class="muted">${esc(x.det)}</div>`:''}</td>
+      <td>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Ver PDF</a>`:''}</td></tr>`).join('') + '</tbody>' +
+    (rows.length > show.length ? `<tfoot><tr><td colspan="8" class="muted">Mostrando 800 de ${fmt(rows.length)}. Usa los filtros o el buscador, o descarga el CSV.</td></tr></tfoot>` : '');
+}
+
+$('csv').onclick = () => {
+  const rows = personasVisibles();
+  const H = ['NUMERO AF','ACCION DE FORMACION','GRUPO','NUMERO IDENTIFICACION','NOMBRE COMPLETO','CORREO CRM','INSTITUCION AFILIADA','NIT','ESTADO','DETALLE','LINK DRIVE'];
+  const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+  const txt = '\ufeff' + [H.join(';')].concat(rows.map(x => [x.af,x.acc,x.g,x.doc,x.nom,x.mail,x.inst,x.nit,x.est,x.det,x.link].map(q).join(';'))).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})); a.download = 'afiliados_pfce2026.csv'; a.click();
+};
+</script>
+</body>
+</html>
