@@ -267,6 +267,14 @@
   #tPer .ck{width:42px;text-align:center} #tPer input[type=checkbox]{width:18px;height:18px;accent-color:var(--navy);cursor:pointer}
   #tPer tr.picked td{background:var(--tp)!important}
   .tbl-wrap.base{border-radius:0!important}
+  .svc{display:block;overflow:visible;font-family:inherit}
+  .svc text{font-size:12px;fill:#5f6b7a}
+  .svc text.xl{fill:#3b4656;font-weight:600}
+  .svc text.yl{fill:#3b4656;font-size:12px}
+  .svc .gl{stroke:#eef1f5;stroke-width:1} .svc .ax{stroke:#cfd6e0;stroke-width:1}
+  .svc .hv{fill:transparent} .svc .hv.on{fill:rgba(20,33,61,.05)}
+  .sv{position:relative} .sv .dn-tip{min-width:200px} .dn-tip div{margin-top:2px}
+  .dn-tip .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
   .afv2{display:inline-flex;gap:3px;white-space:nowrap}
   .afv2 b,.aflegend b{display:inline-block;min-width:26px;text-align:center;border-radius:6px;padding:3px 5px;font-size:12.5px;font-variant-numeric:tabular-nums}
   .vc{background:#dcefe6;color:#1f7a5a}.vn{background:#fbe6cc;color:#a8570c}.vn.z{background:#f2f4f7;color:#b3bcc9;font-weight:500}
@@ -569,8 +577,8 @@
       </div>
       <div class="card s4 full-md">
         <div class="head"><div><h2>Tasa de certificación por AF</h2><p class="sub">Porcentaje de inscritos que quedaron certificados.</p></div>
-          <div class="legend"><span><i style="background:var(--blue)"></i>Virtual</span><span><i style="background:var(--sena)"></i>Presencial</span><span><i style="background:var(--pend)"></i>Híbrida</span></div></div>
-        <div class="chart h240"><canvas id="cRate"></canvas></div>
+          <div class="legend"><span><i style="background:#0048a8"></i>Virtual</span><span><i style="background:var(--sena)"></i>Presencial</span><span><i style="background:var(--pend)"></i>Híbrida</span></div></div>
+        <div class="chart h240 sv" id="cRate"></div>
       </div>
     </div>
 
@@ -578,7 +586,7 @@
       <div class="card s7">
         <div class="head"><div><h2>Inscritos y certificados por acción de formación</h2><p class="sub">Barras: personas. Línea: tasa de certificación.</p></div>
           <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span><span><i style="background:var(--navy)"></i>% certificación</span></div></div>
-        <div class="chart h320"><canvas id="cAF"></canvas></div>
+        <div class="chart h320 sv" id="cAF"></div>
       </div>
       <div class="card s5">
         <h2>Mapa de grupos</h2><p class="sub">Cada casilla es un grupo: certificados / inscritos. El color muestra la tasa.</p>
@@ -624,7 +632,7 @@
         <div class="card s7">
           <div class="head"><div><h2>Instituciones con más inscritos</h2><p class="sub">Las 12 primeras según el orden y la búsqueda actuales. Clic en una barra para ver el detalle.</p></div>
             <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span></div></div>
-          <div class="chart" style="height:400px"><canvas id="cInstTop"></canvas></div>
+          <div class="chart sv" style="height:400px" id="cInstTop"></div>
         </div>
         <div class="card s5">
           <div class="head"><div><h2>Resultado de certificación por institución</h2><p class="sub">Número de instituciones según el % de sus inscritos que quedó CERTIFICADO.</p></div></div>
@@ -754,7 +762,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '19';
+const BUILD = '20';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
@@ -832,6 +840,58 @@ function agrupar(rows, key){
   return [...m.values()].map(o => ({...o, pct: o.tot ? o.c/o.tot : 0}));
 }
 
+// ---------- Gráficos en SVG (vectoriales: nítidos en cualquier pantalla y zoom) ----------
+function niceMax(v){ if (v <= 0) return 10; const p = 10 ** Math.floor(Math.log10(v)), n = v/p; return ([1,1.2,1.5,2,2.5,3,4,5,6,8,10].find(k=>n<=k)) * p; }
+function svgChart(id, spec){ const el = $(id); if (!el) return; el._spec = spec; dibujarSvg(el);
+  if (!el._ro && window.ResizeObserver){ el._ro = new ResizeObserver(()=>{ if (el._w !== el.clientWidth && el.clientWidth) dibujarSvg(el); }); el._ro.observe(el); } }
+function curvaMonotona(P){ if (P.length < 2) return ''; const n = P.length, d = [], m = [];
+  for (let i=0;i<n-1;i++) d.push((P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]));
+  m[0]=d[0]; m[n-1]=d[n-2]; for (let i=1;i<n-1;i++) m[i] = d[i-1]*d[i] <= 0 ? 0 : (d[i-1]+d[i])/2;
+  for (let i=0;i<n-1;i++){ if (d[i]===0){ m[i]=0; m[i+1]=0; continue; } const a=m[i]/d[i], b=m[i+1]/d[i], h=a*a+b*b; if (h>9){ const t=3/Math.sqrt(h); m[i]=t*a*d[i]; m[i+1]=t*b*d[i]; } }
+  let s = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`; for (let i=0;i<n-1;i++){ const dx=(P[i+1][0]-P[i][0])/3; s += ` C${(P[i][0]+dx).toFixed(1)},${(P[i][1]+m[i]*dx).toFixed(1)} ${(P[i+1][0]-dx).toFixed(1)},${(P[i+1][1]-m[i+1]*dx).toFixed(1)} ${P[i+1][0].toFixed(1)},${P[i+1][1].toFixed(1)}`; } return s; }
+function barPath(x,y,w,h,r,horiz){ if (h <= 0 || w <= 0) return ''; r = Math.min(r, horiz ? h/2 : w/2, horiz ? w : h);
+  return horiz ? `M${x},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} H${x} Z`
+               : `M${x},${y+h} V${y+r} Q${x},${y} ${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h} Z`; }
+function dibujarSvg(el){
+  const S = el._spec, W = el.clientWidth, H = el.clientHeight; if (!W || !H) return; el._w = W;
+  const n = S.labels.length, tot = S.labels.map((_,i)=>S.stacks.reduce((a,st)=>a+(st.vals[i]||0),0));
+  const tx = (x,y,t,a='end',cls='') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${cls}">${esc(String(t))}</text>`;
+  let g = '', hov = '';
+  if (!S.horiz){
+    const L = S.yTitle ? 58 : 46, Rr = S.line ? 46 : 12, T = 14, B = 28, pw = W-L-Rr, ph = H-T-B;
+    const yMax = S.yMax || niceMax(Math.max(...tot)*1.08), steps = S.yMax===100 ? 10 : 5, Y = v => T + ph - v/yMax*ph;
+    for (let k=0;k<=steps;k++){ const v = yMax/steps*k, y = Y(v).toFixed(1); g += `<line x1="${L}" x2="${L+pw}" y1="${y}" y2="${y}" class="gl"/>` + tx(L-8, +y+4, S.yFmt ? S.yFmt(Math.round(v)) : fmt(Math.round(v))); }
+    if (S.line){ const Y2 = v => T + ph - v/110*ph; for (let k=0;k<=10;k++) g += tx(L+pw+8, (Y2(k*10)+4).toFixed(1), (k*10)+'%', 'start'); }
+    if (S.yTitle) g += `<text transform="translate(14 ${T+ph/2}) rotate(-90)" text-anchor="middle">${S.yTitle}</text>`;
+    const band = pw/n, bw = Math.min(S.maxBar||48, band*.62);
+    S.labels.forEach((lab,i)=>{ const cx = L + band*i + band/2; let acc = 0; const segs = S.stacks.map(st=>({v:st.vals[i]||0, c:st.colors?st.colors[i]:st.color})).filter(z=>z.v>0);
+      segs.forEach((z,si)=>{ const y0 = Y(acc), y1 = Y(acc+z.v); acc += z.v; const top = si===segs.length-1;
+        g += top ? `<path d="${barPath(cx-bw/2, y1, bw, y0-y1, 6)}" fill="${z.c}"/>` : `<rect x="${(cx-bw/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${(y0-y1).toFixed(1)}" fill="${z.c}"/>`; });
+      g += tx(cx, T+ph+19, lab, 'middle', 'xl');
+      hov += `<rect class="hv" data-i="${i}" x="${(L+band*i).toFixed(1)}" y="${T}" width="${band.toFixed(1)}" height="${ph}"/>`; });
+    g += `<line x1="${L}" x2="${L+pw}" y1="${T+ph}" y2="${T+ph}" class="ax"/>`;
+    if (S.line){ const Y2 = v => T + ph - v/110*ph; const P = S.line.vals.map((v,i)=>[L+band*i+band/2, Y2(v)]);
+      g += `<path d="${curvaMonotona(P)}" fill="none" stroke="${S.line.color}" stroke-width="2.5" stroke-linecap="round"/>` + P.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${S.line.color}" stroke="#fff" stroke-width="1.5"/>`).join(''); }
+  } else {
+    const B = 26, T = 6, maxCh = Math.max(14, Math.floor(Math.min(270, W*.36)/6.4)), L = Math.min(270, W*.36) + 10, Rr = 14, pw = W-L-Rr, ph = H-T-B;
+    const xMax = niceMax(Math.max(...tot)*1.05), X = v => L + v/xMax*pw, band = ph/Math.max(n,1), bh = Math.min(S.maxBar||22, band*.66);
+    for (let k=0;k<=5;k++){ const v = xMax/5*k, x = X(v).toFixed(1); g += `<line x1="${x}" x2="${x}" y1="${T}" y2="${T+ph}" class="gl"/>` + tx(x, T+ph+17, fmt(Math.round(v)), 'middle'); }
+    S.labels.forEach((lab,i)=>{ const cy = T + band*i + band/2; let acc = 0; const segs = S.stacks.map(st=>({v:st.vals[i]||0, c:st.color})).filter(z=>z.v>0);
+      segs.forEach((z,si)=>{ const x0 = X(acc), x1 = X(acc+z.v); acc += z.v; const last = si===segs.length-1;
+        g += last ? `<path d="${barPath(x0, cy-bh/2, x1-x0, bh, 5, true)}" fill="${z.c}"/>` : `<rect x="${x0.toFixed(1)}" y="${(cy-bh/2).toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="${bh.toFixed(1)}" fill="${z.c}"/>`; });
+      g += tx(L-10, cy+4, lab.length>maxCh ? lab.slice(0,maxCh-1)+'…' : lab, 'end', 'yl');
+      hov += `<rect class="hv" data-i="${i}" x="0" y="${(T+band*i).toFixed(1)}" width="${W}" height="${band.toFixed(1)}"/>`; });
+    g += `<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}" class="ax"/>`;
+  }
+  el.innerHTML = `<svg class="svc" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${g}${hov}</svg><div class="dn-tip hidden"></div>`;
+  const svg = el.querySelector('svg'), tip = el.querySelector('.dn-tip');
+  svg.onmousemove = e => { const r = e.target.closest('.hv'); svg.querySelectorAll('.hv.on').forEach(z=>z!==r&&z.classList.remove('on')); if (!r || !S.tip){ tip.classList.add('hidden'); return; } r.classList.add('on');
+    tip.innerHTML = S.tip(+r.dataset.i); tip.classList.remove('hidden'); const b = el.getBoundingClientRect(); let x = e.clientX-b.left+14, y = e.clientY-b.top+14; if (x+tip.offsetWidth > W) x = e.clientX-b.left-tip.offsetWidth-14; if (y+tip.offsetHeight > H) y = H-tip.offsetHeight-4; tip.style.left = x+'px'; tip.style.top = Math.max(0,y)+'px'; };
+  svg.onmouseleave = () => { tip.classList.add('hidden'); svg.querySelectorAll('.hv.on').forEach(z=>z.classList.remove('on')); };
+  svg.style.cursor = S.onClick ? 'pointer' : 'default';
+  if (S.onClick) svg.onclick = e => { const r = e.target.closest('.hv'); if (r) S.onClick(+r.dataset.i); };
+}
+
 function chart(id, cfg){
   if (!window.Chart) return;
   if (charts[id]) { charts[id].data = cfg.data; charts[id].options = cfg.options; charts[id].update(); return; }
@@ -883,17 +943,14 @@ function render(){
 
   // por AF
   const af = agrupar(rows,'af').sort((a,b)=>a.k.localeCompare(b.k,'es',{numeric:true}));
-  chart('cRate', {type:'bar', data:{labels:af.map(o=>o.k), datasets:[{data:af.map(o=>+(o.pct*100).toFixed(1)), backgroundColor:af.map(o=>({Virtual:COL.blue,Presencial:COL.sena,'Híbrida':COL.pend}[MOD[o.k]]||COL.navy)), borderRadius:6, maxBarThickness:34}]},
-    options:{scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'},grid:{color:'#eef1f5'}},x:{grid:{display:false}}},
-      plugins:{tooltip:{callbacks:{label:ctx=>` ${ctx.raw.toString().replace('.',',')}% · ${MOD[ctx.label]}`}}}}});
-  chart('cAF', {data:{labels:af.map(o=>o.k), datasets:[
-      {type:'line', label:'% certificación', data:af.map(o=>+(o.pct*100).toFixed(1)), yAxisID:'y2', borderColor:COL.navy, backgroundColor:COL.navy, pointRadius:4, pointHoverRadius:6, tension:.3, cubicInterpolationMode:'monotone', clip:false, order:0},
-      {type:'bar', label:'Certificados', data:af.map(o=>o.c), backgroundColor:COL.cert, stack:'s', borderRadius:4, maxBarThickness:56, order:1},
-      {type:'bar', label:'No certificados', data:af.map(o=>o.p), backgroundColor:COL.pend, stack:'s', borderRadius:4, maxBarThickness:56, order:1}]},
-    options:{interaction:{mode:'index',intersect:false}, scales:{x:{stacked:true,grid:{display:false}}, y:{stacked:true,grace:'10%',grid:{color:'#eef1f5'},title:{display:true,text:'Personas'}},
-      y2:{position:'right',min:0,max:110,grid:{display:false},ticks:{stepSize:10,callback:v=>v<=100?v+'%':''}}},
-      layout:{padding:{top:8}},
-      plugins:{tooltip:{callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.dataset.yAxisID==='y2'?String(ctx.raw).replace('.',',')+'%':fmt(ctx.raw)}`}}}}});
+  const MODC = {Virtual:'#0048a8', Presencial:COL.sena, 'Híbrida':COL.pend};
+  svgChart('cRate', {labels:af.map(o=>o.k), yMax:100, yFmt:v=>v+'%', maxBar:40,
+    stacks:[{label:'% certificados', vals:af.map(o=>o.pct*100), colors:af.map(o=>MODC[MOD[o.k]]||COL.navy)}],
+    tip:i=>`<b>${af[i].k} · ${MOD[af[i].k]||''}</b><div>${pctTxt(af[i].pct)} certificados</div><div class="muted">${fmt(af[i].c)} de ${fmt(af[i].tot)} inscritos</div>`});
+  svgChart('cAF', {labels:af.map(o=>o.k), yTitle:'Personas', maxBar:60,
+    stacks:[{label:'Certificados', vals:af.map(o=>o.c), color:COL.cert}, {label:'No certificados', vals:af.map(o=>o.p), color:COL.pend}],
+    line:{label:'% certificación', vals:af.map(o=>o.pct*100), color:COL.navy},
+    tip:i=>`<b>${af[i].k}</b><div><i class="sw" style="background:${COL.cert}"></i>Certificados: <b>${fmt(af[i].c)}</b></div><div><i class="sw" style="background:${COL.pend}"></i>No certificados: <b>${fmt(af[i].p)}</b></div><div><i class="sw" style="background:${COL.navy}"></i>% certificación: <b>${pctTxt(af[i].pct)}</b></div><div class="muted">${fmt(af[i].tot)} inscritos</div>`});
 
   renderGeo(rows); renderMap(rows); renderHeat(rows);
   $('tabInstN').textContent = fmt(new Set(rows.map(x=>x.inst)).size); $('tabBaseN').textContent = fmt(rows.length);
@@ -1067,12 +1124,10 @@ function renderInst(rows){
   g.sort(instSort==='k' ? (a,b)=>a.k.localeCompare(b.k,'es') : instSort==='pct' ? (a,b)=>(b.pct-a.pct)||(b.tot-a.tot) : instSort==='pend' ? (a,b)=>(b.p-a.p)||(b.tot-a.tot) : (a,b)=>(b.tot-a.tot)||(b.pct-a.pct));
   $('instCount').textContent = `${fmt(g.length)} instituciones · ${fmt(g.reduce((a,o)=>a+o.tot,0))} inscritos. Clic en un título para ordenar; clic en una fila para ver el detalle.`;
   const top = g.slice(0,12);
-  chart('cInstTop', {type:'bar', data:{labels:top.map(o=>o.k.length>34?o.k.slice(0,33)+'…':o.k), datasets:[
-      {label:'Certificados', data:top.map(o=>o.c), backgroundColor:COL.cert, stack:'s', borderRadius:4, maxBarThickness:22},
-      {label:'No certificados', data:top.map(o=>o.p), backgroundColor:COL.pend, stack:'s', borderRadius:4, maxBarThickness:22}]},
-    options:{indexAxis:'y', interaction:{mode:'index',intersect:false}, scales:{x:{stacked:true,grid:{color:'#eef1f5'}}, y:{stacked:true,grid:{display:false},ticks:{autoSkip:false,font:{size:11.5}}}},
-      onClick:(e,els)=>{ if(els.length) abrirInst(top[els[0].index].k); },
-      plugins:{tooltip:{callbacks:{title:its=>top[its[0].dataIndex].k, footer:its=>{const o=top[its[0].dataIndex]; return `Total ${fmt(o.tot)} · ${pctTxt(o.pct)} certificados`;}}}}}});
+  svgChart('cInstTop', {horiz:true, labels:top.map(o=>o.k), maxBar:22,
+    stacks:[{label:'Certificados', vals:top.map(o=>o.c), color:COL.cert}, {label:'No certificados', vals:top.map(o=>o.p), color:COL.pend}],
+    tip:i=>{ const o=top[i]; return `<b>${esc(o.k)}</b><div><i class="sw" style="background:${COL.cert}"></i>Certificados: <b>${fmt(o.c)}</b></div><div><i class="sw" style="background:${COL.pend}"></i>No certificados: <b>${fmt(o.p)}</b></div><div class="muted">${fmt(o.tot)} inscritos · ${pctTxt(o.pct)} certificados</div>`; },
+    onClick:i=>abrirInst(top[i].k)});
   const LV = [['100%','Todos sus inscritos certificados',o=>o.pct>=1,'#1f7a5a'],['80% a 99%','certificados',o=>o.pct>=.8&&o.pct<1,'#39a935'],['60% a 79%','certificados',o=>o.pct>=.6&&o.pct<.8,'#b5cf3a'],['Menos de 60%','certificados',o=>o.pct<.6,'#e9a23b']];
   const nI = Math.max(1, g.length);
   $('instLvls').innerHTML = LV.map(([r,t,f,c])=>{ const n = g.filter(f).length; return `<div class="lvl"><div class="lt"><b>${r}</b><span>${t}</span></div><div class="lb"><i style="width:${(n/nI*100).toFixed(1)}%;background:${c}"></i></div><div class="ln"><b>${n}</b><span>${Math.round(n/nI*100)}%</span></div></div>`; }).join('');
