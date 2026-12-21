@@ -43,6 +43,19 @@ function doPost(e) {
   const sh = SpreadsheetApp.getActive().getSheetByName(HOJA_UNIVERSO);
   if (!sh) return json_({ ok: false, error: 'No existe la pestaña ' + HOJA_UNIVERSO });
 
+  // Certificado en PDF: solo se entregan archivos que estén en la columna LINK DRIVE de la hoja
+  if (body.accion === 'pdf') {
+    const id = String(body.id || '').replace(/[^\w-]/g, '');
+    const links = sh.getDataRange().getDisplayValues().map(r => r.join(' ')).join('\n');
+    if (!id || links.indexOf('/d/' + id) < 0) return json_({ ok: false, error: 'Certificado no encontrado en la hoja' });
+    try {
+      const blob = DriveApp.getFileById(id).getBlob();
+      return json_({ ok: true, nombre: blob.getName(), b64: Utilities.base64Encode(blob.getBytes()) });
+    } catch (err) {
+      return json_({ ok: false, error: 'No se pudo leer el certificado en Drive' });
+    }
+  }
+
   const valores = sh.getDataRange().getDisplayValues();
   const encabezados = valores.shift();
   const filas = valores.filter(r => r.some(v => v !== ''));
@@ -63,3 +76,6 @@ function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }
+
+// Ejecutar una vez desde el editor para autorizar el acceso a Drive (certificados en PDF)
+function autorizarDrive() { DriveApp.getRootFolder(); }

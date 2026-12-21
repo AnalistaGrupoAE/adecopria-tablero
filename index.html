@@ -130,11 +130,12 @@
   .muted{color:var(--muted);font-size:12px}
 
   /* visor de certificado */
-  dialog#viewer{border:0;border-radius:16px;padding:0;width:min(980px,96vw);height:min(92vh,880px);max-height:none;box-shadow:0 30px 80px rgba(3,43,122,.35);overflow:hidden}
+  dialog#viewer{border:0;border-radius:16px;padding:0;--vw:min(1120px,96vw,calc((92vh - 62px) * 1.38));width:var(--vw);height:calc(var(--vw) / 1.38 + 62px);max-height:none;max-width:none;margin:auto;box-shadow:0 30px 80px rgba(3,43,122,.35);overflow:hidden}
   dialog#viewer::backdrop{background:rgba(3,20,60,.55);backdrop-filter:blur(2px)}
   .vbar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
   .vbar .vt{font-weight:600;color:var(--navy);flex:1;min-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .vbody{height:calc(100% - 62px);background:#eef1f5}
+  .vbody{height:calc(100% - 62px);width:100%;background:#eef1f5;position:relative}
+  .vmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:20px}
   .vbody iframe{width:100%;height:100%;border:0}
   .x{border:0;background:#f1f4f8;border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:20px;line-height:1;color:var(--navy)}
 
@@ -262,6 +263,7 @@
     <div class="filters">
       <label>Acción de formación<select id="fAF"><option value="">Todas</option></select></label>
       <label>Modalidad<select id="fMod"><option value="">Todas</option><option>Virtual</option><option>Presencial</option><option>Híbrida</option></select></label>
+      <label>Departamento<select id="fDep"><option value="">Todos</option></select></label>
       <label>Institución<select id="fInst"><option value="">Todas</option></select></label>
       <label>Estado<select id="fEst"><option value="">Todos</option><option value="CERTIFICADO">Certificado</option><option value="NO CERTIFICADO">No certificado</option></select></label>
       <button class="reset" id="reset" type="button">Limpiar filtros</button>
@@ -307,6 +309,18 @@
     </div>
 
     <div class="grid">
+      <div class="card s4">
+        <div class="head"><div><h2>Por departamento</h2><p class="sub">Domicilio de los participantes según el cargue SEP.</p></div></div>
+        <div class="chart" id="wDep"><canvas id="cDep"></canvas></div>
+      </div>
+      <div class="card s8">
+        <div class="head"><div><h2>Municipios con más inscritos</h2><p class="sub">Los 12 municipios con más participantes. Clic en una barra para filtrar por su departamento.</p></div>
+          <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span></div></div>
+        <div class="chart" id="wMun"><canvas id="cMun"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid">
       <div class="card s12">
         <div class="head"><div><h2>Instituciones afiliadas</h2><p class="sub">Clic en una institución para ver solo sus datos.</p></div>
           <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
@@ -331,9 +345,9 @@
 
   <dialog id="viewer" aria-label="Certificado">
     <div class="vbar"><div class="vt" id="vTitle"></div>
-      <a class="act dl" id="vDown" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Descargar certificado</a>
+      <button class="act dl" id="vDown" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Descargar certificado</button>
       <button class="x" id="vClose" type="button" aria-label="Cerrar">×</button></div>
-    <div class="vbody"><iframe id="vFrame" title="Vista previa del certificado" allow="autoplay"></iframe></div>
+    <div class="vbody"><div class="vmsg" id="vMsg">Cargando certificado…</div><iframe id="vFrame" title="Vista previa del certificado"></iframe></div>
   </dialog>
 </div>
 
@@ -345,7 +359,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbz2v4xq98EXX-x2rhmau2_H
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('es-CO');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let DATA = [];
+let DATA = [], SESION = null;
 async function cargar(usuario, clave){
   const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({usuario, clave})});
   return r.json();
@@ -405,7 +419,7 @@ $('loginForm').addEventListener('submit', async ev => {
   try{
     const res = await cargar($('u').value, $('p').value);
     if(!res.ok){ $('err').textContent = (res.error || 'No se pudo ingresar') + '. Revisa los datos e intenta de nuevo.'; $('login').classList.remove('shake'); void $('login').offsetWidth; $('login').classList.add('shake'); return; }
-    $('p').value = '';
+    SESION = {usuario:$('u').value, clave:$('p').value}; $('p').value = '';
     iniciar(res);
   }catch(e){ $('err').textContent = 'No hay conexión con el servidor de datos. Revisa tu internet e intenta de nuevo.'; }
   finally{ $('go').disabled = false; $('go').textContent = 'Ingresar'; }
@@ -417,8 +431,6 @@ let instSort = 'tot', instAll = false, perSort = null, charts = {};
 const ICON_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
 const driveId = u => (String(u).match(/\/d\/([\w-]{20,})/)||String(u).match(/[?&]id=([\w-]{20,})/)||[])[1] || '';
-const urlPrev = id => `https://drive.google.com/file/d/${id}/preview`;
-const urlDown = id => `https://drive.google.com/uc?export=download&id=${id}`;
 
 if (window.Chart) {
   Chart.defaults.font.family = '"Instrument Sans","Segoe UI",Roboto,Arial,sans-serif';
@@ -428,15 +440,17 @@ if (window.Chart) {
   Chart.defaults.maintainAspectRatio = false;
 }
 
-$('logout').onclick = () => { DATA = []; Object.values(charts).forEach(c=>c.destroy()); charts = {}; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); window._flowStart(); window.scrollTo(0,0); };
+$('logout').onclick = () => { DATA = []; SESION = null; Object.values(charts).forEach(c=>c.destroy()); charts = {}; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); window._flowStart(); window.scrollTo(0,0); };
 
 function iniciar(res){
   const h = res.encabezados.map(x => x.trim().toUpperCase());
   const ix = n => h.indexOf(n);
   const col = {af:ix('NUMERO AF'), acc:ix('ACCION DE FORMACION'), g:ix('GRUPO'), doc:ix('NÚMERO IDENTIFICACIÓN'), nom:ix('NOMBRE COMPLETO'),
-    mail:ix('CORREO CRM'), inst:ix('INSTITUCIÓN AFILIADA'), nit:ix('NIT INSTITUCIÓN'), est:ix('ESTADO'), link:ix('LINK DRIVE')};
+    mail:ix('CORREO CRM'), inst:ix('INSTITUCIÓN AFILIADA'), nit:ix('NIT INSTITUCIÓN'), est:ix('ESTADO'), link:ix('LINK DRIVE'), dep:ix('DEPARTAMENTO'), mun:ix('MUNICIPIO')};
   DATA = res.filas.map(r => ({af:r[col.af], acc:r[col.acc], g:r[col.g], doc:r[col.doc], nom:r[col.nom], mail:r[col.mail],
-    inst:r[col.inst], nit:r[col.nit], est:(r[col.est]||'').toUpperCase(), link:col.link>=0?r[col.link]:'', mod:MOD[r[col.af]]||''}));
+    inst:r[col.inst], nit:r[col.nit], est:(r[col.est]||'').toUpperCase(), link:col.link>=0?r[col.link]:'', mod:MOD[r[col.af]]||'', dep:col.dep>=0?(r[col.dep]||'SIN DATO'):'SIN DATO', mun:col.mun>=0?(r[col.mun]||'SIN DATO'):'SIN DATO'}));
+  const deps = [...new Set(DATA.map(x=>x.dep))].sort((a,b)=>a.localeCompare(b,'es'));
+  $('fDep').innerHTML = '<option value="">Todos</option>' + deps.map(a=>`<option>${esc(a)}</option>`).join('');
   const afs = [...new Set(DATA.map(x=>x.af))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
   $('fAF').innerHTML = '<option value="">Todas</option>' + afs.map(a=>`<option>${esc(a)}</option>`).join('');
   const insts = [...new Set(DATA.map(x=>x.inst))].sort((a,b)=>a.localeCompare(b,'es'));
@@ -445,13 +459,13 @@ function iniciar(res){
   render();
 }
 
-['fAF','fMod','fInst','fEst'].forEach(id => $(id).addEventListener('change', render));
+['fAF','fMod','fDep','fInst','fEst'].forEach(id => $(id).addEventListener('change', render));
 $('q').addEventListener('input', renderPersonas);
-$('reset').onclick = () => { ['fAF','fMod','fInst','fEst','q'].forEach(id=>$(id).value=''); render(); };
+$('reset').onclick = () => { ['fAF','fMod','fDep','fInst','fEst','q'].forEach(id=>$(id).value=''); render(); };
 $('instSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; instSort = b.dataset.k; [...$('instSeg').children].forEach(x=>x.classList.toggle('on', x===b)); renderInst(filtrados()); });
 $('instMore').onclick = () => { instAll = !instAll; renderInst(filtrados()); };
 
-const filtrados = () => DATA.filter(x => (!$('fAF').value || x.af===$('fAF').value) && (!$('fMod').value || x.mod===$('fMod').value) && (!$('fInst').value || x.inst===$('fInst').value) && (!$('fEst').value || x.est===$('fEst').value));
+const filtrados = () => DATA.filter(x => (!$('fAF').value || x.af===$('fAF').value) && (!$('fMod').value || x.mod===$('fMod').value) && (!$('fDep').value || x.dep===$('fDep').value) && (!$('fInst').value || x.inst===$('fInst').value) && (!$('fEst').value || x.est===$('fEst').value));
 const esCert = x => x.est === 'CERTIFICADO';
 const pctTxt = v => (v*100).toFixed(1).replace('.',',') + '%';
 
@@ -510,7 +524,26 @@ function render(){
       layout:{padding:{top:8}},
       plugins:{tooltip:{callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.dataset.yAxisID==='y2'?String(ctx.raw).replace('.',',')+'%':fmt(ctx.raw)}`}}}}});
 
-  renderHeat(rows); renderInst(rows); renderPersonas();
+  renderGeo(rows); renderHeat(rows); renderInst(rows); renderPersonas();
+}
+
+
+const tcase = s => String(s).toLowerCase().replace(/(^|[\s.(-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\bD\.c\b/,'D.C.').replace(/(?<!^)\b(De|Del|La|Las|Los|Y)\b/g,w=>w.toLowerCase());
+function hbar(id, wrap, items, onClick){
+  $(wrap).style.height = Math.max(150, items.length*30 + 40) + 'px';
+  chart(id, {type:'bar', data:{labels:items.map(o=>tcase(o.k)), datasets:[
+      {label:'Certificados', data:items.map(o=>o.c), backgroundColor:COL.cert, stack:'s', borderRadius:4, maxBarThickness:22},
+      {label:'No certificados', data:items.map(o=>o.p), backgroundColor:COL.pend, stack:'s', borderRadius:4, maxBarThickness:22}]},
+    options:{indexAxis:'y', interaction:{mode:'index',intersect:false}, scales:{x:{stacked:true,grid:{color:'#eef1f5'}}, y:{stacked:true,grid:{display:false},ticks:{autoSkip:false}}},
+      onClick:(e,els)=>{ if(els.length && onClick) onClick(items[els[0].index]); },
+      plugins:{tooltip:{callbacks:{footer:its=>{const o=items[its[0].dataIndex]; return `Total ${fmt(o.tot)} · ${pctTxt(o.pct)} certificados`;}}}}}});
+}
+function renderGeo(rows){
+  const dep = agrupar(rows,'dep').sort((a,b)=>b.tot-a.tot);
+  hbar('cDep','wDep', dep, o => { $('fDep').value = o.k; render(); });
+  const munDep = {}; rows.forEach(x=>munDep[x.mun]=x.dep);
+  const mun = agrupar(rows,'mun').sort((a,b)=>b.tot-a.tot).slice(0,12);
+  hbar('cMun','wMun', mun, o => { $('fDep').value = munDep[o.k] || ''; render(); });
 }
 
 function heatColor(p){ // naranja suave -> verde SENA
@@ -559,25 +592,50 @@ function renderPersonas(){
     show.map(x => { const id = driveId(x.link);
       return `<tr><td>${esc(x.af)}</td><td>${esc(x.mod)}</td><td>${esc(x.g)}</td><td>${esc(x.doc)}</td><td>${esc(x.nom)}</td><td>${esc(x.mail)}</td><td>${esc(x.inst)}</td>
       <td><span class="pill ${esCert(x)?'c':'p'}">${esCert(x)?'Certificado':'No certificado'}</span></td>
-      <td>${id?`<div class="acts"><button class="act" type="button" data-id="${id}" data-nom="${esc(x.nom)}" data-af="${esc(x.af)}" aria-label="Previsualizar certificado de ${esc(x.nom)}">${ICON_EYE}<span>Previsualizar certificado</span></button><a class="act dl" href="${urlDown(id)}" target="_blank" rel="noopener" aria-label="Descargar certificado de ${esc(x.nom)}">${ICON_DL}<span>Descargar certificado</span></a></div>`:'<span class="muted">Sin certificado</span>'}</td></tr>`; }).join('') + '</tbody>' +
+      <td>${id?`<div class="acts"><button class="act" type="button" data-id="${id}" data-nom="${esc(x.nom)}" data-af="${esc(x.af)}" aria-label="Previsualizar certificado de ${esc(x.nom)}">${ICON_EYE}<span>Previsualizar certificado</span></button><button class="act dl" type="button" data-dl="${id}" data-nom="${esc(x.nom)}" data-af="${esc(x.af)}" aria-label="Descargar certificado de ${esc(x.nom)}">${ICON_DL}<span>Descargar certificado</span></button></div>`:'<span class="muted">Sin certificado</span>'}</td></tr>`; }).join('') + '</tbody>' +
     (rows.length > show.length ? `<tfoot><tr><td colspan="9" class="muted">Mostrando 1.000 de ${fmt(rows.length)}. Usa los filtros o el buscador, o descarga el CSV.</td></tr></tfoot>` : '');
 }
 
-$('tPer').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if(!b) return; abrirVisor(b.dataset.id, b.dataset.nom, b.dataset.af); });
-function abrirVisor(id, nom, af){
-  $('vTitle').textContent = `${nom} · ${af}`; $('vFrame').src = urlPrev(id); $('vDown').href = urlDown(id);
-  const d = $('viewer'); if (d.showModal) d.showModal(); else d.setAttribute('open','');
+const PDFS = new Map();
+async function traerPdf(id){
+  if (PDFS.has(id)) return PDFS.get(id);
+  if (!SESION) throw new Error('Vuelve a ingresar al tablero.');
+  const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({...SESION, accion:'pdf', id})});
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'No se pudo traer el certificado');
+  const bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+  const o = {url: URL.createObjectURL(new Blob([u8], {type:'application/pdf'})), nombre: j.nombre || ('certificado_'+id+'.pdf')};
+  PDFS.set(id, o); return o;
 }
-function cerrarVisor(){ const d = $('viewer'); $('vFrame').src = 'about:blank'; if (d.close) d.close(); else d.removeAttribute('open'); }
+async function descargar(id, btn){
+  const old = btn && btn.innerHTML; if (btn){ btn.disabled = true; btn.innerHTML = ICON_DL + '<span>Descargando…</span>'; }
+  try { const o = await traerPdf(id); const a = document.createElement('a'); a.href = o.url; a.download = o.nombre; document.body.appendChild(a); a.click(); a.remove(); }
+  catch(e){ alertaVisor(e.message); }
+  finally { if (btn){ btn.disabled = false; btn.innerHTML = old; } }
+}
+function alertaVisor(msg){ $('vTitle').textContent = 'Certificado'; $('vFrame').classList.add('hidden'); $('vMsg').classList.remove('hidden'); $('vMsg').textContent = msg; const d=$('viewer'); if(!d.open){ d.showModal ? d.showModal() : d.setAttribute('open',''); } }
+let VID = '';
+async function abrirVisor(id, nom, af){
+  VID = id; $('vTitle').textContent = `${nom} · ${af}`;
+  $('vFrame').classList.add('hidden'); $('vMsg').classList.remove('hidden'); $('vMsg').textContent = 'Cargando certificado…';
+  const d = $('viewer'); if (d.showModal) d.showModal(); else d.setAttribute('open','');
+  try { const o = await traerPdf(id); if (VID !== id) return; $('vFrame').src = o.url + '#view=Fit&toolbar=1&navpanes=0'; $('vFrame').classList.remove('hidden'); $('vMsg').classList.add('hidden'); }
+  catch(e){ $('vMsg').textContent = e.message; }
+}
+function cerrarVisor(){ const d = $('viewer'); VID=''; $('vFrame').src = 'about:blank'; if (d.close) d.close(); else d.removeAttribute('open'); }
+$('tPer').addEventListener('click', e => {
+  const p = e.target.closest('button[data-id]'); if (p) return abrirVisor(p.dataset.id, p.dataset.nom, p.dataset.af);
+  const d = e.target.closest('button[data-dl]'); if (d) return descargar(d.dataset.dl, d);
+});
+$('vDown').onclick = () => { if (VID) descargar(VID, $('vDown')); };
 $('vClose').onclick = cerrarVisor;
 $('viewer').addEventListener('click', e => { if (e.target === $('viewer')) cerrarVisor(); });
-$('viewer').addEventListener('cancel', () => { $('vFrame').src = 'about:blank'; });
+$('viewer').addEventListener('cancel', () => { VID=''; $('vFrame').src = 'about:blank'; });
 
 $('csv').onclick = () => {
   const rows = personasVisibles();
-  const H = ['NUMERO AF','MODALIDAD','ACCION DE FORMACION','GRUPO','NUMERO IDENTIFICACION','NOMBRE COMPLETO','CORREO CRM','INSTITUCION AFILIADA','NIT','ESTADO','LINK DRIVE'];
+  const H = ['NUMERO AF','MODALIDAD','DEPARTAMENTO','MUNICIPIO','ACCION DE FORMACION','GRUPO','NUMERO IDENTIFICACION','NOMBRE COMPLETO','CORREO CRM','INSTITUCION AFILIADA','NIT','ESTADO','LINK DRIVE'];
   const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
-  const txt = '\ufeff' + [H.join(';')].concat(rows.map(x => [x.af,x.mod,x.acc,x.g,x.doc,x.nom,x.mail,x.inst,x.nit,x.est,x.link].map(q).join(';'))).join('\r\n');
+  const txt = '\ufeff' + [H.join(';')].concat(rows.map(x => [x.af,x.mod,x.dep,x.mun,x.acc,x.g,x.doc,x.nom,x.mail,x.inst,x.nit,x.est,x.link].map(q).join(';'))).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})); a.download = 'afiliados_pfce2026.csv'; a.click();
 };
 </script>
