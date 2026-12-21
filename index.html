@@ -195,6 +195,74 @@
   #tInst th.sort.asc:after{content:"▲";opacity:1;color:var(--navy);font-size:9px}
   #tInst th.sort.desc:after{content:"▼";opacity:1;color:var(--navy);font-size:9px}
   #tInst td.afc{text-align:center;padding:6px 4px}
+  /* donas SVG */
+  .dn-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
+  .dn{position:relative;width:min(100%,230px)} .dn-wrap.sm .dn{width:min(100%,190px)}
+  .dn svg{display:block;width:100%;height:auto;overflow:visible}
+  .dn path{stroke:#fff;stroke-width:2.5;stroke-linejoin:round;transition:opacity .2s,transform .2s;transform-origin:100px 100px}
+  .dn path:hover{transform:scale(1.03)} .dn path.clk{cursor:pointer} .dn path.dim{opacity:.28}
+  .dn-big{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:27px;fill:var(--navy)}
+  .dn-sm{font-size:12.5px;fill:#5f6b7a;font-weight:500}
+  .dn-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 8px 24px rgba(3,43,122,.15);min-width:170px;z-index:3}
+  .dn-tip b{color:var(--navy)}
+  .dn-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px}
+  .dn-leg span{display:inline-flex;align-items:center;gap:6px} .dn-leg i{width:11px;height:11px;border-radius:3px}
+  .dn-leg em{font-style:normal;color:var(--muted)}
+  /* tabla municipios */
+  .mun-wrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px;overscroll-behavior:contain}
+  .mt2{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:640px}
+  .mt2 th{position:sticky;top:0;z-index:2;background:#eef3fa;color:var(--navy);font-size:12px;font-weight:700;text-align:left;padding:10px 12px;border-bottom:2px solid var(--navy);white-space:nowrap}
+  .mt2 th.n,.mt2 td.n{text-align:right}
+  .mt2 td{padding:9px 12px;border-bottom:1px solid #e6ebf2;border-right:1px solid #f0f3f7;vertical-align:middle}
+  .mt2 td:last-child,.mt2 th:last-child{border-right:0}
+  .mt2 tbody tr:nth-child(even) td{background:#fafbfd}
+  .mt2 tbody tr{cursor:pointer} .mt2 tbody tr:hover td{background:#eef5ff}
+  .mt2 tbody tr.sel td{background:#e3f1e2}
+  .mt2 td.rk{color:var(--muted);font-weight:700;font-size:12px;width:34px}
+  .mt2 tfoot td{position:sticky;bottom:0;background:#032b7a;color:#fff;border:0;font-weight:600}
+  .mt2 tfoot td.muted{color:#c9d6ee} .mt2 tfoot .cc{color:#9be09a!important}.mt2 tfoot .cn{color:#ffd08a!important}
+  .pb3{display:flex;align-items:center;gap:8px;min-width:150px}.pb3 .pb2{flex:1}.pb3 small{min-width:46px;text-align:right;font-weight:700;color:var(--cert)}
+  .cc{color:var(--cert);font-weight:600}.cn{color:#b8730f;font-weight:600}
+  .mt2 th.sort,#tMun th.sort{cursor:pointer;user-select:none}
+  .mt2 th.sort:after{content:"↕";margin-left:5px;opacity:.35;font-size:11px}
+  .mt2 th.sort.asc:after{content:"▲";opacity:1;font-size:9px}.mt2 th.sort.desc:after{content:"▼";opacity:1;font-size:9px}
+  /* tabla instituciones */
+  #tInst{border-collapse:separate;border-spacing:0}
+  #tInst thead tr:first-child th{height:38px;box-sizing:border-box}
+  #tInst thead tr:nth-child(2) th{top:38px}
+  #tInst thead th{background:#eef3fa;color:var(--navy);font-weight:700;border-bottom:2px solid var(--navy);box-shadow:none}
+  #tInst thead th[rowspan]{vertical-align:bottom}
+  #tInst th.afg{text-align:center;border-left:3px solid var(--navy);border-bottom:1px solid #c9d3e2;background:#e2eaf6}
+  #tInst th.sc,#tInst th.sn{font-size:11.5px;text-align:center;padding:6px 8px}
+  #tInst th.sc{background:#d6ecdf;color:#1f7a5a;border-left:3px solid var(--navy)} #tInst th.sn{background:#fbe6cc;color:#a8570c}
+  #tInst td{border-bottom:1px solid #e6ebf2}
+  #tInst th.sc,#tInst th.sn,#tInst td.ac,#tInst td.an{width:64px;min-width:64px;max-width:72px}
+  #tInst{width:100%} #tInst td.nm{width:auto} #tInst tbody td:nth-child(4){white-space:nowrap} #tInst td .more-dep{white-space:nowrap}
+  #tInst td.ac,#tInst td.an{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;padding:8px 10px;min-width:44px}
+  #tInst td.ac{border-left:3px solid #c9d3e2;color:#1f7a5a;background:#f1f9f4} #tInst td.an{color:#a8570c;background:#fff8ef}
+  #tInst td.an.z{color:#b3bcc9;font-weight:500}
+  #tInst td.e{color:#c3cbd8;background:#fafbfc;font-weight:500}
+  #tInst tbody tr:hover td{background:#eef5ff}
+  #tInst td.nm b{color:var(--navy)}
+  #tInst thead tr:first-child th:nth-child(2),#tInst td.nm{position:sticky;left:0;z-index:1;background:#fff;min-width:220px;box-shadow:1px 0 0 var(--line)}
+  #tInst thead tr:first-child th:nth-child(2){z-index:4;background:#eef3fa}
+  #tInst tfoot td{position:sticky;bottom:0;z-index:2;background:#032b7a!important;color:#fff;border:0;font-weight:700}
+  #tInst tfoot td.nm{z-index:3} #tInst tfoot td.nm b{color:#fff} #tInst tfoot .muted{color:#c9d6ee}
+  #tInst tfoot .cc,#tInst tfoot td.ac{color:#9be09a!important} #tInst tfoot .cn,#tInst tfoot td.an{color:#ffd08a!important}
+  #tInst tfoot td.ac{border-left:3px solid #4b6cb0}
+  .aflegend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12.5px;color:var(--ink);padding:0}
+  .aflegend .lg{display:inline-flex;align-items:center;gap:6px}
+  .aflegend b{display:inline-block;border-radius:6px;padding:3px 8px;font-size:12px}
+  .v0{background:#f2f4f7;color:#9aa5b5}
+  /* selección base de datos */
+  .selbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);background:#f7f9fc;border-radius:14px 14px 0 0;font-size:13.5px}
+  .selbar .sa{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .selbar .lnk{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+  .zipbtn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-weight:600;cursor:pointer}
+  .zipbtn svg{width:16px;height:16px} .zipbtn:disabled{opacity:.75;cursor:progress}
+  #tPer .ck{width:42px;text-align:center} #tPer input[type=checkbox]{width:18px;height:18px;accent-color:var(--navy);cursor:pointer}
+  #tPer tr.picked td{background:#eaf1fc!important}
+  .tbl-wrap.base{border-radius:0!important}
   .afv2{display:inline-flex;gap:3px;white-space:nowrap}
   .afv2 b,.aflegend b{display:inline-block;min-width:26px;text-align:center;border-radius:6px;padding:3px 5px;font-size:12.5px;font-variant-numeric:tabular-nums}
   .vc{background:#dcefe6;color:#1f7a5a}.vn{background:#fbe6cc;color:#a8570c}.vn.z{background:#f2f4f7;color:#b3bcc9;font-weight:500}
@@ -320,12 +388,7 @@
   }
 
   @media (max-width:760px){
-    #tInst thead{display:none}
-    #tInst tbody tr{display:block;border:1px solid var(--line);border-radius:14px;margin:10px;padding:10px 14px}
-    #tInst td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0;text-align:right}
-    #tInst td::before{content:attr(data-l);color:var(--muted);font-size:12px;text-align:left}
-    #tInst td:nth-child(1){display:none}
-    #tInst td .pbar{flex:1;min-width:90px}
+    #tInst td.nm{min-width:160px} #tInst td.nm b{white-space:normal}
     #tPer,#iPer{min-width:0}
     #tPer thead,#iPer thead{display:none}
     #tPer tbody tr,#iPer tbody tr{display:block;border:1px solid var(--line);border-radius:14px;margin:10px;padding:10px 14px;background:#fff!important}
@@ -493,15 +556,15 @@
     <section class="view" id="v-resumen">
     <div class="grid">
       <div class="card s4">
-        <h2>Panorama general</h2><p class="sub">Cómo se reparten los inscritos de las instituciones afiliadas.</p>
-        <div class="chart h240"><canvas id="cDonut"></canvas></div>
+        <h2>Panorama general</h2><p class="sub">Resultado final: inscritos certificados y no certificados.</p>
+        <div class="dn-wrap" id="cDonut"></div>
       </div>
       <div class="card s4">
         <h2>Por modalidad</h2><p class="sub">Virtual, presencial e híbrida: certificados sobre inscritos.</p>
         <div class="modal-grid" id="modGrid"></div>
       </div>
       <div class="card s4 full-md">
-        <div class="head"><div><h2>Tasa de certificación por AF</h2><p class="sub">Porcentaje de inscritos que ya tienen certificado.</p></div>
+        <div class="head"><div><h2>Tasa de certificación por AF</h2><p class="sub">Porcentaje de inscritos que quedaron certificados.</p></div>
           <div class="legend"><span><i style="background:var(--blue)"></i>Virtual</span><span><i style="background:var(--sena)"></i>Presencial</span><span><i style="background:var(--pend)"></i>Híbrida</span></div></div>
         <div class="chart h240"><canvas id="cRate"></canvas></div>
       </div>
@@ -533,17 +596,16 @@
       </div>
       <div class="card s4">
         <div class="head"><div><h2>Por departamento</h2><p class="sub">Clic en un sector o en una fila para filtrar.</p></div></div>
-        <div class="chart" style="height:210px"><canvas id="cDep"></canvas></div>
+        <div class="dn-wrap sm" id="cDep"></div>
         <div class="tbl-wrap" style="max-height:none;margin-top:12px"><table id="tDep"></table></div>
       </div>
     </div>
 
     <div class="grid">
       <div class="card s12">
-        <div class="head"><div><h2>Municipios</h2><p class="sub">Ordenados por inscritos. Clic en un municipio para filtrar por su departamento; otro clic quita el filtro.</p></div>
+        <div class="head"><div><h2>Municipios</h2><p class="sub">Todos los municipios con inscritos. Clic en un título para ordenar; clic en una fila para filtrar por su departamento.</p></div>
           <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span></div></div>
-        <div class="mun-cols" id="munCols"></div>
-        <button class="more" id="munMore" type="button"></button>
+        <div class="mun-wrap" id="munWrap"><table class="mt2" id="tMun"></table></div>
       </div>
     </div>
     </section>
@@ -569,10 +631,8 @@
       </div>
       <div class="card" style="padding:0">
         <div class="head" style="padding:14px 18px 10px"><div><h2 style="margin:0">Detalle por institución</h2><p class="sub" id="instCount" style="margin:3px 0 0"></p></div>
-          <div class="seg" id="instMode"><button data-k="tabla" class="on" type="button">Tabla</button><button data-k="tarjetas" type="button">Tarjetas</button></div></div>
-        <div class="aflegend" id="afLegend"><span>Columnas AF1 a AF7:</span><span class="lg"><b class="vc">12</b> Certificados</span><span class="lg"><b class="vn">3</b> No certificados</span><span class="lg"><span class="afn">—</span> Sin inscritos en esa AF</span></div>
+          <div class="aflegend" id="afLegend"><span class="lg"><b class="vc">Cert.</b> Certificados</span><span class="lg"><b class="vn">No cert.</b> No certificados</span><span class="lg"><b class="v0">—</b> Sin inscritos en esa AF</span></div></div>
         <div class="tbl-wrap" id="instTblWrap" style="max-height:none"><table id="tInst"></table></div>
-        <div class="inst-grid hidden" id="instGrid" style="padding:0 14px 14px"></div>
       </div>
     </section>
 
@@ -583,6 +643,7 @@
         <button class="btn-ghost big" id="csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Descargar CSV</button>
       </div>
       <div class="card" style="padding:0">
+        <div class="selbar" id="selBar"></div>
         <div class="tbl-wrap base"><table id="tPer"></table></div>
         <div class="pager" id="pager"></div>
       </div>
@@ -701,7 +762,7 @@ if (window.Chart) {
   Chart.defaults.color = '#5f6b7a';
   Chart.defaults.plugins.legend.display = false;
   Chart.defaults.maintainAspectRatio = false;
-  Chart.defaults.devicePixelRatio = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
+  Chart.defaults.devicePixelRatio = Math.min(4, Math.max(3, Math.ceil((window.devicePixelRatio || 1) * 2)));
 }
 
 $('logout').onclick = () => { DATA = []; SESION = null; Object.values(charts).forEach(c=>c.destroy()); charts = {}; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); window._flowStart(); window.scrollTo(0,0); };
@@ -766,6 +827,24 @@ function chart(id, cfg){
   charts[id] = new Chart($(id), cfg);
 }
 
+function svgDonut(id, items, big, small, o={}){
+  const el = $(id); if (!el) return; const tot = items.reduce((a,x)=>a+x.v,0) || 1;
+  const R0 = 80, R1 = o.legend ? 54 : 50, cx = 100, cy = 100; let a0 = -Math.PI/2, html = '';
+  const pt = (r,a)=>`${(cx+r*Math.cos(a)).toFixed(3)} ${(cy+r*Math.sin(a)).toFixed(3)}`;
+  items.forEach((x,i)=>{ if (!x.v) return; const frac = x.v/tot; let a1 = a0 + frac*2*Math.PI; if (frac >= .9999) a1 = a0 + 2*Math.PI - 0.0001;
+    const big2 = (a1-a0) > Math.PI ? 1 : 0, sel = o.sel && o.sel === x.key;
+    const d = `M${pt(R0,a0)} A${R0} ${R0} 0 ${big2} 1 ${pt(R0,a1)} L${pt(R1,a1)} A${R1} ${R1} 0 ${big2} 0 ${pt(R1,a0)}Z`;
+    html += `<path d="${d}" fill="${x.col}" data-i="${i}" class="${o.sel && !sel ? 'dim' : ''}${o.onClick?' clk':''}"/>`; a0 = a1; });
+  el.innerHTML = `<div class="dn"><svg viewBox="0 0 200 200" role="img">${html}<text x="100" y="${small?100:108}" text-anchor="middle" class="dn-big">${esc(big)}</text>${small?`<text x="100" y="121" text-anchor="middle" class="dn-sm">${esc(small)}</text>`:''}</svg><div class="dn-tip hidden"></div></div>` +
+    (o.legend ? `<div class="dn-leg">${items.map(x=>`<span><i style="background:${x.col}"></i>${esc(x.lab)} <b>${fmt(x.v)}</b> <em>${pctTxt(x.v/tot)}</em></span>`).join('')}</div>` : '');
+  const svg = el.querySelector('svg'), tip = el.querySelector('.dn-tip'), box = el.querySelector('.dn');
+  svg.onmousemove = e => { const pth = e.target.closest('path'); if (!pth){ tip.classList.add('hidden'); return; } const x = items[+pth.dataset.i];
+    tip.innerHTML = `<b>${esc(x.lab)}</b><div>${fmt(x.v)} inscritos · ${pctTxt(x.v/tot)} del total</div>${x.extra?`<div class="muted">${esc(x.extra)}</div>`:''}`;
+    const r = box.getBoundingClientRect(); tip.classList.remove('hidden'); let lx = e.clientX - r.left + 12, ly = e.clientY - r.top + 12; if (lx + 190 > r.width) lx -= 200; tip.style.left = lx+'px'; tip.style.top = ly+'px'; };
+  svg.onmouseleave = () => tip.classList.add('hidden');
+  if (o.onClick) svg.onclick = e => { const pth = e.target.closest('path'); if (pth) o.onClick(items[+pth.dataset.i].key); };
+}
+
 function render(){
   const rows = filtrados();
   const c = rows.filter(esCert).length, t = rows.length, pct = t ? c/t : 0;
@@ -779,11 +858,7 @@ function render(){
   document.querySelector('.band').style.setProperty('--pct', (pct*100).toFixed(1) + '%');
 
   // dona general
-  chart('cDonut', {type:'doughnut', data:{labels:['Certificados','No certificados'], datasets:[{data:[c,t-c], backgroundColor:[COL.cert,COL.pend], borderColor:'#fff', borderWidth:3, hoverOffset:6}]},
-    options:{cutout:'68%', plugins:{legend:{display:true, position:'bottom', labels:{usePointStyle:true, pointStyle:'rectRounded', padding:16}},
-      tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${fmt(ctx.raw)} (${pctTxt(t?ctx.raw/t:0)})`}}}},
-    plugins:[{id:'center', afterDraw(ch){ const {ctx, chartArea:a} = ch; const x=(a.left+a.right)/2, y=(a.top+a.bottom)/2; ctx.save(); ctx.textAlign='center'; ctx.fillStyle=COL.navy;
-      ctx.font='700 26px "Bricolage Grotesque",sans-serif'; ctx.fillText(pctTxt(pct), x, y+4); ctx.font='500 12px "Instrument Sans",sans-serif'; ctx.fillStyle='#5f6b7a'; ctx.fillText('certificados', x, y+22); ctx.restore(); }}]});
+  svgDonut('cDonut', [{v:c, col:COL.cert, lab:'Certificados'}, {v:t-c, col:COL.pend, lab:'No certificados'}], pctTxt(pct), 'certificados', {legend:true, total:t});
 
   // modalidad
   const mods = ['Virtual','Presencial','Híbrida'], afm = {Virtual:'AF1 y AF2', Presencial:'AF3 a AF6', 'Híbrida':'AF7'};
@@ -930,9 +1005,7 @@ function renderVista(){ const rows = filtrados();
 const PAL = ['#032b7a','#39a935','#e9a23b','#0048a8','#1f7a5a','#7cc1ff','#b8730f','#8fd19e','#5a6b8c','#f2c879'];
 function renderGeo(rows){
   const dep = agrupar(rows,'dep').sort((a,b)=>b.tot-a.tot);
-  chart('cDep', {type:'doughnut', data:{labels:dep.map(o=>tcase(o.k)), datasets:[{data:dep.map(o=>o.tot), backgroundColor:dep.map((o,i)=>PAL[i%PAL.length]), borderColor:'#fff', borderWidth:3, hoverOffset:6}]},
-    options:{cutout:'62%', onClick:(e,els)=>{ if(els.length) toggleDep(dep[els[0].index].k); },
-      plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>{ const o=dep[ctx.dataIndex]; return ` ${tcase(o.k)}: ${fmt(o.tot)} inscritos · ${pctTxt(o.pct)} certificados`; }}}}}});
+  svgDonut('cDep', dep.map((o,i)=>({v:o.tot, col:PAL[i%PAL.length], lab:tcase(o.k), key:o.k, extra:`${pctTxt(o.pct)} certificados`})), fmt(rows.length), 'inscritos', {total:rows.length, onClick:k=>toggleDep(k), sel:$('fDep').value});
   const nm = {}; rows.forEach(x=>{ (nm[x.dep]=nm[x.dep]||new Set()).add(x.mun); });
   const tot = rows.length || 1;
   $('tDep').innerHTML = '<thead><tr><th>Departamento</th><th class="n">Municipios</th><th class="n">Inscritos</th><th class="n">% cert.</th></tr></thead><tbody>' +
@@ -955,29 +1028,21 @@ function squarify(items, x, y, w, h){ // algoritmo squarified simple
   }
   return out;
 }
-let munAll = false;
+let MUN_TS = {k:'tot', d:-1};
 function renderTreemap(rows){
   const munDep = {}; rows.forEach(x=>munDep[x.mun]=x.dep);
-  const mun = agrupar(rows,'mun').sort((a,b)=>(b.tot-a.tot)||a.k.localeCompare(b.k,'es'));
-  const LIM = 24, show = munAll ? mun : mun.slice(0, LIM);
-  const W = $('munCols').clientWidth || 1200;
-  const nc = Math.max(1, Math.min(4, W>=1300?4:W>=950?3:W>=620?2:1, show.length));
-  const per = Math.ceil(show.length / nc) || 1;
-  let html = '';
-  for (let c=0; c<nc; c++){
-    const part = show.slice(c*per, (c+1)*per); if (!part.length) continue;
-    html += `<table class="mtab"><thead><tr><th>#</th><th>Municipio</th><th class="n">Inscritos</th><th style="width:38%">% certificados</th></tr></thead><tbody>` +
-      part.map((o,j)=>{ const i = c*per+j; return `<tr data-i="${i}" title="${esc(tcase(o.k))}: ${fmt(o.tot)} inscritos, ${fmt(o.c)} certificados, ${fmt(o.p)} no certificados">
-        <td class="rk">${i+1}</td><td><b>${esc(tcase(o.k))}</b><span>${esc(tcase(munDep[o.k]||''))}</span></td><td class="n"><b class="tv">${fmt(o.tot)}</b></td>
-        <td><div class="pb2"><i style="width:${(o.pct*100).toFixed(1)}%"></i></div><small>${Math.round(o.pct*100)}%</small></td></tr>`; }).join('') + '</tbody></table>';
-  }
-  $('munCols').innerHTML = html || '<div class="muted">Sin datos</div>';
-  $('munCols').querySelectorAll('tr[data-i]').forEach(el => el.onclick = () => toggleDep(munDep[show[+el.dataset.i].k]));
-  $('munMore').classList.toggle('hidden', mun.length <= LIM);
-  $('munMore').textContent = munAll ? 'Ver menos' : `Ver los ${fmt(mun.length)} municipios`;
+  const mun = agrupar(rows,'mun').map(o=>({...o, dep:munDep[o.k]||''}));
+  const {k,d} = MUN_TS; mun.sort((a,b)=>{ const va=a[k], vb=b[k]; return ((typeof va==='number') ? (va-vb) : String(va).localeCompare(String(vb),'es')) * d || b.tot-a.tot; });
+  const th = (key,t,n) => `<th class="sort ${n?'n':''} ${k===key?(d>0?'asc':'desc'):''}" data-k="${key}">${t}</th>`;
+  const T = mun.reduce((a,o)=>({tot:a.tot+o.tot, c:a.c+o.c}), {tot:0,c:0});
+  $('tMun').innerHTML = `<thead><tr><th>#</th>${th('k','Municipio')}${th('dep','Departamento')}${th('tot','Inscritos',1)}${th('c','Certificados',1)}${th('p','No certificados',1)}${th('pct','% certificados')}</tr></thead><tbody>` +
+    mun.map((o,i)=>`<tr data-dep="${esc(o.dep)}" class="${$('fDep').value && $('fDep').value===o.dep ? 'sel' : ''}"><td class="rk">${i+1}</td><td><b>${esc(tcase(o.k))}</b></td><td class="muted">${esc(tcase(o.dep))}</td><td class="n"><b>${fmt(o.tot)}</b></td><td class="n cc">${fmt(o.c)}</td><td class="n cn">${fmt(o.p)}</td>
+      <td><div class="pb3"><div class="pb2"><i style="width:${(o.pct*100).toFixed(1)}%"></i></div><small>${pctTxt(o.pct)}</small></div></td></tr>`).join('') + '</tbody>' +
+    `<tfoot><tr><td></td><td><b>TOTAL</b></td><td class="muted">${fmt(mun.length)} municipios</td><td class="n"><b>${fmt(T.tot)}</b></td><td class="n cc">${fmt(T.c)}</td><td class="n cn">${fmt(T.tot-T.c)}</td><td><b>${pctTxt(T.tot?T.c/T.tot:0)}</b></td></tr></tfoot>`;
+  const ML = ['#','Municipio','Departamento','Inscritos','Certificados','No certificados','% certificados']; $('tMun').querySelectorAll('tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=ML[i]));
 }
-window.addEventListener('resize', () => { clearTimeout(window._munT); window._munT = setTimeout(()=>{ if (DATA.length && VISTA==='resumen') renderTreemap(filtrados()); }, 200); });
-$('munMore').onclick = () => { munAll = !munAll; renderTreemap(filtrados()); };
+$('tMun').addEventListener('click', e => { const h = e.target.closest('th[data-k]'); if (h){ const k = h.dataset.k; MUN_TS = {k, d: MUN_TS.k===k ? -MUN_TS.d : (['k','dep'].includes(k)?1:-1)}; renderTreemap(filtrados()); return; }
+  const r = e.target.closest('tbody tr[data-dep]'); if (r) toggleDep(r.dataset.dep); });
 
 // ---------- Instituciones ----------
 const hl = (txt, q) => { const s = esc(txt); if (!q) return s; const i = s.toLowerCase().indexOf(q.toLowerCase()); return i<0 ? s : s.slice(0,i)+'<mark>'+s.slice(i,i+q.length)+'</mark>'+s.slice(i+q.length); };
@@ -1009,25 +1074,24 @@ function renderInst(rows){
   const gt = g.map(o=>{ const di = depInfo(o.k); return {...o, dep: di.n>1 ? 'VARIOS '+String(di.n).padStart(3,'0') : di.top, di}; });
   if (INST_TS){ const {k,d} = INST_TS; gt.sort((a,b)=>{ const va = k.startsWith('AF') ? ((afs[a.k]||{})[k]||{t:-1}).t : a[k], vb = k.startsWith('AF') ? ((afs[b.k]||{})[k]||{t:-1}).t : b[k];
     return (typeof va==='number' ? (va-vb) : String(va).localeCompare(String(vb),'es',{numeric:true})) * d; }); }
-  const thS = (k,t,n) => `<th class="sort ${n?'n':''} ${INST_TS&&INST_TS.k===k?(INST_TS.d>0?'asc':'desc'):''}" data-k="${k}" title="Ordenar por ${t}">${t}</th>`;
-  const afCell = v => { if (!v) return '<td class="afc"><span class="afn" title="Sin inscritos en esta AF">—</span></td>';
-    return `<td class="afc"><span class="afv2" title="${v.c} certificados · ${v.t-v.c} no certificados · ${v.t} inscritos"><b class="vc">${v.c}</b><b class="vn${v.t-v.c?'':' z'}">${v.t-v.c}</b></span></td>`; };
-  $('tInst').innerHTML = '<thead><tr><th>#</th>' + thS('k','Institución') + thS('nit','NIT') + thS('dep','Departamento') + thS('tot','Inscritos',1) + thS('c','Certificados',1) + thS('p','No certificados',1) + thS('pct','% certificados') +
-    AFL.map(a=>thS(a, a, 1)).join('') + '</tr></thead><tbody>' +
-    gt.map((o,i)=>`<tr class="click" data-inst="${esc(o.k)}"><td class="muted">${i+1}</td><td><b style="color:var(--navy)">${hl(o.k,q)}</b></td><td>${hl(o.nit,q)}</td><td title="${esc(o.di.txt)}">${depTxt(o.di)}</td><td class="n"><b>${fmt(o.tot)}</b></td><td class="n" style="color:var(--cert);font-weight:600">${fmt(o.c)}</td><td class="n" style="color:#b8730f;font-weight:600">${fmt(o.p)}</td>
-        <td><div class="pbar"><span style="width:${(o.pct*100).toFixed(1)}%"></span></div><small>${pctTxt(o.pct)}</small></td>${AFL.map(a=>afCell((afs[o.k]||{})[a])).join('')}</tr>`).join('') + '</tbody>';
-  const IL2=['#','Institución','NIT','Departamento','Inscritos','Certificados','No certificados','% certificados',...AFL.map(a=>a+' (cert./inscr.)')]; $('tInst').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=IL2[i]));
-  $('instGrid').innerHTML = g.map(o => { const d = Object.entries(dep[o.k]||{}).sort((a,b)=>b[1]-a[1])[0]; const af = Object.entries(afs[o.k]||{}).sort((a,b)=>a[0].localeCompare(b[0],'es',{numeric:true}));
-    return `<button class="icard" type="button" data-inst="${esc(o.k)}">
-      <div class="top"><div><div class="nm">${hl(o.k,q)}</div><div class="meta">NIT ${hl(o.nit,q)}${(()=>{ const e=Object.entries(dep[o.k]||{}); return e.length>1 ? ' · '+e.length+' departamentos' : (d?' · '+esc(tcase(d[0])):''); })()}</div></div>${ringSvg(o.pct)}</div>
-      <div class="nums"><div><b>${fmt(o.tot)}</b><span>Inscritos</span></div><div><b style="color:var(--cert)">${fmt(o.c)}</b><span>Certificados</span></div><div><b style="color:#b8730f">${fmt(o.p)}</b><span>No certificados</span></div></div>
-      <div class="chips">${af.map(([k,v])=>`<span class="chip">${k} <i>${v.c}/${v.t}</i></span>`).join('')}</div></button>`; }).join('') || '<div class="card muted">No hay instituciones con ese nombre o NIT.</div>';
+  const afv = (o,a,kk) => { const v = (afs[o.k]||{})[a]; if (!v) return -1; return kk==='c' ? v.c : kk==='n' ? v.t-v.c : v.t; };
+  if (INST_TS && /^AF\d+(_[cn])?$/.test(INST_TS.k)){ const [a,kk] = INST_TS.k.split('_'); gt.sort((x,y)=>(afv(x,a,kk)-afv(y,a,kk))*INST_TS.d || y.tot-x.tot); }
+  const cls = k => INST_TS&&INST_TS.k===k?(INST_TS.d>0?'asc':'desc'):'';
+  const thS = (k,t,n,extra='') => `<th class="sort ${n?'n':''} ${cls(k)}" data-k="${k}" title="Ordenar por ${t}" ${extra}>${t}</th>`;
+  const T = {tot:0,c:0}, TA = {}; g.forEach(o=>{ T.tot+=o.tot; T.c+=o.c; }); AFL.forEach(a=>{ TA[a]={t:0,c:0}; g.forEach(o=>{ const v=(afs[o.k]||{})[a]; if(v){ TA[a].t+=v.t; TA[a].c+=v.c; } }); });
+  const afCells = v => !v ? '<td class="ac e" title="Sin inscritos en esta AF">—</td><td class="an e">—</td>'
+    : `<td class="ac" title="${v.c} certificados de ${v.t} inscritos">${fmt(v.c)}</td><td class="an${v.t-v.c?'':' z'}" title="${v.t-v.c} no certificados de ${v.t} inscritos">${fmt(v.t-v.c)}</td>`;
+  $('tInst').innerHTML = '<thead><tr><th rowspan="2">#</th>' + thS('k','Institución',0,'rowspan="2"') + thS('nit','NIT',0,'rowspan="2"') + thS('dep','Departamento',0,'rowspan="2"') + thS('tot','Inscritos',1,'rowspan="2"') + thS('c','Certificados',1,'rowspan="2"') + thS('p','No certificados',1,'rowspan="2"') + thS('pct','% certificados',0,'rowspan="2"') +
+    AFL.map(a=>`<th colspan="2" class="afg sort ${cls(a)}" data-k="${a}" title="Ordenar por inscritos en ${a}">${a}</th>`).join('') + '</tr><tr>' +
+    AFL.map(a=>`<th class="sc sort ${cls(a+'_c')}" data-k="${a}_c" title="Ordenar por certificados en ${a}">Cert.</th><th class="sn sort ${cls(a+'_n')}" data-k="${a}_n" title="Ordenar por no certificados en ${a}">No cert.</th>`).join('') + '</tr></thead><tbody>' +
+    gt.map((o,i)=>`<tr class="click" data-inst="${esc(o.k)}"><td class="muted">${i+1}</td><td class="nm"><b>${hl(o.k,q)}</b></td><td>${hl(o.nit,q)}</td><td title="${esc(o.di.txt)}">${depTxt(o.di)}</td><td class="n"><b>${fmt(o.tot)}</b></td><td class="n cc">${fmt(o.c)}</td><td class="n cn">${fmt(o.p)}</td>
+        <td><div class="pbar"><span style="width:${(o.pct*100).toFixed(1)}%"></span></div><small>${pctTxt(o.pct)}</small></td>${AFL.map(a=>afCells((afs[o.k]||{})[a])).join('')}</tr>`).join('') + '</tbody>' +
+    (g.length ? `<tfoot><tr><td></td><td class="nm"><b>TOTAL</b></td><td></td><td class="muted">${fmt(g.length)} instituciones</td><td class="n"><b>${fmt(T.tot)}</b></td><td class="n cc">${fmt(T.c)}</td><td class="n cn">${fmt(T.tot-T.c)}</td><td><b>${pctTxt(T.tot?T.c/T.tot:0)}</b></td>${AFL.map(a=>`<td class="ac">${fmt(TA[a].c)}</td><td class="an">${fmt(TA[a].t-TA[a].c)}</td>`).join('')}</tr></tfoot>`
+      : `<tfoot><tr><td colspan="${8+AFL.length*2}" class="muted" style="padding:22px">No hay instituciones con ese nombre o NIT.</td></tr></tfoot>`);
 }
 $('qInst').addEventListener('input', () => renderInst(filtrados()));
 $('instSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; instSort = b.dataset.k; INST_TS = null; [...$('instSeg').children].forEach(x=>x.classList.toggle('on', x===b)); renderInst(filtrados()); });
-$('instGrid').addEventListener('click', e => { const c = e.target.closest('.icard'); if (c) abrirInst(c.dataset.inst); });
 $('tInst').addEventListener('click', e => { const th = e.target.closest('th[data-k]'); if (th){ const k = th.dataset.k; const txt = ['k','nit','dep'].includes(k); INST_TS = {k, d: INST_TS && INST_TS.k===k ? -INST_TS.d : (txt ? 1 : -1)}; renderInst(filtrados()); return; } const r = e.target.closest('tr[data-inst]'); if (r) abrirInst(r.dataset.inst); });
-$('instMode').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; [...$('instMode').children].forEach(x=>x.classList.toggle('on',x===b)); const t = b.dataset.k==='tabla'; $('instTblWrap').classList.toggle('hidden',!t); $('afLegend').classList.toggle('hidden',!t); $('instGrid').classList.toggle('hidden',t); });
 
 let INST_ACT = '', INST_TS = null;
 function filaCert(x){ const id = driveId(x.link);
@@ -1054,7 +1118,7 @@ $('iToBase').onclick = () => { cerrarInst(); $('fInst').value = INST_ACT; verVis
 
 // ---------- Base de datos ----------
 let PAGE = 1, PER = 50, SORT = {k:'af', d:1};
-const COLS = [['af','AF'],['mod','Modalidad'],['g','Grupo'],['doc','Cédula'],['nom','Nombre'],['mail','Correo'],['inst','Institución'],['mun','Municipio'],['est','Estado'],[null,'Certificado']];
+const COLS = [[null,'Seleccionar'],['af','AF'],['mod','Modalidad'],['g','Grupo'],['doc','Cédula'],['nom','Nombre'],['mail','Correo'],['inst','Institución'],['mun','Municipio'],['est','Estado'],[null,'Certificado']];
 function personasVisibles(){
   const q = $('q').value.trim().toLowerCase();
   const rows = filtrados().filter(x => !q || [x.nom,x.doc,x.mail,x.inst,x.mun,x.dep].some(v => String(v).toLowerCase().includes(q)));
@@ -1065,10 +1129,11 @@ function renderPersonas(){
   const rows = personasVisibles(), q = $('q').value.trim();
   const pages = Math.max(1, Math.ceil(rows.length/PER)); if (PAGE > pages) PAGE = pages;
   const show = rows.slice((PAGE-1)*PER, PAGE*PER);
-  $('tPer').innerHTML = '<thead><tr>' + COLS.map(([k,t])=>k?`<th class="sort ${SORT.k===k?(SORT.d>0?'asc':'desc'):''}" data-k="${k}">${t}</th>`:`<th>${t}</th>`).join('') + '</tr></thead><tbody>' +
-    show.map(x => `<tr><td>${esc(x.af)}</td><td>${esc(x.mod)}</td><td>${esc(x.g)}</td><td>${hl(x.doc,q)}</td><td>${hl(x.nom,q)}</td><td>${hl(x.mail,q)}</td><td>${hl(x.inst,q)}</td><td>${hl(tcase(x.mun),q)}</td>
-      <td><span class="pill ${esCert(x)?'c':'p'}">${esCert(x)?'Certificado':'No certificado'}</span></td><td>${filaCert(x)}</td></tr>`).join('') + '</tbody>' +
-    (rows.length ? '' : `<tfoot><tr><td colspan="10" class="muted" style="padding:24px">No hay participantes con esa búsqueda.</td></tr></tfoot>`);
+  const pageIds = show.map(x=>driveId(x.link)).filter(Boolean), allOn = pageIds.length && pageIds.every(id=>SEL.has(id));
+  $('tPer').innerHTML = '<thead><tr>' + COLS.map(([k,t],ci)=>ci===0?`<th class="ck"><input type="checkbox" id="ckPage" ${allOn?'checked':''} ${pageIds.length?'':'disabled'} title="Seleccionar los certificados de esta página" aria-label="Seleccionar los certificados de esta página"></th>`:k?`<th class="sort ${SORT.k===k?(SORT.d>0?'asc':'desc'):''}" data-k="${k}">${t}</th>`:`<th>${t}</th>`).join('') + '</tr></thead><tbody>' +
+    show.map(x => { const id = driveId(x.link); return `<tr class="${id&&SEL.has(id)?'picked':''}"><td class="ck">${id?`<input type="checkbox" data-ck="${id}" ${SEL.has(id)?'checked':''} aria-label="Seleccionar certificado de ${esc(x.nom)}">`:'<span class="muted">—</span>'}</td><td>${esc(x.af)}</td><td>${esc(x.mod)}</td><td>${esc(x.g)}</td><td>${hl(x.doc,q)}</td><td>${hl(x.nom,q)}</td><td>${hl(x.mail,q)}</td><td>${hl(x.inst,q)}</td><td>${hl(tcase(x.mun),q)}</td>
+      <td><span class="pill ${esCert(x)?'c':'p'}">${esCert(x)?'Certificado':'No certificado'}</span></td><td>${filaCert(x)}</td></tr>`; }).join('') + '</tbody>' +
+    (rows.length ? '' : `<tfoot><tr><td colspan="11" class="muted" style="padding:24px">No hay participantes con esa búsqueda.</td></tr></tfoot>`);
   const from = rows.length ? (PAGE-1)*PER+1 : 0, to = Math.min(PAGE*PER, rows.length);
   const nums = []; for (let i=Math.max(1,PAGE-2); i<=Math.min(pages,PAGE+2); i++) nums.push(i);
   $('pager').innerHTML = `<div>Mostrando <b>${fmt(from)}–${fmt(to)}</b> de <b>${fmt(rows.length)}</b> participantes</div>
@@ -1076,6 +1141,47 @@ function renderPersonas(){
     <button type="button" data-p="${PAGE-1}" ${PAGE<=1?'disabled':''} aria-label="Anterior">‹</button>${nums.map(n=>`<button type="button" data-p="${n}" class="${n===PAGE?'on':''}">${n}</button>`).join('')}<button type="button" data-p="${PAGE+1}" ${PAGE>=pages?'disabled':''} aria-label="Siguiente">›</button></div>`;
   $('tPer').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=COLS[i]?COLS[i][1]:''));
   $('per').onchange = e => { PER = +e.target.value; PAGE = 1; renderPersonas(); };
+  pintarSel(rows);
+}
+const SEL = new Map(); let ZIPPING = false;
+function pintarSel(rows){
+  rows = rows || personasVisibles(); const certs = rows.filter(x=>driveId(x.link)); const n = SEL.size;
+  $('selBar').innerHTML = n
+    ? `<div class="si"><b>${fmt(n)}</b> certificado${n===1?'':'s'} seleccionado${n===1?'':'s'}</div><div class="sa">
+        ${certs.length && certs.some(x=>!SEL.has(driveId(x.link))) ? `<button type="button" class="lnk" data-sel="all">Seleccionar los ${fmt(certs.length)} de esta búsqueda</button>` : ''}
+        <button type="button" class="lnk" data-sel="none">Quitar selección</button>
+        <button type="button" class="zipbtn" id="zipBtn" ${ZIPPING?'disabled':''}>${ICON_DL}<span>${ZIPPING||'Descargar seleccionados (.zip)'}</span></button></div>`
+    : `<div class="si muted">Marca las casillas para descargar varios certificados juntos en un archivo .zip.</div><div class="sa">${certs.length?`<button type="button" class="lnk" data-sel="all">Seleccionar los ${fmt(certs.length)} certificados de esta búsqueda</button>`:''}</div>`;
+}
+$('selBar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.sel==='all'){ personasVisibles().forEach(x=>{ const id=driveId(x.link); if(id) SEL.set(id, x); }); renderPersonas(); }
+  else if (b.dataset.sel==='none'){ SEL.clear(); renderPersonas(); }
+  else if (b.id==='zipBtn') descargarZip(); });
+$('tPer').addEventListener('change', e => { const c = e.target;
+  if (c.id==='ckPage'){ const rows = personasVisibles().slice((PAGE-1)*PER, PAGE*PER); rows.forEach(x=>{ const id=driveId(x.link); if(!id) return; if(c.checked) SEL.set(id,x); else SEL.delete(id); }); renderPersonas(); return; }
+  if (c.dataset.ck){ const id = c.dataset.ck; if (c.checked){ const x = DATA.find(r=>driveId(r.link)===id); SEL.set(id, x||{}); } else SEL.delete(id); c.closest('tr').classList.toggle('picked', c.checked); pintarSel(); const pg=$('ckPage'); if (pg){ const ids=[...$('tPer').querySelectorAll('input[data-ck]')].map(i=>i.dataset.ck); pg.checked = ids.length && ids.every(i=>SEL.has(i)); } } });
+let JSZIP_P = null;
+function cargarJSZip(){ return JSZIP_P || (JSZIP_P = new Promise((ok,ko)=>{ if (window.JSZip) return ok(window.JSZip); const sc = document.createElement('script'); sc.src = 'assets/jszip.min.js'; sc.onload = ()=>ok(window.JSZip); sc.onerror = ()=>{ JSZIP_P=null; ko(new Error('No se pudo cargar el compresor .zip')); }; document.head.appendChild(sc); })); }
+async function descargarZip(){
+  if (ZIPPING || !SEL.size) return; const ids = [...SEL.keys()];
+  try {
+    const JSZip = await cargarJSZip(); const zip = new JSZip(), usados = new Set(), fallos = []; let hechos = 0;
+    const paso = () => { ZIPPING = `Preparando ${fmt(hechos)} de ${fmt(ids.length)}…`; const b = $('zipBtn'); if (b){ b.disabled = true; b.querySelector('span').textContent = ZIPPING; } };
+    paso(); let next = 0;
+    const worker = async () => { while (next < ids.length){ const id = ids[next++];
+      try { const o = await traerPdf(id); let nm = (o.nombre || ('certificado_'+id+'.pdf')).replace(/[\/:*?"<>|]+/g,'_'); if (!/\.pdf$/i.test(nm)) nm += '.pdf';
+        let base = nm, n = 2; while (usados.has(nm.toLowerCase())) nm = base.replace(/\.pdf$/i, ` (${n++}).pdf`); usados.add(nm.toLowerCase());
+        zip.file(nm, o.blob); }
+      catch(err){ const x = SEL.get(id) || {}; fallos.push(`${x.nom||''} ${x.doc||''} ${x.af||''} — ${err.message}`); }
+      hechos++; paso(); } };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    if (fallos.length) zip.file('NO_DESCARGADOS.txt', 'Estos certificados no se pudieron descargar:\r\n' + fallos.join('\r\n'));
+    ZIPPING = 'Comprimiendo…'; paso(); ZIPPING = 'Comprimiendo…'; { const b=$('zipBtn'); if (b) b.querySelector('span').textContent = ZIPPING; }
+    const blob = await zip.generateAsync({type:'blob', compression:'STORE'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Certificados ADECOPRIA PFCE 2026 (${ids.length - fallos.length}).zip`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 60000);
+    if (fallos.length) alertaVisor(`Se descargaron ${ids.length - fallos.length} certificados. ${fallos.length} no se pudieron traer; el .zip incluye la lista en NO_DESCARGADOS.txt.`);
+  } catch(err){ alertaVisor(err.message); }
+  finally { ZIPPING = false; pintarSel(); }
 }
 $('pager').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; PAGE = +b.dataset.p; renderPersonas(); document.querySelector('.tbl-wrap.base').scrollTop = 0; });
 $('q').addEventListener('input', () => { PAGE = 1; renderPersonas(); });
@@ -1092,7 +1198,7 @@ async function traerPdf(id){
   const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({...SESION, accion:'pdf', id})});
   const j = await r.json(); if (!j.ok) throw new Error(j.error || 'No se pudo traer el certificado');
   const bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
-  const o = {url: URL.createObjectURL(new Blob([u8], {type:'application/pdf'})), nombre: j.nombre || ('certificado_'+id+'.pdf')};
+  const blob = new Blob([u8], {type:'application/pdf'}); const o = {blob, url: URL.createObjectURL(blob), nombre: j.nombre || ('certificado_'+id+'.pdf')};
   PDFS.set(id, o); return o;
 }
 async function descargar(id, btn){
