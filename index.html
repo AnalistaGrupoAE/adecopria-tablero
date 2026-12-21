@@ -12,6 +12,7 @@
   :root{
     --bg:#f3f5f8; --panel:#ffffff; --ink:#14213d; --muted:#5f6b7a; --line:#e1e6ee;
     --navy:#032b7a; --blue:#0048a8; --green:#0f3b2e; --sena:#39a935;
+    --t1:#eef3fa; --t2:#e2eaf6; --t3:#eef2f8; --t4:#f6f8fc; --th:#eef5ff; --tp:#eaf1fc; --te:#c9d3e2; --tm:#c9d6ee;
     --cert:#1f7a5a; --cert-soft:#dcefe6; --pend:#e9a23b; --pend-soft:#fbefd9; --acc:#0048a8;
     --radius:12px;
   }
@@ -762,7 +763,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '20';
+const BUILD = '21';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
