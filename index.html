@@ -34,14 +34,16 @@
   /* banda de título + filtros */
   .band{background:var(--navy);color:#fff;position:relative}
   .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--sena) var(--pct,0%),var(--pend) var(--pct,0%));transition:--pct 1.2s}
-  .band .wrap{padding-top:22px;padding-bottom:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
+  .band .wrap{padding-top:22px;padding-bottom:26px;display:block}
   .band h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.01em;margin:0}
   .band .conv{color:#b9c6e4;font-size:13px;margin-top:4px}
-  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:12px;align-items:end;margin-top:16px;width:100%}
   .filters label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#cdd7ee}
-  .filters select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23032b7a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:0;border-radius:8px;padding:9px 34px 9px 12px;min-width:170px;max-width:300px;color:var(--ink)}
-  .filters .reset{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:9px 14px;cursor:pointer}
-  .filters .reset:hover{background:rgba(255,255,255,.1)}
+  .filters select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23032b7a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:0;border-radius:8px;padding:9px 34px 9px 12px;width:100%;min-width:0;max-width:none;color:var(--ink)}
+  .filters .reset{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--pend);color:#2a1a00;border:0;border-radius:8px;padding:0 18px;height:38px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s,transform .15s}
+  .filters .reset:hover{background:#f2b453}.filters .reset:active{transform:scale(.97)}
+  .filters .reset svg{width:16px;height:16px}
+  @media (max-width:1100px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
   main.wrap{padding-top:22px;padding-bottom:18px}
   .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-bottom:16px}
@@ -89,6 +91,20 @@
   .scale{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-top:10px}
   .scale span.g{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#fbe3bd,#d8efd5,#39a935)}
 
+
+  /* mapa */
+  .map-wrap{position:relative;width:100%;height:clamp(340px,46vw,560px);background:linear-gradient(180deg,#f4f8fc,#eef3f8);border-radius:12px;overflow:hidden;margin-top:4px}
+  #map{width:100%;height:100%;display:block}
+  #map .dep{fill:#e3e8ef;stroke:#fff;stroke-width:.6;vector-effect:non-scaling-stroke}
+  #map .mun{stroke:#fff;stroke-width:.4;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .2s}
+  #map .mun:hover{stroke:var(--navy);stroke-width:1.6}
+  #map .depb{fill:none;stroke:#9aa7b8;stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}
+  #map g.zoom{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .map-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 8px 24px rgba(3,43,122,.15);min-width:170px;z-index:2}
+  .map-tip b{color:var(--navy);font-size:13px}
+  .map-legend{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11.5px;color:var(--muted)}
+  .map-legend .bar{width:160px;height:8px;border-radius:4px;margin:5px 0 3px}
+  .map-legend .ends{display:flex;justify-content:space-between}
   /* instituciones */
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:#f7f9fb}
   .seg button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted);cursor:pointer}
@@ -151,7 +167,7 @@
     .brand .fce{height:34px}.brand .aliados{height:28px;margin-left:0}
     .brand .wrap{justify-content:space-between}
     .btn-out span{display:none}.btn-out{padding:7px}
-    .filters{width:100%}.filters label{flex:1 1 140px}.filters select{min-width:0;width:100%;max-width:none}
+    .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .reset{grid-column:1/-1}
     .irow{grid-template-columns:minmax(0,1fr) 78px;grid-template-areas:"n v" "b b"}
     .irow .iname{grid-area:n}.irow .ibar{grid-area:b}.irow .inum{grid-area:v}
     .search input{min-width:0;flex:1}
@@ -265,7 +281,7 @@
       <label>Departamento<select id="fDep"><option value="">Todos</option></select></label>
       <label>Institución<select id="fInst"><option value="">Todas</option></select></label>
       <label>Estado<select id="fEst"><option value="">Todos</option><option value="CERTIFICADO">Certificado</option><option value="NO CERTIFICADO">No certificado</option></select></label>
-      <button class="reset" id="reset" type="button">Limpiar filtros</button>
+      <button class="reset" id="reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Limpiar filtros</button>
     </div>
   </div></section>
 
@@ -308,11 +324,25 @@
     </div>
 
     <div class="grid">
-      <div class="card s4">
-        <div class="head"><div><h2>Por departamento</h2><p class="sub">Domicilio de los participantes según el cargue SEP.</p></div></div>
-        <div class="chart" id="wDep"><canvas id="cDep"></canvas></div>
-      </div>
       <div class="card s8">
+        <div class="head"><div><h2>Mapa de participantes</h2><p class="sub">Municipio de domicilio según el cargue SEP. Pasa el cursor por un municipio para ver sus cifras; clic para filtrar por su departamento.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div class="seg" id="mapMetric"><button data-k="tot" class="on" type="button">Inscritos</button><button data-k="pct" type="button">% certificados</button></div>
+            <div class="seg" id="mapZoom"><button data-k="data" class="on" type="button">Zona con datos</button><button data-k="all" type="button">Colombia</button></div>
+          </div></div>
+        <div class="map-wrap" id="mapWrap"><svg id="map" role="img" aria-label="Mapa de participantes por municipio"></svg><div class="map-tip hidden" id="mapTip"></div>
+          <div class="map-legend" id="mapLegend"></div></div>
+        <p class="muted" style="margin:8px 0 0">Límites: DANE, Marco Geoestadístico Nacional.</p>
+      </div>
+      <div class="card s4">
+        <div class="head"><div><h2>Por departamento</h2><p class="sub">Clic en una barra para filtrar.</p></div></div>
+        <div class="chart" id="wDep"><canvas id="cDep"></canvas></div>
+        <div class="tbl-wrap" style="max-height:none;margin-top:12px"><table id="tDep"></table></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card s12">
         <div class="head"><div><h2>Municipios con más inscritos</h2><p class="sub">Los 12 municipios con más participantes. Clic en una barra para filtrar por su departamento.</p></div>
           <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span></div></div>
         <div class="chart" id="wMun"><canvas id="cMun"></canvas></div>
@@ -523,7 +553,7 @@ function render(){
       layout:{padding:{top:8}},
       plugins:{tooltip:{callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.dataset.yAxisID==='y2'?String(ctx.raw).replace('.',',')+'%':fmt(ctx.raw)}`}}}}});
 
-  renderGeo(rows); renderHeat(rows); renderInst(rows); renderPersonas();
+  renderGeo(rows); renderMap(rows); renderHeat(rows); renderInst(rows); renderPersonas();
 }
 
 
@@ -540,10 +570,76 @@ function hbar(id, wrap, items, onClick){
 function renderGeo(rows){
   const dep = agrupar(rows,'dep').sort((a,b)=>b.tot-a.tot);
   hbar('cDep','wDep', dep, o => { $('fDep').value = o.k; render(); });
+  const nm = {}; rows.forEach(x=>{ (nm[x.dep]=nm[x.dep]||new Set()).add(x.mun); });
+  $('tDep').innerHTML = '<thead><tr><th>Departamento</th><th class="n">Municipios</th><th class="n">Inscritos</th><th class="n">% cert.</th></tr></thead><tbody>' +
+    dep.map(o=>`<tr class="click" data-dep="${esc(o.k)}"><td>${esc(tcase(o.k))}</td><td class="n">${fmt(nm[o.k]?nm[o.k].size:0)}</td><td class="n">${fmt(o.tot)}</td><td class="n">${pctTxt(o.pct)}</td></tr>`).join('') + '</tbody>';
+  $('tDep').querySelectorAll('tr.click').forEach(el=>el.onclick=()=>{ $('fDep').value = el.dataset.dep; render(); });
   const munDep = {}; rows.forEach(x=>munDep[x.mun]=x.dep);
   const mun = agrupar(rows,'mun').sort((a,b)=>b.tot-a.tot).slice(0,12);
   hbar('cMun','wMun', mun, o => { $('fDep').value = munDep[o.k] || ''; render(); });
 }
+
+
+// ---------- Mapa de Colombia por municipio ----------
+let GEO = null, mapMetric = 'tot', mapZoom = 'data';
+const nkey = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
+const ALIAS = {CHIBOLO:'CHIVOLO'};
+async function cargarGeo(){ if (GEO) return GEO; try { GEO = await (await fetch('assets/colombia.json')).json(); } catch(e){ GEO = {dep:[],mun:[]}; } return GEO; }
+const K = Math.cos(4.5*Math.PI/180);
+const prj = ([lon,lat]) => [ (lon+80)*K*100, (13-lat)*100 ];
+function pathOf(g){ const polys = g.type==='Polygon' ? [g.coordinates] : g.coordinates; let d='';
+  polys.forEach(poly=>poly.forEach(ring=>{ ring.forEach((pt,i)=>{ const [x,y]=prj(pt); d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1); }); d+='Z'; })); return d; }
+function bboxOf(gs){ let a=[1e9,1e9,-1e9,-1e9]; gs.forEach(g=>{ (g.type==='Polygon'?[g.coordinates]:g.coordinates).forEach(p=>p[0].forEach(pt=>{const [x,y]=prj(pt); a=[Math.min(a[0],x),Math.min(a[1],y),Math.max(a[2],x),Math.max(a[3],y)];})); }); return a; }
+function mapColor(v, max){ // tot: escala azul -> verde ; pct: naranja -> verde
+  if (mapMetric==='pct'){ return heatColor(v); }
+  const k = max ? Math.sqrt(v/max) : 0; const a=[214,232,247], b=[3,43,122];
+  return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*k)).join(',')})`;
+}
+async function renderMap(rows){
+  const geo = await cargarGeo(); const svg = $('map'); if (!geo.mun.length){ svg.innerHTML=''; return; }
+  if (!svg.dataset.ready){
+    const W = 1000; svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+    svg.innerHTML = `<g class="zoom" id="mapZ"><g id="mDep">${geo.dep.map(f=>`<path class="dep" d="${pathOf(f.g)}"/>`).join('')}</g><g id="mMun"></g><g id="mDepB">${geo.dep.map(f=>`<path class="depb" d="${pathOf(f.g)}"/>`).join('')}</g></g>`;
+    geo._depIdx = {}; geo.dep.forEach(f=>geo._depIdx[nkey(f.p.DPTO_CNMBR)] = f.p.DPTO_CCDGO);
+    geo._munPath = {}; geo.mun.forEach(f=>{ f._d = pathOf(f.g); f._k = f.p.DPTO_CCDGO+'|'+nkey(f.p.MPIO_CNMBR); });
+    geo._all = bboxOf(geo.dep.map(f=>f.g));
+    svg.dataset.ready = '1';
+  }
+  // agrupar filas por municipio DANE
+  const agg = new Map(); const findMun = (dep, mun) => {
+    const dc = geo._depIdx[nkey(dep)] || (nkey(dep).startsWith('BOGOTA') ? '11' : null); if (!dc) return null;
+    let k = nkey(mun); k = ALIAS[k] || k;
+    if (dc==='11') return geo.mun.find(f=>f.p.DPTO_CCDGO==='11');
+    return geo.mun.find(f=>f._k===dc+'|'+k) || geo.mun.find(f=>f.p.DPTO_CCDGO===dc && (nkey(f.p.MPIO_CNMBR).startsWith(k) || nkey(f.p.MPIO_CNMBR).endsWith(k) || k.startsWith(nkey(f.p.MPIO_CNMBR))));
+  };
+  const cache = renderMap._c || (renderMap._c = {});
+  rows.forEach(x=>{ const ck = x.dep+'|'+x.mun; if (!(ck in cache)) cache[ck] = findMun(x.dep, x.mun); const f = cache[ck]; if(!f) return;
+    const o = agg.get(f) || {f, tot:0, c:0, dep:x.dep}; o.tot++; if (esCert(x)) o.c++; agg.set(f,o); });
+  const items = [...agg.values()].map(o=>({...o, pct:o.tot?o.c/o.tot:0}));
+  const max = Math.max(1, ...items.map(o=>o.tot));
+  $('mMun').innerHTML = items.map((o,i)=>`<path class="mun" data-i="${i}" d="${o.f._d}" fill="${mapColor(mapMetric==='pct'?o.pct:o.tot, max)}"/>`).join('');
+  // leyenda
+  $('mapLegend').innerHTML = mapMetric==='pct'
+    ? `% certificados<div class="bar" style="background:linear-gradient(90deg,${heatColor(0)},${heatColor(.5)},${heatColor(1)})"></div><div class="ends"><span>0%</span><span>100%</span></div>`
+    : `Inscritos por municipio<div class="bar" style="background:linear-gradient(90deg,${mapColor(0,max)},${mapColor(max,max)})"></div><div class="ends"><span>1</span><span>${fmt(max)}</span></div>`;
+  // zoom
+  // zona con datos: municipios que suman el 95% de los inscritos (evita que casos aislados alejen el mapa)
+  let core = []; { const tot = items.reduce((a,o)=>a+o.tot,0); let acc = 0; [...items].sort((a,b)=>b.tot-a.tot).forEach(o=>{ if (acc < tot*.95 || !core.length){ core.push(o); acc += o.tot; } }); }
+  const bb = (mapZoom==='data' && core.length) ? bboxOf(core.map(o=>o.f.g)) : geo._all;
+  const pad = Math.max(bb[2]-bb[0], bb[3]-bb[1]) * (mapZoom==='data' ? .18 : .03) + 20;
+  $('map').setAttribute('viewBox', `${(bb[0]-pad).toFixed(0)} ${(bb[1]-pad).toFixed(0)} ${(bb[2]-bb[0]+2*pad).toFixed(0)} ${(bb[3]-bb[1]+2*pad).toFixed(0)}`);
+  // interacción
+  const tip = $('mapTip'), wrap = $('mapWrap');
+  $('mMun').onmousemove = e => { const pth = e.target.closest('.mun'); if(!pth){ tip.classList.add('hidden'); return; }
+    const o = items[+pth.dataset.i]; const r = wrap.getBoundingClientRect();
+    tip.innerHTML = `<b>${esc(tcase(o.f.p.MPIO_CNMBR))}</b><div class="muted">${esc(tcase(o.dep))}</div><div style="margin-top:4px">${fmt(o.tot)} inscritos · ${fmt(o.c)} certificados</div><div><b style="color:var(--cert)">${pctTxt(o.pct)}</b> certificados</div>`;
+    tip.classList.remove('hidden'); let x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
+    if (x + 190 > r.width) x -= 210; if (y + 90 > r.height) y -= 100; tip.style.left = x+'px'; tip.style.top = y+'px'; };
+  $('mMun').onmouseleave = () => tip.classList.add('hidden');
+  $('mMun').onclick = e => { const pth = e.target.closest('.mun'); if(!pth) return; $('fDep').value = items[+pth.dataset.i].dep; render(); };
+}
+$('mapMetric').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; mapMetric=b.dataset.k; [...$('mapMetric').children].forEach(x=>x.classList.toggle('on',x===b)); renderMap(filtrados()); });
+$('mapZoom').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; mapZoom=b.dataset.k; [...$('mapZoom').children].forEach(x=>x.classList.toggle('on',x===b)); renderMap(filtrados()); });
 
 function heatColor(p){ // naranja suave -> verde SENA
   const a=[251,227,189], b=[216,239,213], c=[57,169,53];
