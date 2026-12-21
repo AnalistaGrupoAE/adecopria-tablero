@@ -190,18 +190,20 @@
   #tInst td small{font-weight:600;color:var(--cert)}
   #tInst tbody tr:hover td{background:#f5f8fc}
   /* municipios en columnas */
-  .mun-cols{columns:4 260px;column-gap:28px;margin-top:4px}
-  .mrow{break-inside:avoid;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid #eef1f5;cursor:pointer;border-radius:8px;transition:background .15s}
-  .mrow:hover{background:#f5f8fc}
-  .mrow.sel{background:#eaf5e8}
-  .mrow .rk{width:24px;height:24px;border-radius:7px;background:#eef2f8;color:var(--navy);font-size:11.5px;font-weight:700;display:grid;place-items:center}
-  .mrow .mn b{display:block;font-size:13.5px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mrow .mn span{font-size:11.5px;color:var(--muted)}
-  .mrow .mb{display:flex;height:6px;border-radius:3px;background:#f1f4f8;margin-top:5px;overflow:hidden}
-  .mrow .mb i{display:block;height:100%}.mrow .mb .c{background:var(--cert)}.mrow .mb .p{background:var(--pend)}
-  .mrow .mv{text-align:right;font-variant-numeric:tabular-nums}
-  .mrow .mv b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:17px;color:var(--navy)}
-  .mrow .mv span{font-size:11.5px;color:var(--cert);font-weight:600}
+  .mun-cols{display:flex;gap:22px;align-items:flex-start;margin-top:6px}
+  .mtab{flex:1;min-width:0;border-collapse:collapse;font-size:13px}
+  .mtab th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);background:#fff;position:static}
+  .mtab td{padding:8px 8px;border-bottom:1px solid #eef1f5;vertical-align:middle}
+  .mtab tbody tr{cursor:pointer;transition:background .15s}
+  .mtab tbody tr:hover td{background:#f5f8fc}
+  .mtab td.rk{width:30px;color:var(--muted);font-weight:700;font-size:12px}
+  .mtab td b{display:block;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+  .mtab td span{font-size:11.5px;color:var(--muted)}
+  .mtab td .tv{font-family:"Bricolage Grotesque",sans-serif;font-size:16px;color:var(--navy)}
+  .mtab td.n{text-align:right}
+  .pb2{height:8px;border-radius:4px;background:var(--pend);overflow:hidden;opacity:.9}
+  .pb2 i{display:block;height:100%;background:var(--cert)}
+  .mtab td small{font-size:11.5px;color:var(--cert);font-weight:700}
   /* mosaico de municipios */
   .treemap{position:relative;width:100%;height:380px;border-radius:12px;overflow:hidden;background:#eef1f5}
   #tDep tr.sel td{background:#eaf5e8;font-weight:600}
@@ -924,16 +926,24 @@ let munAll = false;
 function renderTreemap(rows){
   const munDep = {}; rows.forEach(x=>munDep[x.mun]=x.dep);
   const mun = agrupar(rows,'mun').sort((a,b)=>(b.tot-a.tot)||a.k.localeCompare(b.k,'es'));
-  const LIM = 24, show = munAll ? mun : mun.slice(0, LIM), max = Math.max(1, ...mun.map(o=>o.tot)), sel = $('fDep').value;
-  $('munCols').innerHTML = show.map((o,i)=>`<div class="mrow ${sel && munDep[o.k]===sel ? 'sel':''}" data-i="${i}" title="${esc(tcase(o.k))}: ${fmt(o.tot)} inscritos, ${fmt(o.c)} certificados (${pctTxt(o.pct)})">
-      <span class="rk">${i+1}</span>
-      <div class="mn"><b>${esc(tcase(o.k))}</b><span>${esc(tcase(munDep[o.k]||''))}</span>
-        <div class="mb"><i class="c" style="width:${(o.c/max*100).toFixed(1)}%"></i><i class="p" style="width:${(o.p/max*100).toFixed(1)}%"></i></div></div>
-      <div class="mv"><b>${fmt(o.tot)}</b><span>${Math.round(o.pct*100)}%</span></div></div>`).join('') || '<div class="muted">Sin datos</div>';
-  $('munCols').querySelectorAll('.mrow').forEach(el => el.onclick = () => toggleDep(munDep[show[+el.dataset.i].k]));
+  const LIM = 24, show = munAll ? mun : mun.slice(0, LIM);
+  const W = $('munCols').clientWidth || 1200;
+  const nc = Math.max(1, Math.min(4, W>=1300?4:W>=950?3:W>=620?2:1, show.length));
+  const per = Math.ceil(show.length / nc) || 1;
+  let html = '';
+  for (let c=0; c<nc; c++){
+    const part = show.slice(c*per, (c+1)*per); if (!part.length) continue;
+    html += `<table class="mtab"><thead><tr><th>#</th><th>Municipio</th><th class="n">Inscritos</th><th style="width:38%">% certificados</th></tr></thead><tbody>` +
+      part.map((o,j)=>{ const i = c*per+j; return `<tr data-i="${i}" title="${esc(tcase(o.k))}: ${fmt(o.tot)} inscritos, ${fmt(o.c)} certificados, ${fmt(o.p)} no certificados">
+        <td class="rk">${i+1}</td><td><b>${esc(tcase(o.k))}</b><span>${esc(tcase(munDep[o.k]||''))}</span></td><td class="n"><b class="tv">${fmt(o.tot)}</b></td>
+        <td><div class="pb2"><i style="width:${(o.pct*100).toFixed(1)}%"></i></div><small>${Math.round(o.pct*100)}%</small></td></tr>`; }).join('') + '</tbody></table>';
+  }
+  $('munCols').innerHTML = html || '<div class="muted">Sin datos</div>';
+  $('munCols').querySelectorAll('tr[data-i]').forEach(el => el.onclick = () => toggleDep(munDep[show[+el.dataset.i].k]));
   $('munMore').classList.toggle('hidden', mun.length <= LIM);
   $('munMore').textContent = munAll ? 'Ver menos' : `Ver los ${fmt(mun.length)} municipios`;
 }
+window.addEventListener('resize', () => { clearTimeout(window._munT); window._munT = setTimeout(()=>{ if (DATA.length && VISTA==='resumen') renderTreemap(filtrados()); }, 200); });
 $('munMore').onclick = () => { munAll = !munAll; renderTreemap(filtrados()); };
 
 // ---------- Instituciones ----------
