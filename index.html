@@ -69,13 +69,45 @@
   .stage{position:relative;display:flex;flex-direction:column;padding:28px 44px 26px;overflow:hidden}
   .stage .logos{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;z-index:2}
   .stage .logos .fce{height:54px} .stage .logos .aliados{height:46px}
-  .stage .copy{position:relative;z-index:2;margin-top:auto;max-width:620px}
+  .stage .copy{position:relative;z-index:2;max-width:620px}
   .stage h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(40px,5.6vw,78px);line-height:.95;letter-spacing:-.02em;margin:0;color:var(--navy)}
   .stage h2 .w{display:inline-block;transition:color .6s}
   .stage p{font-size:16px;line-height:1.55;color:#42506a;max-width:46ch;margin:18px 0 0}
   .stage .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:28px;position:relative;z-index:2}
   .stage .foot .hash{height:28px} .stage .foot .anos{height:50px}
-  #flow{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .deck{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;min-height:330px;perspective:1400px}
+  .deck::before{content:"";position:absolute;width:min(560px,80%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(57,169,53,.16),rgba(57,169,53,0) 65%);animation:breathe 6s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(1.08)}}
+  .cert{position:absolute;width:min(430px,78%);aspect-ratio:1.414;background:#fff;border-radius:6px;padding:22px 26px;display:flex;flex-direction:column;
+        box-shadow:0 30px 60px -28px rgba(3,43,122,.45),0 2px 6px rgba(3,43,122,.08);transform-style:preserve-3d;
+        transition:transform .9s cubic-bezier(.65,0,.25,1),opacity .9s,filter .9s;will-change:transform}
+  .cert::before{content:"";position:absolute;inset:9px;border:1.5px solid #cfe7cd;border-radius:3px;pointer-events:none}
+  .cert::after{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;border-radius:6px 0 0 6px;background:linear-gradient(var(--sena),var(--navy))}
+  .cert .hd{display:flex;justify-content:space-between;align-items:center}
+  .cert .hd img{height:26px}
+  .cert .af{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:13px;color:#fff;background:var(--navy);border-radius:20px;padding:3px 11px}
+  .cert .kicker{margin-top:16px;font-size:12px;color:#6b778c}
+  .cert .tt{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:19px;line-height:1.15;color:var(--navy);margin-top:4px;max-width:85%}
+  .cert .ln{height:7px;border-radius:4px;background:#e9edf3;margin-top:9px}
+  .cert .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+  .cert .sig{width:120px;border-top:1px solid #c9d1dd;padding-top:4px;font-size:10px;color:#8a95a8}
+  .seal{width:84px;height:84px;position:relative;transform:scale(0) rotate(-25deg);opacity:0}
+  .seal svg{width:100%;height:100%;overflow:visible}
+  .seal .ring{fill:none;stroke:var(--sena);stroke-width:3;stroke-dasharray:240;stroke-dashoffset:240}
+  .seal .check{fill:none;stroke:var(--sena);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+  .cert.on .seal{animation:stamp .55s .55s cubic-bezier(.3,1.6,.5,1) forwards}
+  .cert.on .ring{animation:draw .8s .7s ease-out forwards}
+  .cert.on .check{animation:draw .45s 1.15s ease-out forwards}
+  @keyframes stamp{to{transform:scale(1) rotate(-8deg);opacity:1}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .cert[data-pos="0"]{transform:translate3d(0,0,0) rotate(-2deg);z-index:4}
+  .cert[data-pos="1"]{transform:translate3d(34px,-26px,-80px) rotate(4deg);z-index:3;filter:brightness(.97)}
+  .cert[data-pos="2"]{transform:translate3d(66px,-50px,-160px) rotate(9deg);z-index:2;filter:brightness(.93)}
+  .cert[data-pos="3"]{transform:translate3d(96px,-72px,-240px) rotate(13deg);z-index:1;opacity:0}
+  .cert[data-pos="out"]{transform:translate3d(-130%,40px,60px) rotate(-18deg);opacity:0;z-index:5}
+  .tally{position:absolute;right:0;bottom:4px;z-index:2;font-size:12px;color:#5f6b7a;display:flex;gap:6px}
+  .tally i{width:22px;height:6px;border-radius:3px;background:#dfe5ee;transition:background .4s}
+  .tally i.on{background:var(--sena)}
   .gate{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:48px clamp(28px,5vw,64px);position:relative}
   .gate::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--sena),var(--pend))}
   .gate h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:30px;margin:0 0 6px;letter-spacing:-.01em}
@@ -101,11 +133,11 @@
 
 <section id="login">
   <div class="stage">
-    <canvas id="flow" aria-hidden="true"></canvas>
     <div class="logos"><img class="fce" src="assets/fce.png" alt="Formación Continua Especializada, convocatoria DNSFT-0001-FCE-2026"><img class="aliados" src="assets/aliados.png" alt="SENA, ADECOPRIA y Advanced Education"></div>
+    <div class="deck" id="deck" aria-hidden="true"><div class="tally" id="tally"></div></div>
     <div class="copy">
       <h2><span class="w">De la inscripción</span><br><span class="w">al certificado.</span></h2>
-      <p>Cada punto es una persona que entró a una acción de formación. Las que se vuelven verdes ya tienen su certificado.</p>
+      <p>Siete acciones de formación, una meta: que cada participante de las instituciones afiliadas termine con su certificado.</p>
     </div>
     <div class="foot"><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></div>
   </div>
@@ -193,44 +225,43 @@ async function cargar(usuario, clave){
 }
 
 
-// ---------- Animación de la portada: inscritos que se vuelven certificados ----------
+// ---------- Portada: certificados de cada AF que reciben el sello ----------
 (function(){
-  const cv = $('flow'), ctx = cv.getContext('2d');
+  const AFS = [
+    ['AF1','Gestión de la atención y neuroeducación en la era digital'],
+    ['AF2','Diseño estratégico de ecosistemas educativos con IA'],
+    ['AF3','Gobernanza estratégica DEI para mujeres líderes'],
+    ['AF4','Cartografías digitales y espacios virtuales'],
+    ['AF5','Modelos de asociatividad y cooperativismo escolar'],
+    ['AF6','Fábrica de soluciones digitales'],
+    ['AF7','El salto adelante: escuela híbrida']
+  ];
+  const deck = $('deck'), tally = $('tally');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const C = {navy:'#032b7a', lane:'rgba(3,43,122,.07)', label:'rgba(3,43,122,.38)', amber:'#e9a23b', green:'#39a935', line:'rgba(31,122,90,.55)'};
-  let W=0,H=0,dpr=1,dots=[],raf=null,t0=0;
-  const LANES=7;
-  function size(){ dpr=Math.min(devicePixelRatio||1,2); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-  const top=()=>H*0.20, bot=()=>H*0.60, laneY=i=>top()+(bot()-top())*(i+.5)/LANES, gateX=()=>W*0.70;
-  function spawn(x){ const lane=Math.floor(Math.random()*LANES); return {lane,x:x??-10-Math.random()*W*.5,v:.35+Math.random()*.55,ph:Math.random()*6.28,r:2.2+Math.random()*1.8,cert:Math.random()<.79,done:false,a:1}; }
-  function init(){ size(); dots=[]; const n=Math.round(Math.min(260,W*.22)); for(let i=0;i<n;i++) dots.push(spawn(Math.random()*W)); }
-  function draw(tt){
-    ctx.clearRect(0,0,W,H);
-    ctx.font='500 11px "Instrument Sans",sans-serif'; ctx.textBaseline='middle';
-    for(let i=0;i<LANES;i++){ const y=laneY(i); ctx.fillStyle=C.lane; ctx.fillRect(44,y-.5,W-44,1); ctx.fillStyle=C.label; ctx.fillText('AF'+(i+1),14,y); }
-    const gx=gateX(); ctx.strokeStyle=C.line; ctx.setLineDash([3,5]); ctx.beginPath(); ctx.moveTo(gx,top()-18); ctx.lineTo(gx,bot()+10); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle='#1f7a5a'; ctx.font='600 12px "Instrument Sans",sans-serif'; ctx.fillText('Certificado',gx+8,top()-18);
-    for(const d of dots){
-      if(d.x<48) continue;
-      const y=laneY(d.lane)+Math.sin(tt/700+d.ph)*3;
-      let col=C.amber, a=.85;
-      if(d.x>gx){ if(d.cert){ col=C.green; a=1; } else { a=Math.max(0,.85-(d.x-gx)/(W*.12)); } }
-      else { const k=Math.max(0,1-(gx-d.x)/(W*.5)); a=.35+.5*k; }
-      ctx.globalAlpha=a; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(d.x,y,d.x>gx&&d.cert?d.r+.6:d.r,0,6.283); ctx.fill();
-      if(d.x>gx&&d.cert&&d.x-gx<14){ ctx.globalAlpha=(1-(d.x-gx)/14)*.6; ctx.strokeStyle=C.green; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(d.x,y,d.r+2+(d.x-gx)*.7,0,6.283); ctx.stroke(); }
-    }
-    ctx.globalAlpha=1;
+  tally.innerHTML = AFS.map(()=>'<i></i>').join('');
+  const bars = [...tally.children];
+  const mk = ([af,tt]) => { const d=document.createElement('div'); d.className='cert';
+    d.innerHTML = `<div class="hd"><img src="assets/aliados.png" alt=""><span class="af">${af}</span></div>
+      <div class="kicker">Certificado de formación continua especializada</div><div class="tt">${tt}</div>
+      <div class="ln" style="width:72%"></div><div class="ln" style="width:54%"></div>
+      <div class="ft"><div class="sig">Firma autorizada</div><div class="seal"><svg viewBox="0 0 84 84"><circle class="ring" cx="42" cy="42" r="38"/><path class="check" d="M25 43 L37 55 L60 30"/></svg></div></div>`;
+    deck.appendChild(d); return d; };
+  const cards = AFS.map(mk);
+  let i = 0, timer = null;
+  function layout(){
+    cards.forEach((c,k)=>{ const pos=(k-i+AFS.length)%AFS.length; c.dataset.pos = pos<=3 ? pos : 3; c.classList.toggle('on', pos===0); });
+    bars.forEach((b,k)=>b.classList.toggle('on', k<=i));
   }
-  function step(ts){
-    if(!t0) t0=ts; const dt=Math.min(40,ts-t0); t0=ts;
-    for(let i=0;i<dots.length;i++){ const d=dots[i]; d.x+=d.v*dt*.06*(d.x>gateX()&&!d.cert?.45:1); if(d.x>W+12||(!d.cert&&d.x>gateX()+W*.13)) dots[i]=spawn(-10); }
-    draw(ts); raf=requestAnimationFrame(step);
+  function next(){
+    const cur = cards[i]; cur.dataset.pos='out'; cur.classList.remove('on');
+    i = (i+1) % AFS.length; if(i===0) bars.forEach(b=>b.classList.remove('on'));
+    setTimeout(()=>{ layout(); }, 30);
   }
-  window._flowStart=()=>{ if(raf) return; init(); if(reduce){ draw(0); return; } t0=0; raf=requestAnimationFrame(step); };
-  window._flowStop=()=>{ if(raf) cancelAnimationFrame(raf); raf=null; };
-  addEventListener('resize',()=>{ if(!$('login').classList.contains('hidden')){ window._flowStop(); window._flowStart(); }});
+  layout();
+  window._flowStart = () => { if(timer||reduce) return; timer = setInterval(next, 3200); };
+  window._flowStop = () => { clearInterval(timer); timer=null; };
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) window._flowStop(); else if(!$('login').classList.contains('hidden')) window._flowStart(); });
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(window._flowStart);
+  window._flowStart();
 })();
 
 // Contadores que suben al cargar o filtrar

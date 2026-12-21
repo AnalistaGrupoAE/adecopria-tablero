@@ -28,8 +28,13 @@ function doPost(e) {
   try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) {}
 
   const c = credenciales_();
-  const okUser = c.usuario && String(body.usuario || '').trim().toUpperCase() === c.usuario.toUpperCase();
-  const okPass = c.clave && String(body.clave || '') === c.clave;
+  // El usuario no distingue mayúsculas ni espacios: "ADECOPRIA PFCE 2026" = "adecopriapfce2026"
+  const norm = s => String(s || '').replace(/\s+/g, '').toUpperCase();
+  if (!c.usuario || !c.clave) {
+    return json_({ ok: false, error: 'Faltan TABLERO_USUARIO y TABLERO_CLAVE en Propiedades del script' });
+  }
+  const okUser = norm(body.usuario) === norm(c.usuario);
+  const okPass = String(body.clave || '').trim() === c.clave;
   if (!okUser || !okPass) {
     Utilities.sleep(1200); // frena intentos repetidos
     return json_({ ok: false, error: 'Usuario o clave incorrectos' });
