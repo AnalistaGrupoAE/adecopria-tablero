@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Tablero Afiliados PFCE 2026 · ADECOPRIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f3f5f8; --panel:#ffffff; --ink:#14213d; --muted:#5f6b7a; --line:#e1e6ee;
@@ -13,14 +15,14 @@
     --radius:12px;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+  body{margin:0;font-family:"Instrument Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
   .brand{background:#fff;border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .brand img.fce{height:52px} .brand img.aliados{height:46px}
-  header{background:linear-gradient(115deg,var(--navy) 0%,var(--blue) 60%,#1666c9 100%);color:#fff;padding:26px 28px 30px;position:relative;overflow:hidden}
-  header::after{content:"";position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(57,169,53,.18)}
+  header{background:var(--navy);color:#fff;padding:24px 28px 26px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--sena) var(--pct,0%),var(--pend) var(--pct,0%));transition:--pct 1.2s}
   header .wrap{max-width:1280px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
   header .eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#bfe6b7;font-weight:700}
-  header h1{margin:6px 0 4px;font-size:26px;font-weight:700;letter-spacing:.2px}
+  header h1{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:700;letter-spacing:-.01em}
   header small{opacity:.85;font-size:12.5px}
   header button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer;font:inherit}
   footer{max-width:1280px;margin:0 auto;padding:10px 24px 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -33,23 +35,24 @@
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
   .kpi{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 2px rgba(20,33,61,.04)}
   .kpi.c{border-top-color:var(--cert)} .kpi.p{border-top-color:var(--pend)} .kpi.x{background:var(--green);border-color:var(--green);border-top-color:var(--sena);color:#fff} .kpi.x .lbl{color:#bfe6b7}
-  .kpi .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-  .kpi .val{font-size:30px;font-weight:650;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi .lbl{font-size:13px;color:var(--muted);font-weight:500}
+  .kpi .val{font-family:"Bricolage Grotesque",sans-serif;font-size:34px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
   .kpi.c .val{color:var(--cert)} .kpi.p .val{color:#c07d16}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
-  .card h2{font-size:14px;margin:0 0 12px;font-weight:700;color:var(--navy)}
+  .card h2{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;margin:0 0 12px;font-weight:700;color:var(--navy)}
   .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:10px}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
   .bar-row{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
   .bar-row .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bar{display:flex;height:16px;background:#eef0ee;border-radius:3px;overflow:hidden}
-  .bar span{height:100%}
+  .bar span{height:100%;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .bar{transition:width .9s cubic-bezier(.2,.8,.2,1)}
   .bar .c{background:var(--cert)} .bar .p{background:var(--pend)}
   .bar-row .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
   table{width:100%;border-collapse:collapse;font-size:13px}
   th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:#fff}
+  th{font-size:12px;color:var(--muted);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:#fff}
   td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   tr.click{cursor:pointer} tr.click:hover td{background:#f7f9f8}
   .scroll{max-height:460px;overflow:auto}
@@ -60,14 +63,36 @@
   .btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--line)}
   .muted{color:var(--muted);font-size:12px}
   a{color:var(--acc)}
+  @property --pct{syntax:"<percentage>";inherits:true;initial-value:0%}
   /* login */
-  #login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:18px;background:linear-gradient(115deg,var(--navy),var(--blue))}
-  #login .logos{background:#fff;border-radius:12px;padding:14px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:520px}
-  #login .logos img{height:40px}
-  #login form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px}
-  #login h1{margin:0;font-size:19px;color:var(--acc)}
-  #login input{width:100%}
-  #login .err{color:#c0392b;font-size:13px;min-height:16px}
+  #login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);background:#f6f8fb}
+  .stage{position:relative;display:flex;flex-direction:column;padding:28px 44px 26px;overflow:hidden}
+  .stage .logos{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;z-index:2}
+  .stage .logos .fce{height:54px} .stage .logos .aliados{height:46px}
+  .stage .copy{position:relative;z-index:2;margin-top:auto;max-width:620px}
+  .stage h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(40px,5.6vw,78px);line-height:.95;letter-spacing:-.02em;margin:0;color:var(--navy)}
+  .stage h2 .w{display:inline-block;transition:color .6s}
+  .stage p{font-size:16px;line-height:1.55;color:#42506a;max-width:46ch;margin:18px 0 0}
+  .stage .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:28px;position:relative;z-index:2}
+  .stage .foot .hash{height:28px} .stage .foot .anos{height:50px}
+  #flow{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .gate{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:48px clamp(28px,5vw,64px);position:relative}
+  .gate::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--sena),var(--pend))}
+  .gate h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:30px;margin:0 0 6px;letter-spacing:-.01em}
+  .gate .sub{color:#b9c6e4;font-size:14px;margin:0 0 30px;line-height:1.5}
+  #loginForm{display:flex;flex-direction:column;gap:18px;max-width:380px}
+  #loginForm label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:#dbe4f7;font-weight:500}
+  #loginForm input{width:100%;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:12px 14px;font-size:15px;transition:border-color .2s,background .2s}
+  #loginForm input:focus{outline:none;border-color:var(--sena);background:rgba(255,255,255,.1)}
+  #loginForm .btn{background:var(--sena);color:#06240f;font-weight:600;font-size:15px;padding:13px;border-radius:8px;margin-top:6px;transition:transform .15s,background .2s}
+  #loginForm .btn:hover{background:#4cbd47} #loginForm .btn:active{transform:scale(.98)}
+  #loginForm .btn:focus-visible,#logout:focus-visible{outline:3px solid var(--pend);outline-offset:2px}
+  #login .err{color:#ffc58a;font-size:13px;min-height:18px}
+  .gate .note{margin-top:34px;font-size:12px;color:#8fa3cc;line-height:1.5;max-width:380px}
+  #login.shake form{animation:shake .4s}
+  @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+  @media (max-width:900px){#login{grid-template-columns:1fr}.stage{min-height:58vh;padding:20px}.stage .logos .fce{height:40px}.stage .logos .aliados{height:34px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   .hidden{display:none!important}
   @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 90px}}
 </style>
@@ -75,23 +100,33 @@
 <body>
 
 <section id="login">
-  <div class="logos"><img src="assets/fce.png" alt="Formación Continua Especializada"><img src="assets/aliados.png" alt="SENA, ADECOPRIA y Advanced Education"></div>
-  <form id="loginForm" autocomplete="on">
+  <div class="stage">
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <div class="logos"><img class="fce" src="assets/fce.png" alt="Formación Continua Especializada, convocatoria DNSFT-0001-FCE-2026"><img class="aliados" src="assets/aliados.png" alt="SENA, ADECOPRIA y Advanced Education"></div>
+    <div class="copy">
+      <h2><span class="w">De la inscripción</span><br><span class="w">al certificado.</span></h2>
+      <p>Cada punto es una persona que entró a una acción de formación. Las que se vuelven verdes ya tienen su certificado.</p>
+    </div>
+    <div class="foot"><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></div>
+  </div>
+  <div class="gate">
     <h1>Tablero Afiliados PFCE 2026</h1>
-    <div class="muted">ADECOPRIA · Convenio CO1.PCCNTR.10056264 · Inscritos vs certificados</div>
-    <label class="muted">Usuario<input type="text" id="u" autocomplete="username" required></label>
-    <label class="muted">Clave<input type="password" id="p" autocomplete="current-password" required></label>
-    <div class="err" id="err"></div>
-    <button class="btn" type="submit" id="go">Ingresar</button>
-  </form>
+    <p class="sub">CONVENIO CO1.PCCNTR.10056264 · ADECOPRIA</p>
+    <form id="loginForm" autocomplete="on">
+      <label>Usuario<input type="text" id="u" autocomplete="username" required></label>
+      <label>Clave<input type="password" id="p" autocomplete="current-password" required></label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" type="submit" id="go">Ingresar</button>
+    </form>
+    <p class="note">Los datos se cargan solo después de ingresar y no quedan guardados en este navegador.</p>
+  </div>
 </section>
 
 <div id="app" class="hidden">
   <div class="brand"><img class="fce" src="assets/fce.png" alt="Formación Continua Especializada"><img class="aliados" src="assets/aliados.png" alt="SENA, ADECOPRIA y Advanced Education"></div>
   <header><div class="wrap">
     <div>
-      <div class="eyebrow">Tablero · Afiliados ADECOPRIA</div>
-      <h1>Inscritos vs certificados · AF1 a AF7</h1>
+            <h1>Inscritos y certificados de AF1 a AF7</h1>
       <small id="stamp"></small>
     </div>
     <button id="logout">Salir</button>
@@ -157,18 +192,68 @@ async function cargar(usuario, clave){
   return r.json();
 }
 
+
+// ---------- Animación de la portada: inscritos que se vuelven certificados ----------
+(function(){
+  const cv = $('flow'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = {navy:'#032b7a', lane:'rgba(3,43,122,.07)', label:'rgba(3,43,122,.38)', amber:'#e9a23b', green:'#39a935', line:'rgba(31,122,90,.55)'};
+  let W=0,H=0,dpr=1,dots=[],raf=null,t0=0;
+  const LANES=7;
+  function size(){ dpr=Math.min(devicePixelRatio||1,2); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  const top=()=>H*0.20, bot=()=>H*0.60, laneY=i=>top()+(bot()-top())*(i+.5)/LANES, gateX=()=>W*0.70;
+  function spawn(x){ const lane=Math.floor(Math.random()*LANES); return {lane,x:x??-10-Math.random()*W*.5,v:.35+Math.random()*.55,ph:Math.random()*6.28,r:2.2+Math.random()*1.8,cert:Math.random()<.79,done:false,a:1}; }
+  function init(){ size(); dots=[]; const n=Math.round(Math.min(260,W*.22)); for(let i=0;i<n;i++) dots.push(spawn(Math.random()*W)); }
+  function draw(tt){
+    ctx.clearRect(0,0,W,H);
+    ctx.font='500 11px "Instrument Sans",sans-serif'; ctx.textBaseline='middle';
+    for(let i=0;i<LANES;i++){ const y=laneY(i); ctx.fillStyle=C.lane; ctx.fillRect(44,y-.5,W-44,1); ctx.fillStyle=C.label; ctx.fillText('AF'+(i+1),14,y); }
+    const gx=gateX(); ctx.strokeStyle=C.line; ctx.setLineDash([3,5]); ctx.beginPath(); ctx.moveTo(gx,top()-18); ctx.lineTo(gx,bot()+10); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#1f7a5a'; ctx.font='600 12px "Instrument Sans",sans-serif'; ctx.fillText('Certificado',gx+8,top()-18);
+    for(const d of dots){
+      if(d.x<48) continue;
+      const y=laneY(d.lane)+Math.sin(tt/700+d.ph)*3;
+      let col=C.amber, a=.85;
+      if(d.x>gx){ if(d.cert){ col=C.green; a=1; } else { a=Math.max(0,.85-(d.x-gx)/(W*.12)); } }
+      else { const k=Math.max(0,1-(gx-d.x)/(W*.5)); a=.35+.5*k; }
+      ctx.globalAlpha=a; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(d.x,y,d.x>gx&&d.cert?d.r+.6:d.r,0,6.283); ctx.fill();
+      if(d.x>gx&&d.cert&&d.x-gx<14){ ctx.globalAlpha=(1-(d.x-gx)/14)*.6; ctx.strokeStyle=C.green; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(d.x,y,d.r+2+(d.x-gx)*.7,0,6.283); ctx.stroke(); }
+    }
+    ctx.globalAlpha=1;
+  }
+  function step(ts){
+    if(!t0) t0=ts; const dt=Math.min(40,ts-t0); t0=ts;
+    for(let i=0;i<dots.length;i++){ const d=dots[i]; d.x+=d.v*dt*.06*(d.x>gateX()&&!d.cert?.45:1); if(d.x>W+12||(!d.cert&&d.x>gateX()+W*.13)) dots[i]=spawn(-10); }
+    draw(ts); raf=requestAnimationFrame(step);
+  }
+  window._flowStart=()=>{ if(raf) return; init(); if(reduce){ draw(0); return; } t0=0; raf=requestAnimationFrame(step); };
+  window._flowStop=()=>{ if(raf) cancelAnimationFrame(raf); raf=null; };
+  addEventListener('resize',()=>{ if(!$('login').classList.contains('hidden')){ window._flowStop(); window._flowStart(); }});
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) window._flowStop(); else if(!$('login').classList.contains('hidden')) window._flowStart(); });
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(window._flowStart);
+})();
+
+// Contadores que suben al cargar o filtrar
+function contar(el, to, fmtFn){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const from = +el.dataset.v || 0; el.dataset.v = to;
+  if(reduce || from===to){ el.textContent = fmtFn(to); return; }
+  const t0 = performance.now(), dur = 700;
+  (function tick(now){ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3); el.textContent = fmtFn(from+(to-from)*e); if(k<1) requestAnimationFrame(tick); })(t0);
+}
+
 $('loginForm').addEventListener('submit', async ev => {
   ev.preventDefault();
-  $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Cargando…';
+  $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Ingresando…';
   try{
     const res = await cargar($('u').value, $('p').value);
-    if(!res.ok){ $('err').textContent = res.error || 'No se pudo ingresar'; return; }
+    if(!res.ok){ $('err').textContent = (res.error || 'No se pudo ingresar') + '. Revisa los datos e intenta de nuevo.'; $('login').classList.remove('shake'); void $('login').offsetWidth; $('login').classList.add('shake'); return; }
     $('p').value = '';
     iniciar(res);
-  }catch(e){ $('err').textContent = 'No se pudo conectar con el servidor'; }
+  }catch(e){ $('err').textContent = 'No hay conexión con el servidor de datos. Revisa tu internet e intenta de nuevo.'; }
   finally{ $('go').disabled = false; $('go').textContent = 'Ingresar'; }
 });
-$('logout').onclick = () => { DATA = []; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); };
+$('logout').onclick = () => { DATA = []; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); window._flowStart(); };
 
 function iniciar(res){
   const h = res.encabezados.map(x => x.trim().toUpperCase());
@@ -182,7 +267,7 @@ function iniciar(res){
   $('fAF').innerHTML = '<option value="">Todas</option>' + afs.map(a=>`<option>${esc(a)}</option>`).join('');
   const insts = [...new Set(DATA.map(x=>x.inst))].sort((a,b)=>a.localeCompare(b,'es'));
   $('fInst').innerHTML = '<option value="">Todas</option>' + insts.map(a=>`<option>${esc(a)}</option>`).join('');
-  $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden'); window._flowStop();
   render();
 }
 
@@ -201,10 +286,11 @@ function agrupar(rows, key){
 
 function barras(el, items, label){
   const max = Math.max(1, ...items.map(o=>o.tot));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$(el).querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w)));
   $(el).innerHTML = items.map(o => `
     <div class="bar-row" title="${esc(o.k)}">
       <div class="name">${esc(label(o))}</div>
-      <div class="bar" style="width:${(o.tot/max*100).toFixed(1)}%"><span class="c" style="width:${o.tot?o.c/o.tot*100:0}%"></span><span class="p" style="width:${o.tot?o.p/o.tot*100:0}%"></span></div>
+      <div class="bar" style="width:0" data-w="${(o.tot/max*100).toFixed(1)}%"><span class="c" style="width:0" data-w="${o.tot?o.c/o.tot*100:0}%"></span><span class="p" style="width:0" data-w="${o.tot?o.p/o.tot*100:0}%"></span></div>
       <div class="num">${fmt(o.c)} / ${fmt(o.tot)}</div>
     </div>`).join('') || '<div class="muted">Sin datos</div>';
 }
@@ -212,8 +298,10 @@ function barras(el, items, label){
 function render(){
   const rows = filtrados();
   const c = rows.filter(esCert).length, t = rows.length;
-  $('kTot').textContent = fmt(t); $('kCert').textContent = fmt(c); $('kPend').textContent = fmt(t-c);
-  $('kPct').textContent = t ? (c/t*100).toFixed(1).replace('.',',') + '%' : '0%';
+  const f0 = n => fmt(Math.round(n));
+  contar($('kTot'), t, f0); contar($('kCert'), c, f0); contar($('kPend'), t-c, f0);
+  contar($('kPct'), t ? c/t*100 : 0, n => n.toFixed(1).replace('.',',') + '%');
+  document.querySelector('header').style.setProperty('--pct', (t ? c/t*100 : 0).toFixed(1) + '%');
 
   const af = agrupar(rows,'af').sort((a,b)=>a.k.localeCompare(b.k,'es',{numeric:true}));
   barras('byAF', af, o => o.k);
