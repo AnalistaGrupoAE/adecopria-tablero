@@ -618,18 +618,26 @@
   .fstep b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(20px,1.7vw,26px);line-height:1.15;color:var(--fv,var(--ink));font-variant-numeric:tabular-nums}
   .fstep span{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-top:2px}
   .fstep small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.3}
-  .fbar{display:flex;height:24px;border-radius:8px;overflow:hidden;margin:14px 0 8px;background:var(--line)}
-  .fbar span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11.5px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden}
-  .flegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted)}
-  .flegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-  .flegend b{color:var(--ink)}
-  .finst{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12.5px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
-  .finst b{color:var(--navy);font-size:14px;font-variant-numeric:tabular-nums}
-  .finst .lbl{font-weight:700;color:var(--ink);margin-right:-8px}
-  .howto{margin-top:10px;font-size:12.5px;color:var(--muted)}
-  .howto summary{cursor:pointer;color:var(--navy);font-weight:600;width:max-content}
-  .howto dl{display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr);gap:5px 16px;margin:10px 0 2px;max-width:900px}
-  .howto dt{font-weight:700;color:var(--ink)} .howto dd{margin:0;line-height:1.45}
+  .fstep{position:relative}
+  .tip{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:1px solid var(--te);background:#fff;color:var(--muted);font:700 10.5px/16px "Instrument Sans",sans-serif;text-align:center;padding:0;cursor:help}
+  .tip:hover,.tip:focus-visible{border-color:var(--navy);color:var(--navy);outline:none}
+  .tip::after{content:attr(data-tip);position:absolute;top:24px;right:-6px;width:240px;padding:9px 11px;border-radius:10px;background:var(--navy);color:#fff;font:500 12px/1.45 "Instrument Sans",sans-serif;text-align:left;white-space:normal;box-shadow:0 8px 22px rgba(3,43,122,.22);opacity:0;visibility:hidden;transition:opacity .15s;z-index:40;pointer-events:none}
+  .tip:hover::after,.tip:focus::after{opacity:1;visibility:visible}
+  .fstep:first-child .tip::after{right:auto;left:-6px}
+  .crm-bottom{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-top:14px}
+  .cpanel{border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;min-width:0}
+  .cpanel h3{font-family:"Bricolage Grotesque",sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin:0;display:flex;align-items:center;gap:6px}
+  .cpanel h3 .tip{position:relative;top:0;right:0;flex:none}
+  .cpanel h3 .tip::after{right:auto;left:-6px}
+  .cpanel .sub{margin:3px 0 10px}
+  .crm-bottom .lvls{gap:2px;margin-top:0}
+  .crm-bottom .lvl{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:7px 8px;border-radius:9px;cursor:pointer;grid-template-columns:190px minmax(0,1fr) 76px}
+  .crm-bottom .lvl>span{display:block;min-width:0}
+  .crm-bottom .lvl:hover:not(:disabled){background:var(--t4)}
+  .crm-bottom .lvl:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+  .crm-bottom .lvl:disabled{cursor:default;opacity:.5}
+  #crmRings .mod{padding:10px 6px}
+  #crmRings .mod:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
   .crm-wait{color:var(--muted);font-size:13px;padding:4px 0 2px}
   .crm-hit{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-2px 0 14px;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
   .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;vertical-align:1px;white-space:nowrap}
@@ -658,10 +666,13 @@
   .icrm-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px;font-size:12.5px;color:var(--muted);background:var(--t4);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
   .icrm-line b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums;margin-right:3px} .icrm-line .btn-ghost{margin-left:auto}
   #iCrmBox{scroll-margin-top:96px}
-  @media (max-width:1280px){.funnel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:1280px){.funnel{grid-template-columns:repeat(3,minmax(0,1fr))} .fstep:nth-child(3n+1) .tip::after{right:auto;left:-6px}}
+  @media (max-width:1100px){.crm-bottom{grid-template-columns:1fr}}
   @media (max-width:760px){
     .funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .howto dl{grid-template-columns:1fr}
+    .tip::after,.fstep .tip::after,.cpanel h3 .tip::after{position:fixed;left:14px;right:14px;top:auto;bottom:18px;width:auto;font-size:13px;padding:11px 13px}
+    .crm-bottom .lvl{grid-template-columns:118px minmax(0,1fr) 62px}
+    .cpanel{padding:12px 12px 10px}
     .crm-card .ichips{width:100%}
     #iCrm{min-width:0} #iCrm thead{display:none}
     #iCrm tbody tr{display:block;border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:10px 14px;background:#fff!important}
@@ -802,19 +813,18 @@
         <div class="crm-wait" id="crmWait">Cargando los datos del CRM…</div>
         <div id="crmBody" class="hidden">
           <div class="funnel" id="crmFunnel"></div>
-          <div class="fbar" id="crmBar" role="img" aria-label="Qué pasó con las personas que llegaron"></div>
-          <div class="flegend" id="crmLegend"></div>
-          <div class="finst" id="crmInst"></div>
-          <details class="howto"><summary>Cómo se contó</summary><dl>
-            <dt>Llegaron</dt><dd>Todas las personas en EduXcale CRM: preinscritos, pauta, eventos y base inicial de ADECOPRIA.</dd>
-            <dt>Se inscribieron</dt><dd>Quedaron inscritas en el CRM, aunque luego salieran del aula, o aparecen en el SEP.</dd>
-            <dt>Subidos y certificados</dt><dd>Del cargue del SEP: una fila por persona y acción de formación.</dd>
-            <dt>Gestionados sin inscribirse</dt><dd>El equipo los contactó o trabajó y no se inscribieron. El motivo está en el detalle de cada institución.</dd>
-            <dt>Sin gestionar</dt><dd>Nadie del equipo los trabajó. La mayoría vienen de la base inicial.</dd>
-            <dt>Barra de colores</dt><dd>Cuenta personas, una vez cada una. Las tarjetas del SEP cuentan inscripciones.</dd>
-            <dt>Institución</dt><dd>La del SEP. Si no está ahí, la del NIT o el dominio del correo que dio en el CRM.</dd>
-            <dt>Afiliadas y carta</dt><dd>Según el listado de afiliados de ADECOPRIA y el consolidado de instituciones.</dd>
-          </dl></details>
+          <div class="crm-bottom">
+            <div class="cpanel">
+              <h3 id="crmPersT">Qué pasó con las personas que llegaron</h3>
+              <p class="sub">Cada persona cuenta una vez; las tarjetas del SEP cuentan inscripciones. Clic en una fila para ver las personas.</p>
+              <div class="lvls" id="crmLvls"></div>
+            </div>
+            <div class="cpanel">
+              <h3>Instituciones que participaron <button type="button" class="tip" data-tip="Cada persona cuenta en la institución con que aparece en el SEP. Si no está en el SEP, en la del NIT o el dominio del correo que dio en el CRM." aria-label="Cómo se ubicó cada persona en su institución">i</button></h3>
+              <p class="sub">Con al menos una persona inscrita. Clic en un anillo para filtrar; otro clic quita el filtro.</p>
+              <div class="modal-grid" id="crmRings"></div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="grid">
@@ -994,7 +1004,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '56';
+const BUILD = '57';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 if (location.search || (location.hash && !LLAVE_URL)) history.replaceState(null, '', location.pathname + (LLAVE_URL ? '#k=' + LLAVE_URL : ''));
@@ -1043,7 +1053,13 @@ function usarDatos(datos){
 function calentarPdf(){ try { fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({...SESION, accion:'calentar'})}).catch(()=>{}); } catch(e){} }
 // ---------- Embudo del CRM (EduXcale): quién llegó, quién se inscribió, quién certificó y quién quedó sin gestionar ----------
 const CRM_CORTE = '21 de diciembre de 2026';
-let EMB = null, EMBV = null, EMB_CARGA = false, INSTM = new Map(), INST_CHIP = 'todas';
+let EMB = null, EMBV = null, EMB_CARGA = false, INSTM = new Map(), INST_CHIP = 'todas', CRM_P = [], CRM_BASE = [];
+const CRM_DEF = {'Llegaron':'Todas las personas en EduXcale CRM: preinscritos, pauta, eventos y base inicial de ADECOPRIA. Cada una cuenta una vez.',
+  'Se inscribieron':'Quedaron inscritas en el CRM, aunque luego salieran del aula, o aparecen en el SEP.',
+  'Subidos al SEP':'Inscripciones del cargue del SEP: una fila por persona y acción de formación.',
+  'Certificados':'Inscripciones del SEP con certificado.',
+  'Gestionados sin inscribirse':'El equipo los contactó o trabajó y no se inscribieron. El motivo está en el detalle de cada institución.',
+  'Sin gestionar':'Nadie del equipo los trabajó. La mayoría vienen de la base inicial de ADECOPRIA.'};
 const CRM0 = {lleg:0, ins:0, cert:0, nocert:0, gest:0, sing:0, base:0};
 const dgt = s => String(s ?? '').replace(/\D/g,'');
 const nrm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[.\s]+/g,' ').trim();
@@ -1089,6 +1105,11 @@ function mapEmbudo(){
       if (!m.dep && p.idep && (p.t === 'NIT' || p.t === 'DOMINIO')) m.dep = p.idep; if (!m.sep && !m.rec && p.rec){ m.rec = p.rec; m.dom = p.dom; } }
     return {...p, instT:k};
   });
+  if (!gen){ // Colegio Theodoro Herzl dio la carta con el NIT 860001022 (así está también en el SEP); la afiliada es Colegio Theodoro Hertzl, NIT 890902916
+    const ALIAS = {'860001022': '890902916'}, n9 = x => dgt(x).slice(0, 9);
+    const cartas = new Set(EMB.filter(p => p.ca && p.nit).map(p => ALIAS[n9(p.nit)] || n9(p.nit)));
+    M.forEach(m => { if (!m.ca && m.nit && cartas.has(n9(m.nit))) m.ca = true; });
+  }
   INSTM = M;
 }
 async function cargarEmbudo(){
@@ -1148,20 +1169,27 @@ function pintarEmbudo(g, E, rows, q){
     ['SEP', sepC, 'Certificados', `${pc(sepC, sepT)} de los subidos`, '--fc:var(--cert);--fv:var(--cert)', 'sep'],
     ['CRM', c.gest, 'Gestionados sin inscribirse', 'el equipo los contactó o trabajó', '--fc:#9aa6b6;--fv:#4a5a6a'],
     ['CRM', c.sing, 'Sin gestionar', c.base ? `${fmt(c.base)} de la base inicial` : 'nadie del equipo los trabajó', '--fc:#e4b0aa;--fv:#b3261e']
-  ].map(([s, v, t, nota, st, cl]) => `<div class="fstep ${cl || ''}" style="${st}"><i class="src">${s}</i><b>${fmt(v)}</b><span>${t}</span><small>${nota}</small></div>`).join('');
-  const partes = [['Certificaron', c.cert, 'var(--cert)'], ['No certificaron', c.nocert, 'var(--pend)'], ['Gestionados sin inscribirse', c.gest, '#5a6b8c'], ['Sin gestionar', c.sing, '#b3261e']];
-  $('crmBar').innerHTML = c.lleg ? partes.filter(p => p[1]).map(([t, v, col]) => { const f = v / c.lleg; return `<span style="flex:${v};background:${col}" title="${t}: ${fmt(v)} (${pctTxt(f)})">${f >= .07 ? pctTxt(f) : ''}</span>`; }).join('')
-    : '<span style="flex:1;background:var(--line);color:var(--muted)">Nadie llegó por el CRM en esta selección</span>';
-  $('crmLegend').innerHTML = partes.map(([t, v, col]) => `<span><i style="background:${col}"></i>${t} <b>${fmt(v)}</b></span>`).join('') + '<span>Cada persona cuenta una vez.</span>';
-  const conIns = g.filter(participo).length;
-  const libre = !$('fAF').value && !$('fMod').value && !$('fDep').value && !$('fInst').value && !$('fEst').value && !q;
-  const afT = [...INSTM.values()].filter(m => gen ? m.af : true).length, afP = g.filter(o => o.af && participo(o)).length;
-  const caT = [...INSTM.values()].filter(m => m.ca).length, caP = g.filter(o => o.ca && participo(o)).length;
-  const part = [];
-  if (gen) part.push(`<span><b>${fmt(conIns)}</b>${g.length > conIns ? ` de ${fmt(g.length)} instituciones` : (conIns === 1 ? ' institución' : ' instituciones')}</span>`);
-  part.push(`<span><b>${fmt(afP)}</b>${libre ? ` de ${fmt(afT)} afiliadas` : (afP === 1 ? ' afiliada' : ' afiliadas')}</span>`);
-  part.push(`<span><b>${fmt(caP)}</b>${libre ? ` de ${fmt(caT)}` : ''} que dieron carta</span>`);
-  $('crmInst').innerHTML = '<span class="lbl">Participaron</span>' + part.join('');
+  ].map(([s, v, t, nota, st, cl]) => `<div class="fstep ${cl || ''}" style="${st}"><i class="src">${s}</i><button type="button" class="tip" data-tip="${CRM_DEF[t]}" aria-label="Qué es ${t}">i</button><b>${fmt(v)}</b><span>${t}</span><small>${nota}</small></div>`).join('');
+  CRM_P = P;
+  $('crmPersT').textContent = !c.lleg ? 'Nadie llegó por el CRM en esta selección' : c.lleg === 1 ? 'Qué pasó con la persona que llegó' : `Qué pasó con las ${fmt(c.lleg)} personas que llegaron`;
+  const estados = [['CERT', 'Certificaron', 'tienen certificado del SEP', c.cert, 'var(--cert)'], ['NOCERT', 'No certificaron', 'se inscribieron, sin certificado', c.nocert, 'var(--pend)'],
+    ['GEST', 'Gestionados sin inscribirse', 'el equipo los contactó', c.gest, '#5a6b8c'], ['SING', 'Sin gestionar', 'nadie del equipo los trabajó', c.sing, '#b3261e']];
+  $('crmLvls').innerHTML = estados.map(([k, t, d, v, col]) => `<button type="button" class="lvl" data-est="${k}"${v ? ' title="Clic para ver estas personas"' : ' disabled'}><span class="lt"><b>${t}</b><span>${d}</span></span>` +
+    `<span class="lb"><i style="width:${c.lleg ? (v / c.lleg * 100).toFixed(1) : 0}%;background:${col}"></i></span><span class="ln"><b>${fmt(v)}</b><span>${c.lleg ? pctTxt(v / c.lleg) : '—'}</span></span></button>`).join('');
+  const base = CRM_BASE, sel = INST_CHIP !== 'todas' ? INST_CHIP : '';
+  const anillos = gen
+    ? [['todas', 'Instituciones', 'en el SEP o el CRM', base.filter(o => !o.vacia)], ['afiliadas', 'Afiliadas', 'listado de ADECOPRIA', base.filter(o => o.af)], ['carta', 'Dieron carta', 'consolidado de instituciones', base.filter(o => o.ca)]]
+    : [['participaron', 'Afiliadas', 'listado de ADECOPRIA', base], ['carta', 'Dieron carta', 'consolidado de instituciones', base.filter(o => o.ca)]];
+  const hay = anillos.some(a => a[0] === sel), L = 2 * Math.PI * 44;
+  const pctR = (n, T) => !T ? '–' : (n === T ? 100 : Math.max(n ? 1 : 0, Math.min(99, Math.round(n / T * 100)))) + '%';
+  $('crmRings').style.gridTemplateColumns = `repeat(${anillos.length},minmax(0,1fr))`;
+  $('crmRings').innerHTML = anillos.map(([k, t, d, lista]) => { const n = lista.filter(participo).length, T = lista.length, f = T ? n / T : 0;
+    return `<div class="mod clk ${hay ? (sel === k ? 'sel' : 'dim') : ''}" data-chip="${k}" role="button" tabindex="0" aria-pressed="${sel === k}" title="Clic para ver solo estas instituciones; otro clic quita el filtro">` +
+      `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="#e3eaf5" stroke-width="13"/>` +
+      `<circle class="arc" cx="60" cy="60" r="44" fill="none" stroke="${COL.blue}" stroke-width="13" stroke-linecap="${f > 0 ? 'round' : 'butt'}" stroke-dasharray="${L.toFixed(2)}" stroke-dashoffset="${L.toFixed(2)}" data-off="${(L * (1 - f)).toFixed(2)}" transform="rotate(-90 60 60)"/>` +
+      `<text x="60" y="66" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-weight="700" font-size="21" fill="${COL.navy}">${pctR(n, T)}</text></svg>` +
+      `<div class="nm">${t}</div><div class="af">${d}</div><div class="nums"><b>${fmt(n)}</b> de ${fmt(T)}</div></div>`; }).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => $('crmRings').querySelectorAll('.arc').forEach(a => a.style.strokeDashoffset = a.dataset.off)));
   $('crmSub').textContent = `Qué pasó con cada persona que llegó por EduXcale CRM, con corte al ${CRM_CORTE}.`;
 }
 
@@ -1198,6 +1226,13 @@ function pintarCrm(){
       || `<tr><td colspan="6" class="muted" style="padding:18px">${CRMV.q ? 'Nadie en esta lista coincide con la búsqueda.' : 'No hay personas en esta lista.'}</td></tr>`) + '</tbody>';
   const falta = L.length - CRMV.n, b = $('iCrmMas'); b.hidden = falta <= 0; b.textContent = falta > 0 ? `Mostrar ${fmt(Math.min(falta, 300))} más (quedan ${fmt(falta)})` : '';
   $('iCrmN').textContent = `${fmt(L.length)} ${L.length === 1 ? 'persona' : 'personas'} en esta lista.`;
+}
+function abrirEstadoCrm(k){
+  const T = {CERT:'Personas que certificaron', NOCERT:'Personas que no certificaron', GEST:'Gestionados sin inscribirse', SING:'Personas sin gestionar'};
+  INST_ACT = ''; $('iTitle').textContent = T[k]; $('iSub').textContent = 'Llegaron por EduXcale CRM, en las instituciones y con los filtros actuales.';
+  ['iSepBox', 'iToBase', 'iKpis', 'iCrmLine'].forEach(id => $(id).classList.add('hidden')); $('iCrmBox').classList.remove('hidden');
+  abrirCrmLista(CRM_P, T[k], true); CRMV.tab = k; pintarCrm();
+  const d = $('instDlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
 }
 function abrirBusquedaCrm(q){
   const t = nrm(q), gente = embFiltrados().filter(p => p.busca.includes(t));
@@ -1535,10 +1570,10 @@ function renderInst(rows){
   let g = agrupar(rows,'inst');
   const dep = {}, afs = {}; rows.forEach(x=>{ (dep[x.inst]=dep[x.inst]||{})[x.dep]=((dep[x.inst]||{})[x.dep]||0)+1; const a=(afs[x.inst]=afs[x.inst]||{}); a[x.af]=a[x.af]||{t:0,c:0}; a[x.af].t++; if(esCert(x)) a[x.af].c++; });
   let E = [];
-  if (crm){ const r = institucionesCRM(g); E = r.E; pintarChips(r.B, r.V);
+  if (crm){ const r = institucionesCRM(g); E = r.E; pintarChips(r.B, r.V); CRM_BASE = [...r.B, ...r.V];
     const conVacias = gen ? ['afiliadas','carta'].includes(INST_CHIP) : ['todas','sinpart','carta'].includes(INST_CHIP);
     g = (conVacias ? [...r.B, ...r.V] : r.B).filter(o => chipOk(INST_CHIP, o)); }
-  if (q){ const ql = q.toLowerCase(); g = g.filter(o => o.k.toLowerCase().includes(ql) || String(o.nit).includes(q) || String(o.dom||'').toLowerCase().includes(ql)); }
+  if (q){ const ql = q.toLowerCase(), fq = o => o.k.toLowerCase().includes(ql) || String(o.nit).includes(q) || String(o.dom||'').toLowerCase().includes(ql); g = g.filter(fq); CRM_BASE = CRM_BASE.filter(fq); }
   const hit = $('crmHit');
   if (crm && q.length >= 3){ const t = nrm(q), n = E.filter(p => p.busca.includes(t)).length; hit.classList.toggle('hidden', !n);
     hit.innerHTML = n ? `<span>${fmt(n)} ${n===1?'persona del CRM coincide':'personas del CRM coinciden'} con «${esc(q)}».</span><button type="button" class="btn-ghost" id="crmHitBtn">${n===1?'Ver la persona':'Ver las personas'}</button>` : ''; }
@@ -1628,6 +1663,10 @@ $('instDlg').addEventListener('click', e => { if (e.target === $('instDlg')) ret
 $('iToBase').onclick = () => { cerrarInst(); $('fInst').value = INST_ACT; verVista('base'); render(); };
 $('instChips').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; INST_CHIP = b.dataset.k; renderInst(filtrados()); });
 $('crmHit').addEventListener('click', e => { if (e.target.closest('#crmHitBtn')) abrirBusquedaCrm($('qInst').value.trim()); });
+const anilloClic = el => { const k = el.dataset.chip; INST_CHIP = INST_CHIP === k ? 'todas' : k; renderInst(filtrados()); };
+$('crmRings').addEventListener('click', e => { const el = e.target.closest('.mod[data-chip]'); if (el) anilloClic(el); });
+$('crmRings').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const el = e.target.closest('.mod[data-chip]'); if (el){ e.preventDefault(); anilloClic(el); } });
+$('crmLvls').addEventListener('click', e => { const b = e.target.closest('button[data-est]'); if (b && !b.disabled) abrirEstadoCrm(b.dataset.est); });
 $('iCrmTabs').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; CRMV.tab = b.dataset.k; CRMV.n = 150; pintarCrm(); });
 $('iCrmQ').addEventListener('input', e => { CRMV.q = e.target.value; CRMV.n = 150; pintarCrm(); });
 $('iCrmMas').addEventListener('click', () => { CRMV.n += 300; pintarCrm(); });
