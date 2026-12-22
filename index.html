@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#032b7a">
+<meta name="theme-color" content="#0f3b2e">
 <meta name="robots" content="noindex, nofollow">
 <title>Tablero Afiliados PFCE 2026 · ADECOPRIA</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=1">
@@ -69,7 +69,7 @@
 
   /* banda de título + filtros */
   .band{background:var(--navy);color:#fff;position:relative}
-  .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--sena) var(--pct,0%),var(--pend) var(--pct,0%));transition:--pct 1.2s}
+  .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--sena) var(--pct,0%),rgba(255,255,255,.28) var(--pct,0%));transition:--pct 1.2s}
   .band .wrap{padding-top:16px;padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
   .band .filters{flex-basis:100%}
   .seg-dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}
@@ -99,7 +99,7 @@
   .kpi .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--kc,var(--blue)) 12%,#fff);color:var(--kc,var(--blue));flex:none}
   .kpi .ico svg{width:24px;height:24px}
   .kpi .vsep{color:#c3cbd8;font-weight:500}
-  .kpi.t .val{font-size:clamp(24px,2.2vw,32px)}
+  .kpi.t .val{color:var(--navy)}
   .kpi.meta{--kc:var(--cert);--kv:var(--cert);grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,max-content) minmax(0,1fr) auto;gap:10px 28px;min-height:0}
   .kpi.meta .lbl b{color:var(--ink);font-weight:700}
   .mok{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--cert);color:#fff;font-size:11.5px;font-weight:700;vertical-align:1px}
@@ -156,6 +156,12 @@
   .mod .af{font-size:11.5px;color:var(--muted)}
   .mod .nums{font-size:12.5px;margin-top:4px;color:var(--ink)}
   .mod .arc{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+  .mod .arc.ox{transition-delay:.7s}
+  .mok.ap{background:var(--navy)}
+  .svc .refh{stroke:#fff;stroke-width:5;opacity:.9} .svc .refl{stroke:#14213d;stroke-width:2;stroke-dasharray:6 4}
+  .svc .mkh{stroke:#fff;stroke-width:7;stroke-linecap:round} .svc .mkl{stroke:#14213d;stroke-width:3;stroke-linecap:round}
+  .legend i.dash{width:16px;height:0;border-top:2px dashed #14213d;border-radius:0;background:none;vertical-align:3px}
+  .legend i.tick{width:14px;height:3px;border-radius:2px;background:#14213d;vertical-align:3px}
 
   /* mapa de grupos */
   .heat{display:grid;gap:4px;font-size:11.5px}
@@ -748,7 +754,7 @@
   @media (max-width:560px){ .sortby .seg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)} }
 </style>
 </head>
-<body>
+<body class="tg">
 
 <section id="login">
   <div class="stage">
@@ -804,7 +810,7 @@
       <div class="guia-h"><div><h2 id="guiaT">Así está organizado el tablero</h2><p class="sub">Lo que hay en cada parte. Resumen, Instituciones y Base de datos abren su vista con un clic.</p></div>
         <button type="button" class="btn-ghost" id="guiaCerrar">Ocultar guía</button></div>
       <div class="guia-g">
-        <div class="gi"><span class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg></span><b>Dos informes</b><span>General reúne todo el proyecto y su meta académica; Afiliados, las instituciones afiliadas a ADECOPRIA. Se cambia con el selector de arriba.</span></div>
+        <div class="gi"><span class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg></span><b>Dos informes</b><span>General reúne todo el proyecto; Afiliados, las instituciones afiliadas a ADECOPRIA. Los dos se miden contra la meta académica de 1.600 certificados. Se cambia con el selector de arriba.</span></div>
         <div class="gi"><span class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span><b>Filtros</b><span>Acción de formación, modalidad, departamento, institución y estado. Aplican a todas las vistas.</span></div>
         <button type="button" class="gi ir" data-ir="resumen"><span class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><b>Resumen gráfico</b><span>Cifras clave y gráficos por acción de formación, modalidad, grupo, departamento y municipio. Un clic en un gráfico filtra el tablero.</span></button>
         <button type="button" class="gi ir" data-ir="inst"><span class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span><b>Instituciones</b><span>Del CRM al certificado, las instituciones con más inscritos y el detalle de cada una con sus personas.</span></button>
@@ -815,14 +821,13 @@
       <div class="kpi s3"><div><div class="lbl">Inscritos</div><div class="val" id="kTot">0</div><div class="hint" id="kInst">0 instituciones</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div></div>
       <div class="kpi c s3"><div><div class="lbl">Certificados</div><div class="val" id="kCert">0</div><div class="hint" id="kCertP">0% de los inscritos</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div></div>
       <div class="kpi p s3"><div><div class="lbl">No certificados</div><div class="val" id="kPend">0</div><div class="hint" id="kPendP">0% de los inscritos</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div></div>
-      <div class="kpi t s3"><div><div class="lbl">% certificados · % no certificados</div><div class="val"><span id="kPct" style="color:var(--cert)">0%</span> <span class="vsep">/</span> <span id="kPctN" style="color:#b8730f">0%</span></div><div class="hint">Sobre el total de inscritos</div></div>
-        <svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="bg" cx="40" cy="40" r="32"/><circle class="fg" id="kRing" cx="40" cy="40" r="32" stroke-dasharray="201.06" stroke-dashoffset="201.06"/></svg></div>
+      <div class="kpi t s3" id="kT" title="Meta académica por acción de formación: AF1 400, AF2 400, AF3 150, AF4 30, AF5 60, AF6 60 y AF7 500. Cambia con los filtros de acción de formación y modalidad."><div><div class="lbl" id="kMetaL">Meta académica</div><div class="val" id="kMetaK">0</div><div class="hint" id="kMetaH">&nbsp;</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg></div></div>
       <div class="kpi meta s12 hidden" id="kMeta">
         <div class="mtxt"><div class="lbl"><span id="kMetaT">Meta académica del proyecto</span>: <b id="kMetaN">1.600</b> certificados <span class="mok" id="kMetaOk">Meta superada</span></div>
           <div class="val" id="kMetaVal">0%</div><div class="hint" id="kMetaHint"></div></div>
         <div class="mbar" aria-hidden="true"><span class="mmark" id="kMetaMark">Meta 1.600</span><div class="mtrack"><i class="mfill" id="kMetaFill"></i><i class="mextra" id="kMetaExtra"></i></div><span class="mend" id="kMetaEnd"></span></div>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg></div>
-        <div class="mafs"><div class="mafs-h">Meta académica por acción de formación <span>Certificados frente a la meta de cada AF. Clic en una AF para filtrar; otro clic quita el filtro.</span></div><div class="mafs-g" id="kMetaAF"></div></div>
+        <div class="mafs"><div class="mafs-h" id="kMetaAFh">Meta académica por acción de formación <span>Certificados frente a la meta de cada AF. Clic en una AF para filtrar; otro clic quita el filtro.</span></div><div class="mafs-g" id="kMetaAF"></div></div>
       </div>
     </div>
 
@@ -833,20 +838,20 @@
         <div class="dn-wrap" id="cDonut"></div>
       </div>
       <div class="card s4">
-        <h2>Por modalidad</h2><p class="sub">Certificados sobre inscritos. Clic en una modalidad para filtrar; otro clic quita el filtro.</p>
+        <h2>Por modalidad</h2><p class="sub">Certificados sobre la meta académica de cada modalidad. Clic en una modalidad para filtrar; otro clic quita el filtro.</p>
         <div class="modal-grid" id="modGrid"></div>
       </div>
       <div class="card s4 full-md">
-        <div class="head"><div><h2>Tasa de certificación por AF</h2><p class="sub">Porcentaje de inscritos certificados. Clic en una AF para filtrar; otro clic quita el filtro.</p></div>
-          <div class="legend"><span><i style="background:#0048a8"></i>Virtual</span><span><i style="background:var(--sena)"></i>Presencial</span><span><i style="background:var(--pend)"></i>Híbrida</span></div></div>
+        <div class="head"><div><h2>% de la meta académica por AF</h2><p class="sub">Certificados sobre la meta de cada AF. Clic en una AF para filtrar; otro clic quita el filtro.</p></div>
+          <div class="legend"><span><i style="background:#0048a8"></i>Virtual</span><span><i style="background:var(--sena)"></i>Presencial</span><span><i style="background:var(--pend)"></i>Híbrida</span><span><i class="dash"></i>Meta</span></div></div>
         <div class="chart h240 sv" id="cRate"></div>
       </div>
     </div>
 
     <div class="grid">
       <div class="card s7">
-        <div class="head"><div><h2>Inscritos y certificados por acción de formación</h2><p class="sub">Barras: personas. Línea: tasa de certificación. Clic en una AF para filtrar.</p></div>
-          <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span><span><i style="background:var(--navy)"></i>% certificación</span></div></div>
+        <div class="head"><div><h2>Inscritos y certificados por acción de formación</h2><p class="sub">Barras: personas. Marca oscura: meta académica de cada AF. Clic en una AF para filtrar.</p></div>
+          <div class="legend"><span><i style="background:var(--cert)"></i>Certificados</span><span><i style="background:var(--pend)"></i>No certificados</span><span><i class="tick"></i>Meta académica</span></div></div>
         <div class="chart h320 sv" id="cAF"></div>
       </div>
       <div class="card s5">
@@ -1086,7 +1091,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '61';
+const BUILD = '62';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 if (location.search || (location.hash && !LLAVE_URL)) history.replaceState(null, '', location.pathname + (LLAVE_URL ? '#k=' + LLAVE_URL : ''));
@@ -1378,7 +1383,7 @@ function dibujarSvg(el){
   let g = '', hov = '';
   if (!S.horiz){
     const L = S.yTitle ? 58 : 46, Rr = S.line ? 46 : 12, T = 14, B = 28, pw = W-L-Rr, ph = H-T-B;
-    const yMax = S.yMax || niceMax(Math.max(...tot)*1.08), steps = S.yMax===100 ? 10 : 5, Y = v => T + ph - v/yMax*ph;
+    const yMax = S.yMax || niceMax(Math.max(...tot, ...(S.marks ? S.marks.filter(v=>v>0) : []))*1.08), steps = S.steps || (S.yMax===100 ? 10 : 5), Y = v => T + ph - v/yMax*ph;
     for (let k=0;k<=steps;k++){ const v = yMax/steps*k, y = Math.round(Y(v))+.5; g += `<line x1="${L}" x2="${Math.round(L+pw)}" y1="${y}" y2="${y}" class="gl"/>` + tx(L-8, Math.round(y)+4, S.yFmt ? S.yFmt(Math.round(v)) : fmt(Math.round(v))); }
     if (S.line){ const Y2 = v => T + ph - v/110*ph; for (let k=0;k<=10;k++) g += tx(L+pw+8, (Y2(k*10)+4).toFixed(1), (k*10)+'%', 'start'); }
     if (S.yTitle) g += `<text transform="translate(14 ${T+ph/2}) rotate(-90)" text-anchor="middle">${S.yTitle}</text>`;
@@ -1390,6 +1395,8 @@ function dibujarSvg(el){
       g += '</g>' + tx(cx, T+ph+19, lab, 'middle', 'xl' + (S.sel===i ? ' selx' : ''));
       hov += `<rect class="hv" data-i="${i}" x="${(L+band*i).toFixed(1)}" y="${T}" width="${band.toFixed(1)}" height="${ph}"/>`; });
     g += `<line x1="${L}" x2="${Math.round(L+pw)}" y1="${Math.round(T+ph)+.5}" y2="${Math.round(T+ph)+.5}" class="ax"/>`;
+    if (S.ref != null){ const y = Math.round(Y(S.ref))+.5; g += `<line x1="${L}" x2="${Math.round(L+pw)}" y1="${y}" y2="${y}" class="refh"/><line x1="${L}" x2="${Math.round(L+pw)}" y1="${y}" y2="${y}" class="refl"/>`; }
+    if (S.marks) S.marks.forEach((v,i)=>{ if (!(v>0)) return; const cx = L + band*i + band/2, y = Math.round(Y(v))+.5, x1 = Math.round(cx-bw/2-6), x2 = Math.round(cx+bw/2+6); g += `<g class="${S.sel>=0 && S.sel!==i ? 'dimg' : ''}"><line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" class="mkh"/><line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" class="mkl"/></g>`; });
     if (S.line){ const Y2 = v => T + ph - v/110*ph; const P = S.line.vals.map((v,i)=>[L+band*i+band/2, Y2(v)]);
       g += `<path d="${curvaMonotona(P)}" fill="none" stroke="${S.line.color}" stroke-width="2.5" stroke-linecap="round"/>` + P.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${S.line.color}" stroke="#fff" stroke-width="1.5"/>`).join(''); }
   } else {
@@ -1428,10 +1435,10 @@ function svgDonut(id, items, big, small, o={}){
     const d = `M${pt(R0,a0)} A${R0} ${R0} 0 ${big2} 1 ${pt(R0,a1)} L${pt(R1,a1)} A${R1} ${R1} 0 ${big2} 0 ${pt(R1,a0)}Z`;
     html += `<path d="${d}" fill="${x.col}" data-i="${i}" class="${o.sel && !sel ? 'dim' : ''}${o.onClick?' clk':''}"/>`; a0 = a1; });
   el.innerHTML = `<div class="dn"><svg viewBox="0 0 200 200" role="img">${html}<text x="100" y="${small?100:108}" text-anchor="middle" class="dn-big">${esc(big)}</text>${small?`<text x="100" y="121" text-anchor="middle" class="dn-sm">${esc(small)}</text>`:''}</svg><div class="dn-tip hidden"></div></div>` +
-    (o.legend ? `<div class="dn-leg">${items.map(x=>`<span><i style="background:${x.col}"></i>${esc(x.lab)} <b>${fmt(x.v)}</b> <em>${pctTxt(x.v/tot)}</em></span>`).join('')}</div>` : '');
+    (o.legend ? `<div class="dn-leg">${items.map(x=>`<span><i style="background:${x.col}"></i>${esc(x.lab)} <b>${fmt(x.v)}</b>${o.sinPct ? '' : ` <em>${pctTxt(x.v/tot)}</em>`}</span>`).join('')}</div>` : '');
   const svg = el.querySelector('svg'), tip = el.querySelector('.dn-tip'), box = el.querySelector('.dn');
   svg.onmousemove = e => { const pth = e.target.closest('path'); if (!pth){ tip.classList.add('hidden'); return; } const x = items[+pth.dataset.i];
-    tip.innerHTML = `<b>${esc(x.lab)}</b><div>${fmt(x.v)} inscritos · ${pctTxt(x.v/tot)} del total</div>${x.extra?`<div class="muted">${esc(x.extra)}</div>`:''}`;
+    tip.innerHTML = `<b>${esc(x.lab)}</b><div>${o.sinPct ? `${fmt(x.v)} de ${fmt(tot)} inscritos` : `${fmt(x.v)} inscritos · ${pctTxt(x.v/tot)} del total`}</div>${x.extra?`<div class="muted">${esc(x.extra)}</div>`:''}`;
     const r = box.getBoundingClientRect(); tip.classList.remove('hidden'); let lx = e.clientX - r.left + 12, ly = e.clientY - r.top + 12; if (lx + 190 > r.width) lx -= 200; tip.style.left = lx+'px'; tip.style.top = ly+'px'; };
   svg.onmouseleave = () => tip.classList.add('hidden');
   if (o.onClick) svg.onclick = e => { const pth = e.target.closest('path'); if (pth) o.onClick(items[+pth.dataset.i].key); };
@@ -1440,72 +1447,86 @@ function svgDonut(id, items, big, small, o={}){
 const META_AF = {AF1:400, AF2:400, AF3:150, AF4:30, AF5:60, AF6:60, AF7:500};
 const listaAF = l => l.length === 1 ? l[0] : l.length === 2 ? l[0] + ' y ' + l[1] : l[0] + ' a ' + l[l.length - 1];
 function pintarMeta(){
-  const km = $('kMeta'), gen = INFORME === 'general'; km.classList.toggle('hidden', !gen); if (!gen) return;
+  const km = $('kMeta'), gen = INFORME === 'general'; km.classList.remove('hidden');
   const fa = $('fAF').value, fm = $('fMod').value, todas = Object.keys(META_AF);
   const afs = todas.filter(a => (!fa || a === fa) && (!fm || MOD[a] === fm)), todo = afs.length === todas.length;
-  const cert = {}; todas.forEach(a => cert[a] = 0); DATA.forEach(x => { if (cert[x.af] !== undefined && esCert(x)) cert[x.af]++; });
+  const dep = $('fDep').value, ins = $('fInst').value, cumple = gen && !dep && !ins;
+  const cert = {}; todas.forEach(a => cert[a] = 0);
+  DATA.forEach(x => { if (cert[x.af] !== undefined && esCert(x) && (!dep || x.dep === dep) && (!ins || x.inst === ins)) cert[x.af]++; });
   const M = afs.reduce((n, a) => n + META_AF[a], 0), cT = afs.reduce((n, a) => n + cert[a], 0);
   const donde = todo ? 'en todo el proyecto' : afs.length > 2 ? `entre ${afs[0]} y ${afs[afs.length - 1]}` : 'en ' + listaAF(afs);
   $('kMetaT').textContent = todo ? 'Meta académica del proyecto' : afs.length ? 'Meta académica de ' + listaAF(afs) : 'Meta académica';
   $('kMetaN').textContent = fmt(M); $('kMetaMark').textContent = 'Meta ' + fmt(M);
-  const ok = $('kMetaOk'), bar = km.querySelector('.mbar');
+  const ok = $('kMetaOk'), bar = km.querySelector('.mbar'); ok.classList.remove('falta', 'ap');
   if (!M) { $('kMetaVal').textContent = '—'; $('kMetaHint').textContent = 'Esta combinación de filtros no tiene meta.'; ok.textContent = 'Sin meta'; ok.classList.add('falta'); bar.classList.add('hidden'); }
   else {
     bar.classList.remove('hidden');
-    const sup = cT > M, igual = cT === M, esc = Math.max(cT, M) * 1.06, p = v => (v / esc * 100).toFixed(2) + '%';
+    const sup = cT > M, igual = cT === M, sc = Math.max(cT, M) * 1.06, p = v => (v / sc * 100).toFixed(2) + '%';
     $('kMetaVal').textContent = pctTxt(cT / M) + ' de la meta';
-    ok.textContent = sup ? 'Meta superada' : igual ? 'Meta cumplida' : 'En camino'; ok.classList.toggle('falta', !sup && !igual);
-    $('kMetaHint').textContent = sup ? `Certificamos ${fmt(cT)} ${donde}: ${fmt(cT - M)} más que la meta.` : igual ? `Certificamos ${fmt(cT)} ${donde}: justo la meta.` : `Llevamos ${fmt(cT)} certificados ${donde}: faltan ${fmt(M - cT)} para la meta.`;
+    if (cumple) {
+      ok.textContent = sup ? 'Meta superada' : igual ? 'Meta cumplida' : 'En camino'; ok.classList.toggle('falta', !sup && !igual);
+      $('kMetaHint').textContent = sup ? `Certificamos ${fmt(cT)} ${donde}: ${fmt(cT - M)} más que la meta.` : igual ? `Certificamos ${fmt(cT)} ${donde}: justo la meta.` : `Llevamos ${fmt(cT)} certificados ${donde}: faltan ${fmt(M - cT)} para la meta.`;
+    } else {
+      ok.textContent = gen ? 'Aporte de la selección' : 'Aporte de afiliadas'; ok.classList.add('ap');
+      $('kMetaHint').textContent = (gen ? `Con estos filtros hay ${fmt(cT)} certificados` : `Las instituciones afiliadas tienen ${fmt(cT)} certificados`) + ` de los ${fmt(M)} de la meta.`;
+    }
     bar.classList.toggle('supera', sup);
     $('kMetaFill').style.width = p(Math.min(cT, M)); $('kMetaExtra').style.left = p(M); $('kMetaExtra').style.width = p(Math.max(0, cT - M));
     $('kMetaMark').style.left = p(M); $('kMetaEnd').style.left = p(cT); $('kMetaEnd').textContent = fmt(cT) + ' certificados' + (sup ? ` (+${fmt(cT - M)})` : '');
   }
+  $('kMetaAFh').innerHTML = (cumple ? 'Meta académica por acción de formación' : 'Aporte a la meta por acción de formación') +
+    ` <span>${cumple ? 'Certificados' : gen ? 'Certificados con estos filtros' : 'Certificados de afiliadas'} frente a la meta de cada AF. Clic en una AF para filtrar; otro clic quita el filtro.</span>`;
   const filtra = !todo && afs.length;
   $('kMetaAF').innerHTML = todas.map(a => { const c = cert[a], m = META_AF[a], e = Math.max(c, m) * 1.12, q = v => (v / e * 100).toFixed(2) + '%';
-    const cls = (c > m ? 'supera' : c < m ? 'bajo' : '') + (filtra ? (afs.includes(a) ? ' sel' : ' dim') : '');
+    const cls = (c > m ? 'supera' : c < m && cumple ? 'bajo' : '') + (filtra ? (afs.includes(a) ? ' sel' : ' dim') : '');
     return `<button type="button" class="maf ${cls}" data-af="${a}" aria-pressed="${fa === a}" title="${a}: ${fmt(c)} certificados, meta ${fmt(m)}. Clic para filtrar por ${a}">` +
       `<span class="mafh"><b>${a}</b><em>${pctTxt(c / m)}</em></span>` +
       `<span class="maft"><i class="mf" style="width:${q(Math.min(c, m))}"></i><i class="mx" style="left:${q(m)};width:${q(Math.max(0, c - m))}"></i><i class="mk" style="left:${q(m)}"></i></span>` +
       `<span class="mafn"><b>${fmt(c)}</b> de ${fmt(m)}${c > m ? ` · +${fmt(c - m)}` : ''}</span></button>`; }).join('');
+  return {afs, todo, cert, M, cT, cumple, gen};
 }
 function render(){
   const rows = filtrados();
-  pintarMeta();
+  const MT = pintarMeta();
   const c = rows.filter(esCert).length, t = rows.length, pct = t ? c/t : 0;
   const f0 = n => fmt(Math.round(n));
   contar($('kTot'), t, f0); contar($('kCert'), c, f0); contar($('kPend'), t-c, f0);
   const pf = n => n.toFixed(1).replace('.',',') + '%';
-  contar($('kPct'), pct*100, pf); contar($('kPctN'), t ? (1-pct)*100 : 0, pf);
-  $('kCertP').textContent = pf(pct*100) + ' de los inscritos'; $('kPendP').textContent = pf(t ? (1-pct)*100 : 0) + ' de los inscritos';
+  $('kMetaL').textContent = MT.todo || !MT.afs.length ? 'Meta académica' : 'Meta académica de ' + listaAF(MT.afs);
+  if (MT.M) contar($('kMetaK'), MT.M, f0); else { $('kMetaK').textContent = '—'; $('kMetaK').dataset.v = 0; }
+  $('kMetaH').textContent = !MT.M ? 'Sin meta para estos filtros' : MT.cumple ? (MT.cT > MT.M ? `Superada en ${fmt(MT.cT - MT.M)} certificados` : MT.cT === MT.M ? 'Cumplida exacta' : `Faltan ${fmt(MT.M - MT.cT)} certificados`) : 'Es la meta de todo el proyecto';
+  $('kCertP').textContent = MT.M ? pctTxt(c / MT.M) + ' de la meta académica' : 'Sin meta para estos filtros'; $('kPendP').textContent = 'de ' + fmt(t) + ' inscritos';
   $('kInst').textContent = fmt(new Set(rows.map(x=>x.inst)).size) + ' instituciones';
-  $('kRing').style.strokeDashoffset = (201.06*(1-pct)).toFixed(2);
   document.querySelector('.kpi.c').classList.toggle('on', $('fEst').value==='CERTIFICADO'); document.querySelector('.kpi.p').classList.toggle('on', $('fEst').value==='NO CERTIFICADO');
-  document.querySelector('.band').style.setProperty('--pct', (pct*100).toFixed(1) + '%');
+  document.querySelector('.band').style.setProperty('--pct', (MT.M ? Math.min(1, MT.cT / MT.M) * 100 : 0).toFixed(1) + '%');
 
   // dona general
   { const rE = filtradosSin('fEst'), cE = rE.filter(esCert).length, tE = rE.length;
-    svgDonut('cDonut', [{v:cE, col:COL.cert, lab:'Certificados', key:'CERTIFICADO'}, {v:tE-cE, col:COL.pend, lab:'No certificados', key:'NO CERTIFICADO'}], pctTxt(tE?cE/tE:0), 'certificados', {legend:true, total:tE, onClick:k=>toggleF('fEst',k), sel:$('fEst').value}); }
+    svgDonut('cDonut', [{v:cE, col:COL.cert, lab:'Certificados', key:'CERTIFICADO'}, {v:tE-cE, col:COL.pend, lab:'No certificados', key:'NO CERTIFICADO'}], fmt(cE), 'certificados', {legend:true, sinPct:true, total:tE, onClick:k=>toggleF('fEst',k), sel:$('fEst').value}); }
 
   // modalidad
   const mods = ['Virtual','Presencial','Híbrida'], afm = {Virtual:'AF1 y AF2', Presencial:'AF3 a AF6', 'Híbrida':'AF7'};
-  const gm = Object.fromEntries(agrupar(filtradosSin('fMod'),'mod').map(o=>[o.k,o])); const selMod = $('fMod').value;
-  $('modGrid').innerHTML = mods.map(m => { const o = gm[m] || {tot:0,c:0,pct:0}; const L = 2*Math.PI*44;
-    return `<div class="mod clk ${selMod ? (selMod===m?'sel':'dim') : ''}" data-mod="${m}" title="Clic para filtrar por ${m}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="#fbefd9" stroke-width="13"/>
-      <circle class="arc" cx="60" cy="60" r="44" fill="none" stroke="${COL.cert}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${L.toFixed(2)}" stroke-dashoffset="${L.toFixed(2)}" data-off="${(L*(1-o.pct)).toFixed(2)}" transform="rotate(-90 60 60)"/>
-      <text x="60" y="66" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="21" fill="${COL.navy}">${o.tot?Math.round(o.pct*100)+'%':'–'}</text></svg>
-      <div class="nm">${m}</div><div class="af">${afm[m]}</div><div class="nums"><b>${fmt(o.c)}</b> de ${fmt(o.tot)}</div></div>`; }).join('');
+  const selMod = $('fMod').value, faM = $('fAF').value;
+  $('modGrid').innerHTML = mods.map(m => { const a = Object.keys(META_AF).filter(k => MOD[k] === m && (!faM || k === faM)), M = a.reduce((n,k)=>n+META_AF[k],0), cm = a.reduce((n,k)=>n+MT.cert[k],0), q = M ? cm/M : 0;
+    const L = 2*Math.PI*44, ext = Math.min(Math.max(q-1,0),1), arc = (col, w, f, x) => `<circle class="arc${x ? ' ox' : ''}" cx="60" cy="60" r="44" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L.toFixed(2)}" stroke-dashoffset="${L.toFixed(2)}" data-off="${(L*(1-f)).toFixed(2)}" transform="rotate(-90 60 60)"/>`;
+    return `<div class="mod clk ${selMod ? (selMod===m?'sel':'dim') : ''}" data-mod="${m}" title="${M ? `${m}: ${fmt(cm)} certificados de una meta de ${fmt(M)}. ` : ''}Clic para filtrar por ${m}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="#e3eee7" stroke-width="13"/>` +
+      (M ? arc(COL.cert, 13, Math.min(q,1)) + (ext > 0 ? arc('#fff', 19, ext, 1) + arc(COL.sena, 13, ext, 1) : '') : '') +
+      `<text x="60" y="66" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="${q >= 1 ? 18 : 20}" fill="${COL.navy}">${M ? pctTxt(q) : '–'}</text></svg>
+      <div class="nm">${m}</div><div class="af">${afm[m]}</div><div class="nums">${M ? `<b>${fmt(cm)}</b> de ${fmt(M)}${cm > M ? ` · +${fmt(cm - M)}` : ''}` : 'Sin meta'}</div></div>`; }).join('');
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('modGrid').querySelectorAll('.arc').forEach(a=>a.style.strokeDashoffset=a.dataset.off)));
 
   // por AF
   const af = agrupar(filtradosSin('fAF'),'af').sort((a,b)=>a.k.localeCompare(b.k,'es',{numeric:true})); const selAF = af.findIndex(o=>o.k===$('fAF').value);
   const MODC = {Virtual:'#0048a8', Presencial:COL.sena, 'Híbrida':COL.pend};
-  svgChart('cRate', {labels:af.map(o=>o.k), sel:selAF, onClick:i=>toggleF('fAF',af[i].k), yMax:100, yFmt:v=>v+'%', maxBar:40,
-    stacks:[{label:'% certificados', vals:af.map(o=>o.pct*100), colors:af.map(o=>MODC[MOD[o.k]]||COL.navy)}],
-    tip:i=>`<b>${af[i].k} · ${MOD[af[i].k]||''}</b><div>${pctTxt(af[i].pct)} certificados</div><div class="muted">${fmt(af[i].c)} de ${fmt(af[i].tot)} inscritos</div>`});
+  { const fmR = $('fMod').value, am = Object.keys(META_AF).filter(k => !fmR || MOD[k] === fmR), selM = am.indexOf($('fAF').value);
+    const vals = am.map(k => MT.cert[k] / META_AF[k] * 100), mx = Math.max(0, ...vals), top = mx <= 100 ? 100 : Math.ceil(mx / 25) * 25;
+    svgChart('cRate', {labels:am, sel:selM, onClick:i=>toggleF('fAF',am[i]), yMax:top, steps: top === 100 ? 10 : top / 25, yFmt:v=>v+'%', maxBar:40, ref:100,
+      stacks:[{label:'% de la meta', vals, colors:am.map(k=>MODC[MOD[k]]||COL.navy)}],
+      tip:i=>`<b>${am[i]} · ${MOD[am[i]]||''}</b><div>${pctTxt(vals[i]/100)} de la meta</div><div class="muted">${fmt(MT.cert[am[i]])} certificados · meta ${fmt(META_AF[am[i]])}</div>`}); }
   svgChart('cAF', {labels:af.map(o=>o.k), sel:selAF, onClick:i=>toggleF('fAF',af[i].k), yTitle:'Personas', maxBar:60,
     stacks:[{label:'Certificados', vals:af.map(o=>o.c), color:COL.cert}, {label:'No certificados', vals:af.map(o=>o.p), color:COL.pend}],
-    line:{label:'% certificación', vals:af.map(o=>o.pct*100), color:COL.navy},
-    tip:i=>`<b>${af[i].k}</b><div><i class="sw" style="background:${COL.cert}"></i>Certificados: <b>${fmt(af[i].c)}</b></div><div><i class="sw" style="background:${COL.pend}"></i>No certificados: <b>${fmt(af[i].p)}</b></div><div><i class="sw" style="background:${COL.navy}"></i>% certificación: <b>${pctTxt(af[i].pct)}</b></div><div class="muted">${fmt(af[i].tot)} inscritos</div>`});
+    marks: af.map(o => META_AF[o.k] || 0),
+    tip:i=>`<b>${af[i].k}</b><div><i class="sw" style="background:${COL.cert}"></i>Certificados: <b>${fmt(af[i].c)}</b></div><div><i class="sw" style="background:${COL.pend}"></i>No certificados: <b>${fmt(af[i].p)}</b></div>${META_AF[af[i].k] ? `<div><i class="sw" style="background:#14213d"></i>Meta académica: <b>${fmt(META_AF[af[i].k])}</b> · ${pctTxt(af[i].c / META_AF[af[i].k])}</div>` : ''}<div class="muted">${fmt(af[i].tot)} inscritos</div>`});
 
   renderGeo(rows); renderMap(rows); renderHeat(rows);
   $('tabInstN').textContent = fmt(contarInstituciones(rows)); $('tabBaseN').textContent = fmt(rows.length);
