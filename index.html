@@ -882,9 +882,10 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '52';
+const BUILD = '53';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
-(async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
+(async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1]); } } catch(e){} })();
+if (location.search || location.hash) history.replaceState(null, '', location.pathname);
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
 let instSort = 'tot', charts = {};
 const ICON_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -1193,7 +1194,7 @@ let VISTA = 'resumen';
 function verVista(v, push=true){
   VISTA = v; ['resumen','inst','base'].forEach(k => $('v-'+k).classList.toggle('hidden', k!==v));
   [...$('tabs').querySelectorAll('button')].forEach(b => b.classList.toggle('on', b.dataset.v===v));
-  if (push){ history.replaceState(null,'','#'+v); const t = $('tabs'); if (t.getBoundingClientRect().top < 0 || window.scrollY > t.offsetTop) window.scrollTo({top:t.offsetTop, behavior:'smooth'}); const on = t.querySelector('button.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'center'}); }
+  if (push){  const t = $('tabs'); if (t.getBoundingClientRect().top < 0 || window.scrollY > t.offsetTop) window.scrollTo({top:t.offsetTop, behavior:'smooth'}); const on = t.querySelector('button.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'center'}); }
   if (v==='resumen'){ Object.values(charts).forEach(c=>c.resize()); }
   renderVista();
 }
