@@ -40,7 +40,7 @@
   /* barra de marca */
   .brand{background:#fff;border-bottom:1px solid var(--line)}
   .brand .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-  .brand .fce{height:43px} .brand .aliados{height:38px;margin-left:auto}
+  .brand .fce{height:43px} .brand .aliados{height:36px;margin-left:auto}
   .btn-out{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:999px;padding:7px 16px 7px 12px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
   .btn-out:hover{background:var(--navy);color:#fff}
   .btn-out svg{width:18px;height:18px}
@@ -397,7 +397,7 @@
   @media (max-width:1280px) and (min-width:900px){.s4.full-md{grid-column:span 12}}
   @media (max-width:760px){
     .s3,.s4,.s6{grid-column:span 12}
-    .brand .fce{height:31px}.brand .aliados{height:28px;margin-left:0}
+    .brand .fce{height:31px}.brand .aliados{height:27px;margin-left:0}
     .brand .wrap{justify-content:space-between}
     .btn-out span{display:none}.btn-out{padding:7px}
     .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .reset{grid-column:1/-1}
@@ -454,10 +454,10 @@
   #login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);background:#f6f8fb}
   .stage{position:relative;display:flex;flex-direction:column;padding:28px 44px 26px;overflow:hidden}
   .stage .logos{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;z-index:2}
-  .stage .logos .fce{height:52px} .stage .logos .aliados{height:46px}
-  .stage .copy{position:relative;z-index:2;max-width:620px}
-  .stage h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(34px,4.2vw,64px);line-height:.98;letter-spacing:-.02em;margin:0;color:var(--navy)}
-  .stage h2 .w{display:inline-block;transition:color .6s}
+  .stage .logos .fce{height:52px} .stage .logos .aliados{height:44px}
+  .stage .copy{position:relative;z-index:2;max-width:900px}
+  .stage h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(26px,3.3vw,54px);line-height:1.02;letter-spacing:-.02em;margin:0;color:var(--navy)}
+  .stage h2 .w{display:block;transition:color .6s}
   .stage p{font-size:16px;line-height:1.55;color:#42506a;max-width:46ch;margin:18px 0 0}
   .stage .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:28px;position:relative;z-index:2}
   .stage .foot .hash{height:28px} .stage .foot .anos{height:50px}
@@ -509,7 +509,7 @@
   .gate .note{margin-top:34px;font-size:12px;color:#8fa3cc;line-height:1.5;max-width:380px}
   #login.shake form{animation:shake .4s}
   @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-  @media (max-width:900px){#login{grid-template-columns:1fr}.stage{min-height:58vh;padding:20px}.stage .logos .fce{height:38px}.stage .logos .aliados{height:34px}}
+  @media (max-width:900px){#login{grid-template-columns:1fr}.stage{min-height:640px;padding:20px}.stage .logos .fce{height:30px}.stage .logos .aliados{height:25px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -517,10 +517,10 @@
 
 <section id="login">
   <div class="stage">
-    <div class="logos"><img class="fce" src="assets/fce.png?v=29" alt="Formación Continua Especializada, convocatoria DNSFT-0001-FCE-2026"><img class="aliados" src="assets/aliados.png?v=29" alt="SENA, ADECOPRIA y Advanced Education"></div>
+    <div class="logos"><img class="fce" src="assets/fce.png?v=29" alt="Formación Continua Especializada, convocatoria DNSFT-0001-FCE-2026"><img class="aliados" src="assets/aliados.png?v=30" alt="SENA, ADECOPRIA y Advanced Education"></div>
     <div class="deck" id="deck" aria-hidden="true"><div class="tally" id="tally"></div></div>
     <div class="copy">
-      <h2><span class="w">Resultados de formación</span> <span class="w">y certificación.</span></h2>
+      <h2><span class="w">Resultados de formación</span> <span class="w">y certificación de afiliados</span> <span class="w">y del proyecto general.</span></h2>
     </div>
     <div class="foot"><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></div>
   </div>
@@ -539,7 +539,7 @@
 <div id="app" class="hidden">
   <div class="brand"><div class="wrap">
     <img class="fce" src="assets/fce.png?v=29" alt="Formación Continua Especializada">
-    <img class="aliados" src="assets/aliados.png?v=29" alt="SENA, ADECOPRIA y Advanced Education">
+    <img class="aliados" src="assets/aliados.png?v=30" alt="SENA, ADECOPRIA y Advanced Education">
     <button class="btn-out" id="logout" type="button" title="Cerrar sesión"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Salir</span></button>
   </div></div>
 
@@ -727,7 +727,7 @@ async function cargar(usuario, clave){
   tally.innerHTML = AFS.map(()=>'<i></i>').join('');
   const bars = [...tally.children];
   const mk = ([af,tt]) => { const d=document.createElement('div'); d.className='cert';
-    d.innerHTML = `<div class="hd"><img src="assets/aliados.png?v=29" alt=""><span class="af">${af}</span></div>
+    d.innerHTML = `<div class="hd"><img src="assets/aliados.png?v=30" alt=""><span class="af">${af}</span></div>
       <div class="kicker">Certificado de formación continua especializada</div><div class="tt">${tt}</div>
       <div class="ln" style="width:72%"></div><div class="ln" style="width:54%"></div>
       <div class="ft"><div class="sig">Firma autorizada</div><div class="seal"><svg viewBox="0 0 84 84"><circle class="ring" cx="42" cy="42" r="38"/><path class="check" d="M25 43 L37 55 L60 30"/></svg></div></div>`;
@@ -772,7 +772,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '29';
+const BUILD = '30';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
