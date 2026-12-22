@@ -562,6 +562,11 @@
   #loginForm label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:#dbe4f7;font-weight:500}
   #loginForm input{width:100%;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:12px 14px;font-size:15px;transition:border-color .2s,background .2s}
   #loginForm input:focus{outline:none;border-color:var(--sena);background:rgba(255,255,255,.1)}
+  #loginForm .pw{position:relative;margin-top:-11px}
+  #loginForm .pw input{padding-right:48px}
+  #loginForm .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;background:none;border:0;border-radius:6px;color:#b9c6e2;cursor:pointer}
+  #loginForm .eye:hover{color:#fff} #loginForm .eye:focus-visible{outline:2px solid var(--pend)}
+  #loginForm .eye .sl{display:none} #loginForm .eye[aria-pressed="true"] .sl{display:inline}
   #loginForm .btn{background:var(--sena);color:#06240f;font-weight:600;font-size:15px;padding:13px;border-radius:8px;margin-top:6px;transition:transform .15s,background .2s}
   #loginForm .btn:hover{background:#4cbd47} #loginForm .btn:active{transform:scale(.98)}
   #loginForm .btn:focus-visible,#logout:focus-visible{outline:3px solid var(--pend);outline-offset:2px}
@@ -614,7 +619,8 @@
     <p class="sub">CONVENIO CO1.PCCNTR.10056264 · ADECOPRIA</p>
     <form id="loginForm" autocomplete="on">
       <label>Usuario<input type="text" id="u" autocomplete="username" required></label>
-      <label>Clave<input type="password" id="p" autocomplete="current-password" required></label>
+      <label for="p">Clave</label>
+      <div class="pw"><input type="password" id="p" autocomplete="current-password" required><button type="button" class="eye" id="eye" aria-label="Mostrar clave" aria-pressed="false" title="Mostrar clave"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button></div>
       <div class="err" id="err" role="alert"></div>
       <button class="btn" type="submit" id="go">Ingresar</button>
     </form>
@@ -868,14 +874,14 @@ $('loginForm').addEventListener('submit', async ev => {
   try{
     const res = await cargar($('u').value, $('p').value);
     if(!res.ok){ $('err').textContent = (res.error || 'No se pudo ingresar') + '. Revisa los datos e intenta de nuevo.'; $('login').classList.remove('shake'); void $('login').offsetWidth; $('login').classList.add('shake'); return; }
-    SESION = {usuario:$('u').value, clave:$('p').value}; $('p').value = '';
+    SESION = {usuario:$('u').value, clave:$('p').value}; $('p').value = ''; $('p').type = 'password'; $('eye').setAttribute('aria-pressed', false);
     iniciar(res);
   }catch(e){ $('err').textContent = 'No hay conexión con el servidor de datos. Revisa tu internet e intenta de nuevo.'; }
   finally{ $('go').disabled = false; $('go').textContent = 'Ingresar'; }
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '45';
+const BUILD = '46';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
@@ -1443,6 +1449,12 @@ $('csv').onclick = () => {
   const txt = '\ufeff' + [H.join(';')].concat(rows.map(x => [x.af,x.mod,x.dep,x.mun,x.acc,x.g,x.doc,x.nom,x.mail,x.inst,x.nit,x.est,x.link].map(q).join(';'))).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})); a.download = 'afiliados_pfce2026.csv'; a.click();
 };
+
+document.getElementById('eye').addEventListener('click', () => {
+  const p = document.getElementById('p'), e = document.getElementById('eye'), ver = p.type === 'password';
+  p.type = ver ? 'text' : 'password'; e.setAttribute('aria-pressed', ver);
+  const t = ver ? 'Ocultar clave' : 'Mostrar clave'; e.setAttribute('aria-label', t); e.title = t; p.focus();
+});
 </script>
 </body>
 </html>
