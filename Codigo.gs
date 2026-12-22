@@ -3,8 +3,13 @@
  * API de datos para el tablero publicado en GitHub Pages.
  *
  * Lee las pestañas CERTIFICADOS AFILIADOS, PROYECTO GENERAL y EMBUDO CRM de este libro y devuelve los datos
- * solo si el usuario y la clave son correctos. La página de GitHub no
- * guarda ningún dato: todo se pide aquí después de iniciar sesión.
+ * solo a quien abre el tablero desde el enlace privado (termina en #k=LLAVE). La página de GitHub no
+ * guarda ningún dato: todo se pide aquí cuando la persona da clic en "Ver resultados".
+ *
+ * Enlace privado:
+ *   - Para verlo (la primera vez también lo crea): ejecutar enlacePrivado() y copiarlo del registro.
+ *   - Para cambiarlo (los enlaces que ya se compartieron dejan de funcionar): ejecutar cambiarEnlacePrivado().
+ *   - La llave queda en Propiedades del script como TABLERO_LLAVE.
  *
  * Implementar como: Aplicación web
  *   - Ejecutar como: Yo
@@ -15,32 +20,28 @@ const HOJA_UNIVERSO = 'CERTIFICADOS AFILIADOS';
 const HOJA_GENERAL = 'PROYECTO GENERAL';
 // Personas que llegaron por EduXcale CRM (pestaña Instituciones del tablero)
 const HOJA_EMBUDO = 'EMBUDO CRM';
+const URL_TABLERO = 'https://analistagrupoae.github.io/adecopria-tablero/';
 
-// Las credenciales se leen de Propiedades del script (Configuración del
-// proyecto > Propiedades del script): TABLERO_USUARIO y TABLERO_CLAVE.
-function credenciales_() {
-  const p = PropertiesService.getScriptProperties();
-  return {
-    usuario: (p.getProperty('TABLERO_USUARIO') || '').trim(),
-    clave: (p.getProperty('TABLERO_CLAVE') || '').trim()
-  };
+function llave_() { return (PropertiesService.getScriptProperties().getProperty('TABLERO_LLAVE') || '').trim(); }
+function nuevaLlave_() {
+  const k = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 40);
+  PropertiesService.getScriptProperties().setProperty('TABLERO_LLAVE', k);
+  return k;
 }
+// Muestra el enlace privado del tablero; la primera vez crea la llave
+function enlacePrivado() { const k = llave_() || nuevaLlave_(); console.log('Enlace privado del tablero: ' + URL_TABLERO + '#k=' + k); }
+// Cambia la llave: los enlaces que ya se compartieron dejan de funcionar
+function cambiarEnlacePrivado() { const k = nuevaLlave_(); console.log('Nuevo enlace privado del tablero (el anterior ya no funciona): ' + URL_TABLERO + '#k=' + k); }
 
 function doPost(e) {
   let body = {};
   try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) {}
 
-  const c = credenciales_();
-  // El usuario no distingue mayúsculas ni espacios: "ADECOPRIA PFCE 2026" = "adecopriapfce2026"
-  const norm = s => String(s || '').replace(/\s+/g, '').toUpperCase();
-  if (!c.usuario || !c.clave) {
-    return json_({ ok: false, error: 'Faltan TABLERO_USUARIO y TABLERO_CLAVE en Propiedades del script' });
-  }
-  const okUser = norm(body.usuario) === norm(c.usuario);
-  const okPass = String(body.clave || '').trim() === c.clave;
-  if (!okUser || !okPass) {
+  const k = llave_();
+  if (!k) return json_({ ok: false, error: 'El enlace privado aún no está creado' });
+  if (String(body.llave || '').trim() !== k) {
     Utilities.sleep(1200); // frena intentos repetidos
-    return json_({ ok: false, error: 'Usuario o clave incorrectos' });
+    return json_({ ok: false, error: 'Enlace no válido' });
   }
 
   // Precalienta la lista de certificados permitidos (se llama al entrar al tablero)
@@ -75,7 +76,7 @@ function doPost(e) {
 }
 
 function doGet() {
-  return json_({ ok: true, servicio: 'Tablero Afiliados PFCE 2026', uso: 'POST con usuario y clave' });
+  return json_({ ok: true, servicio: 'Tablero Afiliados PFCE 2026', uso: 'POST con la llave del enlace privado' });
 }
 
 function json_(obj) {
