@@ -763,7 +763,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '22';
+const BUILD = '23';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
@@ -808,10 +808,11 @@ function usarDatos(datos){
   if (window.Chart) Chart.defaults.color = '#5f6b7a';
   [...$('informeSeg').children].forEach(b => b.classList.toggle('on', b.dataset.k === INFORME));
 }
+function calentarPdf(){ try { fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({...SESION, accion:'calentar'})}).catch(()=>{}); } catch(e){} }
 function iniciar(res){
   INFORME = 'afiliados'; INFORMES.afiliados = parseDatos(res); usarDatos(INFORMES.afiliados);
   $('login').classList.add('hidden'); $('app').classList.remove('hidden'); window._flowStop();
-  render();
+  render(); calentarPdf();
   const hv = location.hash.slice(1); if (['inst','base','resumen'].includes(hv)) verVista(hv, false);
 }
 async function cambiarInforme(k){
@@ -1260,14 +1261,20 @@ $('tPer').addEventListener('click', e => {
 });
 
 const PDFS = new Map();
-async function traerPdf(id){
+function traerPdf(id){
   if (PDFS.has(id)) return PDFS.get(id);
+  const pr = traerPdf_(id); PDFS.set(id, pr); pr.catch(()=>PDFS.delete(id)); return pr;
+}
+// Adelanta la descarga del certificado cuando el cursor o el dedo llegan al botón
+function precargar(e){ const b = e.target.closest && e.target.closest('button[data-id],button[data-dl]'); if (b && SESION) traerPdf(b.dataset.id || b.dataset.dl).catch(()=>{}); }
+['pointerover','focusin','touchstart'].forEach(ev => document.addEventListener(ev, precargar, {passive:true}));
+async function traerPdf_(id){
   if (!SESION) throw new Error('Vuelve a ingresar al tablero.');
   const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({...SESION, accion:'pdf', id})});
   const j = await r.json(); if (!j.ok) throw new Error(j.error || 'No se pudo traer el certificado');
   const bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
   const blob = new Blob([u8], {type:'application/pdf'}); const o = {blob, url: URL.createObjectURL(blob), nombre: j.nombre || ('certificado_'+id+'.pdf')};
-  PDFS.set(id, o); return o;
+  return o;
 }
 async function descargar(id, btn){
   const old = btn && btn.innerHTML; if (btn){ btn.disabled = true; btn.innerHTML = ICON_DL + '<span>Descargando…</span>'; }

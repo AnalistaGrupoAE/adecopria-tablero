@@ -42,6 +42,8 @@ function doPost(e) {
   }
 
   const ss = SpreadsheetApp.getActive();
+  // Precalienta la lista de certificados permitidos (se llama al entrar al tablero)
+  if (body.accion === 'calentar') { idsPermitidos_(ss); return json_({ ok: true }); }
   const nombreHoja = body.informe === 'general' ? HOJA_GENERAL : HOJA_UNIVERSO;
   const sh = ss.getSheetByName(nombreHoja);
   if (!sh) return json_({ ok: false, error: 'No existe la pestaña ' + nombreHoja });
@@ -49,9 +51,7 @@ function doPost(e) {
   // Certificado en PDF: solo se entregan archivos que estén en la columna LINK DRIVE de la hoja
   if (body.accion === 'pdf') {
     const id = String(body.id || '').replace(/[^\w-]/g, '');
-    const links = [HOJA_UNIVERSO, HOJA_GENERAL].map(n => ss.getSheetByName(n)).filter(Boolean)
-      .map(h => h.getDataRange().getDisplayValues().map(r => r.join(' ')).join('\n')).join('\n');
-    if (!id || links.indexOf('/d/' + id) < 0) return json_({ ok: false, error: 'Certificado no encontrado en la hoja' });
+    if (!id || idsPermitidos_(ss).indexOf('|' + id + '|') < 0) return json_({ ok: false, error: 'Certificado no encontrado en la hoja' });
     try {
       const blob = DriveApp.getFileById(id).getBlob();
       return json_({ ok: true, nombre: blob.getName(), b64: Utilities.base64Encode(blob.getBytes()) });
@@ -84,3 +84,24 @@ function json_(obj) {
 
 // Ejecutar una vez desde el editor para autorizar el acceso a Drive (certificados en PDF)
 function autorizarDrive() { DriveApp.getRootFolder(); }
+
+
+// Lista de IDs de Drive que aparecen en la columna LINK DRIVE de las dos pestañas.
+// Se guarda 6 horas en caché para que cada certificado se entregue rápido.
+function idsPermitidos_(ss) {
+  const cache = CacheService.getScriptCache();
+  const enCache = cache.get('ids_pdf');
+  if (enCache) return enCache;
+  const ids = [];
+  [HOJA_UNIVERSO, HOJA_GENERAL].forEach(n => {
+    const h = ss.getSheetByName(n); if (!h) return;
+    const enc = h.getRange(1, 1, 1, h.getLastColumn()).getDisplayValues()[0];
+    const col = enc.indexOf('LINK DRIVE') + 1; if (!col || h.getLastRow() < 2) return;
+    h.getRange(2, col, h.getLastRow() - 1, 1).getDisplayValues().forEach(r => {
+      const m = String(r[0]).match(/\/d\/([\w-]+)/); if (m) ids.push(m[1]);
+    });
+  });
+  const txt = '|' + Array.from(new Set(ids)).join('|') + '|';
+  try { cache.put('ids_pdf', txt, 21600); } catch (err) {}
+  return txt;
+}
