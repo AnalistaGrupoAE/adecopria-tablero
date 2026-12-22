@@ -394,7 +394,8 @@
   footer.foot .src{font-size:11.5px;color:var(--muted);flex:1;text-align:center;min-width:200px}
 
   @media (max-width:1280px){.s3{grid-column:span 6}.s4{grid-column:span 6}.s8,.s7,.s5{grid-column:span 12}.inst-list{columns:1}}
-  @media (max-width:1280px) and (min-width:900px){.s4.full-md{grid-column:span 12}}
+  @media (max-width:1280px){.s4.full-md{grid-column:span 12}}
+  @media (max-width:1280px) and (min-width:761px){.dep-card .dn-wrap{flex-direction:row;justify-content:center;gap:40px}}
   @media (max-width:760px){
     .s3,.s4,.s6{grid-column:span 12}
     .brand .fce{height:31px}.brand .aliados{height:27px;margin-left:0}
@@ -434,6 +435,33 @@
     .card{padding:14px}
     .card h2{font-size:16px}
     .map-wrap{height:min(78vw,420px)}
+  }
+  .mdep{display:none} .sf{display:none}
+  @media (max-width:900px){.mt2 .lf{display:none}.mt2 .sf{display:inline}.mt2{min-width:0}.pb3{min-width:110px}}
+  @media (max-width:560px){
+    .brand .wrap{display:grid;grid-template-columns:1fr auto;row-gap:6px;align-items:center}
+    .brand .fce{height:32px;grid-column:1;grid-row:1}
+    .brand .btn-out{grid-column:2;grid-row:1}
+    .brand .aliados{grid-column:1/-1;grid-row:2;height:25px;margin:0;justify-self:start}
+    .tabs .wrap{gap:0}
+    .tabs button{padding:12px 4px 10px;font-size:13px;gap:5px}
+    .tabs button svg{display:none}
+    .sortby{flex-direction:column;align-items:stretch;width:100%}
+    .sortby .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+    .sortby .seg button{padding:8px 4px;font-size:12px;white-space:normal;line-height:1.15}
+    .wrow{flex-direction:column;align-items:flex-start;gap:2px}
+    .wn{white-space:normal}
+    #tInst thead tr:first-child th:first-child,#tInst tbody td:first-child,#tInst tfoot td:first-child,
+    #tInst thead tr:first-child th:nth-child(3),#tInst tbody td:nth-child(3),#tInst tfoot td:nth-child(3){display:none}
+    #tInst td.nm{min-width:150px}
+    .mt2{min-width:0;font-size:12.5px}
+    .mt2 th,.mt2 td{padding:8px 6px}
+    .mt2 th:nth-child(3),.mt2 td:nth-child(3),.mt2 th:first-child,.mt2 td:first-child{display:none}
+    .mdep{display:block;color:var(--muted);font-size:11px;font-weight:500}
+    .pb3{min-width:0}.pb3 .pb2{display:none}.pb3 small{min-width:0}
+    .mun-wrap{max-height:460px}
+    .lf{display:none} .sf{display:inline}
+    #tDep th:nth-child(2),#tDep td:nth-child(2){display:none}
   }
   @media (max-width:380px){ #tPer .acts,#iPer .acts{grid-template-columns:1fr} .tabs .cnt{display:none} .band h1{font-size:20px} }
   @supports (padding:max(0px)){ .wrap{padding-left:max(clamp(12px,2.6vw,36px),env(safe-area-inset-left));padding-right:max(clamp(12px,2.6vw,36px),env(safe-area-inset-right))} footer.foot .wrap{padding-bottom:max(8px,env(safe-area-inset-bottom))} }
@@ -616,7 +644,7 @@
           <div class="map-legend" id="mapLegend"></div></div>
         <p class="muted" style="margin:8px 0 0">Límites: DANE, Marco Geoestadístico Nacional.</p>
       </div>
-      <div class="card s4">
+      <div class="card s4 full-md dep-card">
         <div class="head"><div><h2>Por departamento</h2><p class="sub">Clic en un sector o en una fila para filtrar.</p></div></div>
         <div class="dn-wrap sm" id="cDep"></div>
         <div class="tbl-wrap" style="max-height:none;margin-top:12px"><table id="tDep"></table></div>
@@ -772,7 +800,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '30';
+const BUILD = '34';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
@@ -1113,10 +1141,10 @@ function renderTreemap(rows){
   const munDep = {}; rows.forEach(x=>munDep[x.mun]=x.dep);
   const mun = agrupar(rows,'mun').map(o=>({...o, dep:munDep[o.k]||''}));
   const {k,d} = MUN_TS; mun.sort((a,b)=>{ const va=a[k], vb=b[k]; return ((typeof va==='number') ? (va-vb) : String(va).localeCompare(String(vb),'es')) * d || b.tot-a.tot; });
-  const th = (key,t,n) => `<th class="sort ${n?'n':''} ${k===key?(d>0?'asc':'desc'):''}" data-k="${key}">${t}</th>`;
+  const th = (key,t,n,sh) => `<th class="sort ${n?'n':''} ${k===key?(d>0?'asc':'desc'):''}" data-k="${key}">${sh?`<span class="lf">${t}</span><span class="sf">${sh}</span>`:t}</th>`;
   const T = mun.reduce((a,o)=>({tot:a.tot+o.tot, c:a.c+o.c}), {tot:0,c:0});
-  $('tMun').innerHTML = `<thead><tr><th>#</th>${th('k','Municipio')}${th('dep','Departamento')}${th('tot','Inscritos',1)}${th('c','Certificados',1)}${th('p','No certificados',1)}${th('pct','% certificados')}</tr></thead><tbody>` +
-    mun.map((o,i)=>`<tr data-dep="${esc(o.dep)}" class="${$('fDep').value && $('fDep').value===o.dep ? 'sel' : ''}"><td class="rk">${i+1}</td><td><b>${esc(tcase(o.k))}</b></td><td class="muted">${esc(tcase(o.dep))}</td><td class="n"><b>${fmt(o.tot)}</b></td><td class="n cc">${fmt(o.c)}</td><td class="n cn">${fmt(o.p)}</td>
+  $('tMun').innerHTML = `<thead><tr><th>#</th>${th('k','Municipio')}${th('dep','Departamento')}${th('tot','Inscritos',1,'Insc.')}${th('c','Certificados',1,'Cert.')}${th('p','No certificados',1,'No cert.')}${th('pct','% certificados','%')}</tr></thead><tbody>` +
+    mun.map((o,i)=>`<tr data-dep="${esc(o.dep)}" class="${$('fDep').value && $('fDep').value===o.dep ? 'sel' : ''}"><td class="rk">${i+1}</td><td><b>${esc(tcase(o.k))}</b><small class="mdep">${esc(tcase(o.dep))}</small></td><td class="muted">${esc(tcase(o.dep))}</td><td class="n"><b>${fmt(o.tot)}</b></td><td class="n cc">${fmt(o.c)}</td><td class="n cn">${fmt(o.p)}</td>
       <td><div class="pb3"><div class="pb2"><i style="width:${(o.pct*100).toFixed(1)}%"></i></div><small>${pctTxt(o.pct)}</small></div></td></tr>`).join('') + '</tbody>' +
     `<tfoot><tr><td></td><td><b>TOTAL</b></td><td class="muted">${fmt(mun.length)} municipios</td><td class="n"><b>${fmt(T.tot)}</b></td><td class="n cc">${fmt(T.c)}</td><td class="n cn">${fmt(T.tot-T.c)}</td><td><b>${pctTxt(T.tot?T.c/T.tot:0)}</b></td></tr></tfoot>`;
   const ML = ['#','Municipio','Departamento','Inscritos','Certificados','No certificados','% certificados']; $('tMun').querySelectorAll('tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=ML[i]));
