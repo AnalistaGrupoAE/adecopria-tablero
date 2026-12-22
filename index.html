@@ -564,7 +564,10 @@
   #loginForm input:focus{outline:none;border-color:var(--sena);background:rgba(255,255,255,.1)}
   #loginForm .pw{position:relative;margin-top:-11px} #loginForm .err:empty{display:none}
   #loginForm .pw input{padding-right:48px}
-  #loginForm .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;background:none;border:0;border-radius:6px;color:#b9c6e2;cursor:pointer}
+  #loginForm .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;background:none;border:0;border-radius:6px;color:#dbe4f7;cursor:pointer}
+  #loginForm .pw input:-webkit-autofill ~ .eye{color:#14213d}
+  #loginForm .pw input:autofill ~ .eye{color:#14213d}
+  #loginForm .pw input:-webkit-autofill ~ .eye:hover{color:#000}
   #loginForm .eye:hover{color:#fff} #loginForm .eye:focus-visible{outline:2px solid var(--pend)}
   #loginForm .eye .sl{display:none} #loginForm .eye[aria-pressed="true"] .sl{display:inline}
   #loginForm .btn{background:var(--sena);color:#06240f;font-weight:600;font-size:15px;padding:13px;border-radius:8px;margin-top:6px;transition:transform .15s,background .2s}
@@ -880,7 +883,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '47';
+const BUILD = '48';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
