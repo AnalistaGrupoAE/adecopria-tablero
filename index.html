@@ -604,6 +604,72 @@
   }
   @keyframes rail{to{-webkit-mask-position:center 220px;mask-position:center 220px}}
   @media (prefers-reduced-motion:reduce){.bw,.band .ros,.rail i{animation:none}}
+  /* ---------- Embudo del CRM en Instituciones ---------- */
+  .crm-card{margin-bottom:16px}
+  .ichips{display:flex;flex-wrap:wrap;gap:6px}
+  .ichip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .ichip:hover{border-color:var(--navy);color:var(--navy)}
+  .ichip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .ichip .n{font-weight:500;margin-left:6px;opacity:.8;font-variant-numeric:tabular-nums}
+  .funnel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:4px}
+  .fstep{border:1.5px solid var(--fc,var(--line));border-radius:12px;padding:10px 12px;min-width:0;background:#fff}
+  .fstep.sep{background:var(--t4)}
+  .fstep .src{display:inline-block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--muted);background:var(--t3);border-radius:6px;padding:1px 6px;margin-bottom:4px}
+  .fstep b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(20px,1.7vw,26px);line-height:1.15;color:var(--fv,var(--ink));font-variant-numeric:tabular-nums}
+  .fstep span{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-top:2px}
+  .fstep small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+  .fbar{display:flex;height:24px;border-radius:8px;overflow:hidden;margin:14px 0 8px;background:var(--line)}
+  .fbar span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11.5px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden}
+  .flegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted)}
+  .flegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .flegend b{color:var(--ink)}
+  .finst{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12.5px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+  .finst b{color:var(--navy);font-size:14px;font-variant-numeric:tabular-nums}
+  .howto{margin-top:10px;font-size:12.5px;color:var(--muted)}
+  .howto summary{cursor:pointer;color:var(--navy);font-weight:600;width:max-content}
+  .howto dl{display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr);gap:6px 14px;margin:10px 0 0;max-width:980px}
+  .howto dt{font-weight:700;color:var(--ink)} .howto dd{margin:0;line-height:1.45}
+  .crm-wait{color:var(--muted);font-size:13px;padding:4px 0 2px}
+  .crm-hit{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-2px 0 14px;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
+  .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;vertical-align:1px;white-space:nowrap}
+  .tag.af{background:var(--t2);color:var(--navy)} .tag.ca{background:#fff1cc;color:#7a5200}
+  #tInst th.crm{background:#eef1f5;color:#4a5a6a}
+  #tInst td.lg{font-weight:700;color:var(--navy)} #tInst td.gs{color:#4a5a6a;font-weight:600} #tInst td.sg{color:#b3261e;font-weight:600}
+  #tInst td.gs.z,#tInst td.sg.z{color:#b3bcc9;font-weight:500} #tInst td.dash{color:#c3cbd8}
+  #tInst tfoot td.n{color:#fff}
+  .imini{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .imini b{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
+  .itabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .itabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+  .itabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .itabs button span{font-weight:500;margin-left:6px;opacity:.85}
+  .itool{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .itool input{flex:1 1 260px;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--ink)}
+  .itool input:focus{outline:0;border-color:var(--blue)}
+  #iCrm td{vertical-align:top}
+  #iCrm .pn{font-weight:600;color:var(--ink)} #iCrm .pi{font-size:11.5px;color:var(--muted);margin-top:2px}
+  #iCrm .pc{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+  .acc{display:inline-block;border-radius:6px;padding:1px 6px;margin:0 4px 3px 0;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .acc.v{background:var(--cert-soft);color:var(--cert)} .acc.n{background:var(--pend-soft);color:#a8670c} .acc.s{background:#eef1f5;color:#5f6b7a} .acc.i{background:#fff;color:#5f6b7a;border:1px dashed #c3cbd8;font-weight:600}
+  .pill.g{background:#eaeef2;color:#4a5a6a} .pill.s{background:#fbe9e7;color:#b3261e}
+  .porque{font-size:11.5px;color:var(--muted);margin-top:4px;max-width:300px;line-height:1.35}
+  .btn-ghost.more{margin:10px auto 0;display:block}
+  .icrm-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px;font-size:12.5px;color:var(--muted);background:var(--t4);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
+  .icrm-line b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums;margin-right:3px} .icrm-line .btn-ghost{margin-left:auto}
+  #iCrmBox{scroll-margin-top:96px}
+  @media (max-width:1280px){.funnel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:760px){
+    .funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .howto dl{grid-template-columns:1fr}
+    .crm-card .ichips{width:100%}
+    #iCrm{min-width:0} #iCrm thead{display:none}
+    #iCrm tbody tr{display:block;border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:10px 14px;background:#fff!important}
+    #iCrm td{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border:0;padding:5px 0;text-align:right;background:transparent!important;white-space:normal!important;overflow-wrap:anywhere}
+    #iCrm td::before{content:attr(data-l);color:var(--muted);font-size:12px;text-align:left;flex:none}
+    #iCrm td[colspan]::before{display:none}
+    #iCrm .porque{max-width:none}
+  }
+  @media (max-width:560px){ .sortby .seg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)} }
 </style>
 </head>
 <body>
@@ -729,7 +795,27 @@
       <div class="toolbar">
         <div class="bigsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           <input type="search" id="qInst" placeholder="Buscar institución por nombre o NIT" aria-label="Buscar institución"></div>
-        <div class="sortby"><span>Ordenar por:</span><div class="seg" id="instSeg"><button data-k="tot" class="on" type="button">Inscritos</button><button data-k="pct" type="button">% certificados</button><button data-k="pend" type="button">No certificados</button><button data-k="k" type="button">Nombre</button></div></div>
+        <div class="sortby"><span>Ordenar por:</span><div class="seg" id="instSeg"><button data-k="tot" class="on" type="button">Inscritos</button><button data-k="pct" type="button">% certificados</button><button data-k="pend" type="button">No certificados</button><button data-k="lleg" type="button" class="crmonly hidden">Llegaron</button><button data-k="k" type="button">Nombre</button></div></div>
+      </div>
+      <div class="crm-hit hidden" id="crmHit"></div>
+      <div class="card crm-card hidden" id="crmCard">
+        <div class="head"><div><h2>Del CRM al certificado</h2><p class="sub" id="crmSub">Quiénes llegaron por EduXcale CRM y qué pasó con ellos, institución por institución.</p></div><div class="ichips" id="instChips" role="group" aria-label="Filtrar instituciones"></div></div>
+        <div class="crm-wait" id="crmWait">Cargando los datos del CRM…</div>
+        <div id="crmBody" class="hidden">
+          <div class="funnel" id="crmFunnel"></div>
+          <div class="fbar" id="crmBar" role="img" aria-label="Qué pasó con las personas que llegaron"></div>
+          <div class="flegend" id="crmLegend"></div>
+          <div class="finst" id="crmInst"></div>
+          <details class="howto"><summary>Cómo se contó</summary><dl>
+            <dt>Llegaron</dt><dd>Toda persona que está en EduXcale CRM: quien se preinscribió, llegó por la pauta o por un evento, y los contactos de la base inicial de ADECOPRIA. Cada persona cuenta una vez aunque haya llegado varias veces.</dd>
+            <dt>Se inscribieron</dt><dd>Su ficha llegó a inscrita en el CRM, también si después salió del aula, o figura en el reporte al SEP.</dd>
+            <dt>Subidos al SEP y certificados</dt><dd>Salen del cargue del SEP, igual que en el resto del tablero: una fila por persona y acción de formación. Certificado es quien tiene el certificado del SEP.</dd>
+            <dt>Gestionados sin inscribirse</dt><dd>Alguien del equipo los contactó o los trabajó y no llegaron a inscribirse. En el detalle de cada institución se ve el motivo de la última gestión.</dd>
+            <dt>Sin gestionar</dt><dd>Nadie del equipo los trabajó. La mayoría son contactos de la base inicial de ADECOPRIA.</dd>
+            <dt>Institución</dt><dd>Si la persona está en el SEP, la misma del tablero. Si no, la organización con que se inscribió en el CRM (su NIT) o, sin NIT, el dominio de su correo institucional. Los correos personales no identifican institución.</dd>
+            <dt>Afiliadas y carta</dt><dd>Afiliadas: listado de afiliados de ADECOPRIA. Dieron carta: consolidado de instituciones.</dd>
+          </dl></details>
+        </div>
       </div>
       <div class="grid">
         <div class="card s7">
@@ -773,12 +859,24 @@
       <div style="display:flex;gap:8px;align-items:center"><button class="btn-ghost" id="iToBase" type="button">Ver en base de datos</button><button class="x" id="iClose" type="button" aria-label="Cerrar">×</button></div></div>
     <div class="idlg-body">
       <div class="ikpis" id="iKpis"></div>
+      <div class="icrm-line hidden" id="iCrmLine"></div>
+      <div id="iSepBox">
       <h4>Por departamento</h4>
       <div class="iaf" id="iDep"></div>
       <h4>Por acción de formación</h4>
       <div class="iaf" id="iAF"></div>
-      <h4>Participantes</h4>
+      <h4>Participantes en el SEP</h4>
       <div class="tbl-wrap" style="max-height:none"><table id="iPer"></table></div>
+      </div>
+      <div id="iCrmBox" class="hidden">
+      <h4>Personas que llegaron por el CRM</h4>
+      <div class="imini" id="iCrmMini"></div>
+      <div class="itabs" id="iCrmTabs" role="tablist" aria-label="Filtrar personas"></div>
+      <div class="itool"><input type="search" id="iCrmQ" placeholder="Buscar en esta lista por nombre, cédula o correo" aria-label="Buscar en esta lista"><button class="btn-ghost" id="iCrmCsv" type="button">Descargar esta lista (CSV)</button></div>
+      <div class="muted" id="iCrmN" style="margin-bottom:6px"></div>
+      <div class="tbl-wrap" style="max-height:none"><table id="iCrm"></table></div>
+      <button class="btn-ghost more" id="iCrmMas" type="button" hidden></button>
+      </div>
     </div>
   </dialog>
 
@@ -882,7 +980,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '53';
+const BUILD = '54';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1]); } } catch(e){} })();
 if (location.search || location.hash) history.replaceState(null, '', location.pathname);
@@ -901,17 +999,17 @@ if (window.Chart) {
   Chart.defaults.devicePixelRatio = Math.min(4, Math.max(3, Math.ceil((window.devicePixelRatio || 1) * 2)));
 }
 
-$('logout').onclick = () => { DATA = []; SESION = null; Object.values(charts).forEach(c=>c.destroy()); charts = {}; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); window._flowStart(); window.scrollTo(0,0); };
+$('logout').onclick = () => { DATA = []; SESION = null; EMB = null; EMBV = null; INSTM = new Map(); INST_CHIP = 'todas'; Object.values(charts).forEach(c=>c.destroy()); charts = {}; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); window._flowStart(); window.scrollTo(0,0); };
 
 let INFORME = 'afiliados'; const INFORMES = {};
 function parseDatos(res){
   const h = res.encabezados.map(x => x.trim().toUpperCase());
   const ix = (...ns) => { for (const n of ns){ const i = h.indexOf(n); if (i>=0) return i; } return -1; };
   const col = {af:ix('NUMERO AF'), acc:ix('ACCION DE FORMACION'), g:ix('GRUPO'), doc:ix('NÚMERO IDENTIFICACIÓN'), nom:ix('NOMBRE COMPLETO'),
-    mail:ix('CORREO CRM'), inst:ix('INSTITUCIÓN AFILIADA','INSTITUCIÓN'), nit:ix('NIT INSTITUCIÓN'), est:ix('ESTADO'), link:ix('LINK DRIVE'), dep:ix('DEPARTAMENTO'), mun:ix('MUNICIPIO'), afil:ix('AFILIADO')};
+    mail:ix('CORREO CRM'), inst:ix('INSTITUCIÓN AFILIADA','INSTITUCIÓN'), nit:ix('NIT INSTITUCIÓN'), est:ix('ESTADO'), link:ix('LINK DRIVE'), dep:ix('DEPARTAMENTO'), mun:ix('MUNICIPIO'), afil:ix('AFILIADO'), como:ix('CÓMO SE IDENTIFICÓ')};
   return res.filas.map(r => ({af:r[col.af], acc:r[col.acc], g:r[col.g], doc:r[col.doc], nom:r[col.nom], mail:r[col.mail],
     inst:r[col.inst]||'SIN DATO', nit:r[col.nit], est:(r[col.est]||'').toUpperCase(), link:col.link>=0?r[col.link]:'', mod:MOD[r[col.af]]||'',
-    dep:col.dep>=0?(r[col.dep]||'SIN DATO'):'SIN DATO', mun:col.mun>=0?(r[col.mun]||'SIN DATO'):'SIN DATO', afil: col.afil>=0 ? (r[col.afil]==='SI') : true}));
+    dep:col.dep>=0?(r[col.dep]||'SIN DATO'):'SIN DATO', mun:col.mun>=0?(r[col.mun]||'SIN DATO'):'SIN DATO', afil: col.afil>=0 ? (r[col.afil]==='SI') : true, como: col.como>=0 ? (r[col.como]||'') : ''}));
 }
 function usarDatos(datos){
   DATA = datos;
@@ -929,10 +1027,173 @@ function usarDatos(datos){
   [...$('informeSeg').children].forEach(b => b.classList.toggle('on', b.dataset.k === INFORME));
 }
 function calentarPdf(){ try { fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({...SESION, accion:'calentar'})}).catch(()=>{}); } catch(e){} }
+// ---------- Embudo del CRM (EduXcale): quién llegó, quién se inscribió, quién certificó y quién quedó sin gestionar ----------
+const CRM_CORTE = '21 de diciembre de 2026, revisado con EduXcale el 22 de diciembre';
+let EMB = null, EMBV = null, EMB_CARGA = false, INSTM = new Map(), INST_CHIP = 'todas';
+const CRM0 = {lleg:0, ins:0, cert:0, nocert:0, gest:0, sing:0, base:0};
+const dgt = s => String(s ?? '').replace(/\D/g,'');
+const nrm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[.\s]+/g,' ').trim();
+function parseEmbudo(res){
+  const h = (res.encabezados || []).map(x => String(x).trim().toUpperCase()), ix = n => h.indexOf(n);
+  const c = {k:ix('CLAVE INSTITUCIÓN'), n:ix('INSTITUCIÓN'), nit:ix('NIT INSTITUCIÓN'), t:ix('TIPO'), r:ix('RECONOCIDA POR'), dom:ix('DOMINIOS'), af:ix('AFILIADA'), ca:ix('DIO CARTA'), idep:ix('DEPARTAMENTO INSTITUCIÓN'),
+    doc:ix('NÚMERO IDENTIFICACIÓN'), nom:ix('NOMBRE'), mail:ix('CORREO'), cel:ix('CELULAR'), dep:ix('DEPARTAMENTO'), mun:ix('MUNICIPIO'), est:ix('ESTADO'), sub:ix('DETALLE'), base:ix('BASE INICIAL'), acc:ix('ACCIONES'), int:ix('INTERÉS'), por:ix('MOTIVO')};
+  if (c.k < 0 || c.n < 0 || c.est < 0 || c.acc < 0) return null;
+  const EST = {'CERTIFICÓ':'CERT','NO CERTIFICÓ':'NOCERT','GESTIONADO SIN INSCRIBIRSE':'GEST','SIN GESTIONAR':'SING'};
+  const v = (r, i) => i >= 0 ? String(r[i] ?? '').trim() : '';
+  return (res.filas || []).map(r => {
+    const acc = v(r,c.acc) ? v(r,c.acc).split(',').map(a => { const [af, s] = a.split(':'); return {af:String(af).trim(), s:String(s || '').trim()}; }) : [];
+    const int = v(r,c.int) ? v(r,c.int).split(',').map(a => a.trim()).filter(Boolean) : [];
+    const p = {ik:v(r,c.k), in:v(r,c.n), nit:v(r,c.nit), t:v(r,c.t), rec:v(r,c.r), dom:v(r,c.dom), af:v(r,c.af)==='SI', ca:v(r,c.ca)==='SI', idep:v(r,c.idep),
+      doc:v(r,c.doc), nom:v(r,c.nom), mail:v(r,c.mail), cel:v(r,c.cel), dep:v(r,c.dep), mun:v(r,c.mun), est:EST[v(r,c.est).toUpperCase()] || '', sub:v(r,c.sub), base:v(r,c.base)==='SI', acc, int, por:v(r,c.por)};
+    p.afs = [...new Set(acc.map(a => a.af).concat(int))];
+    p.busca = nrm([p.nom, p.doc, p.mail].join(' '));
+    return p;
+  });
+}
+// Ubica a cada persona del CRM en la institución con que la muestra el tablero (el SEP manda cuando la persona está en el SEP)
+function mapEmbudo(){
+  if (!EMB){ EMBV = null; INSTM = new Map(); return; }
+  const gen = INFORME === 'general';
+  const byDoc = new Map(), nc = new Map(), byDom = new Map();
+  DATA.forEach(x => { const d = dgt(x.doc); if (d && !byDoc.has(d)) byDoc.set(d, x.inst);
+    const n = dgt(x.nit); if (n){ const m = nc.get(n) || new Map(); m.set(x.inst, (m.get(x.inst) || 0) + 1); nc.set(n, m); }
+    const dm = String(x.como || '').match(/DOMINIO\s+([^\s)]+)/i); if (dm && !byDom.has(dm[1].toLowerCase())) byDom.set(dm[1].toLowerCase(), x.inst); });
+  const byNit = new Map(); nc.forEach((m, n) => byNit.set(n, [...m.entries()].sort((a, b) => b[1] - a[1])[0][0]));
+  const enSep = p => p.acc.some(a => a.s === 'v' || a.s === 'n');
+  const M = new Map(), meta = k => { let m = M.get(k); if (!m){ m = {af:false, ca:false, nit:'', dep:'', rec:'', dom:'', sep:false}; M.set(k, m); } return m; };
+  DATA.forEach(x => { const m = meta(x.inst); m.sep = true; if (!m.nit && x.nit) m.nit = x.nit; if (!gen || x.afil) m.af = true; });
+  EMBV = EMB.map(p => {
+    let k = ''; const d = dgt(p.doc), n = dgt(p.nit);
+    if (d && byDoc.has(d)) k = byDoc.get(d);
+    else if (gen) k = n && byNit.has(n) ? byNit.get(n) : (p.t === 'INDEPENDIENTES' ? 'INDEPENDIENTES' : p.in);
+    else { const dm = (p.mail.split('@')[1] || '').toLowerCase();
+      if (p.est && enSep(p)) k = '';                       // está en el SEP y el tablero no la cuenta como afiliada
+      else if (p.af && n && byNit.has(n)) k = byNit.get(n);
+      else if (dm && byDom.has(dm)) k = byDom.get(dm);
+      else if (p.af) k = p.in; }
+    if (k){ const m = meta(k); if (!m.sep && p.af) m.af = true; if (p.ca) m.ca = true; if (!m.nit && p.nit && p.t === 'NIT') m.nit = p.nit;
+      if (!m.dep && p.idep && (p.t === 'NIT' || p.t === 'DOMINIO')) m.dep = p.idep; if (!m.sep && !m.rec && p.rec){ m.rec = p.rec; m.dom = p.dom; } }
+    return {...p, instT:k};
+  });
+  INSTM = M;
+}
+async function cargarEmbudo(){
+  if (!SESION || EMB_CARGA) return;
+  EMB_CARGA = true; if (VISTA === 'inst') renderInst(filtrados());
+  try {
+    const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({...SESION, informe:'embudo'})});
+    const j = await r.json(); EMB = (j.ok && j.informe === 'embudo') ? parseEmbudo(j) : null;
+  } catch(e){ EMB = null; }
+  EMB_CARGA = false; if (!SESION){ EMB = null; return; }
+  mapEmbudo(); render();
+}
+function embFiltrados(){
+  if (!EMBV) return [];
+  const fa = $('fAF').value, fm = $('fMod').value, fd = $('fDep').value ? nrm($('fDep').value) : '', fi = $('fInst').value, fe = $('fEst').value;
+  return EMBV.filter(p => p.instT && p.est && (!fa || p.afs.includes(fa)) && (!fm || p.afs.some(a => MOD[a] === fm)) && (!fd || nrm(p.dep) === fd) && (!fi || p.instT === fi)
+    && (!fe || (fe === 'CERTIFICADO' ? p.est === 'CERT' : p.est === 'NOCERT')));
+}
+function cuentaCRM(gente){ const c = {...CRM0}; gente.forEach(p => { c.lleg++; if (p.est === 'CERT'){ c.ins++; c.cert++; } else if (p.est === 'NOCERT'){ c.ins++; c.nocert++; } else if (p.est === 'GEST') c.gest++; else { c.sing++; if (p.base) c.base++; } }); return c; }
+function contarCRM(E){ const g = new Map(); E.forEach(p => { (g.get(p.instT) || g.set(p.instT, []).get(p.instT)).push(p); }); const m = new Map(); g.forEach((v, k) => m.set(k, cuentaCRM(v))); return m; }
+function contarInstituciones(rows){ if (!EMBV) return new Set(rows.map(x => x.inst)).size; const r = institucionesCRM(agrupar(rows, 'inst')); return INFORME === 'general' ? r.B.length : r.B.length + r.V.length; }
+const CHIPS = {general:[['todas','Todas'],['afiliadas','Afiliadas'],['carta','Dieron carta'],['otras','No afiliadas']],
+  afiliados:[['todas','Todas'],['participaron','Participaron'],['sinpart','Sin participar'],['carta','Dieron carta']]};
+const participo = o => o.tot > 0 || o.ins > 0;
+const chipOk = (k, o) => k === 'afiliadas' ? o.af : k === 'carta' ? o.ca : k === 'otras' ? !o.af : k === 'participaron' ? participo(o) : k === 'sinpart' ? !participo(o) : true;
+// Instituciones que aparecen solo por el CRM y las que no tienen a nadie (afiliadas o con carta)
+function institucionesCRM(g){
+  const gen = INFORME === 'general', E = embFiltrados(), em = contarCRM(E), have = new Set(g.map(o => o.k));
+  const B = g.slice();
+  em.forEach((c, k) => { if (!have.has(k)){ have.add(k); B.push({k, tot:0, c:0, p:0, pct:0, nit:(INSTM.get(k) || {}).nit || ''}); } });
+  const V = [];
+  if (!$('fAF').value && !$('fMod').value && !$('fEst').value){
+    const fd = $('fDep').value ? nrm($('fDep').value) : '', fi = $('fInst').value;
+    INSTM.forEach((m, k) => { if (!have.has(k) && (!fd || nrm(m.dep) === fd) && (!fi || fi === k) && (gen ? (m.af || m.ca) : true)) V.push({k, tot:0, c:0, p:0, pct:0, nit:m.nit || '', vacia:true}); });
+  }
+  [...B, ...V].forEach(o => { Object.assign(o, em.get(o.k) || CRM0); const m = INSTM.get(o.k) || {}; o.af = gen ? !!m.af : true; o.ca = !!m.ca; o.rec = m.rec || ''; o.mdep = m.dep || ''; o.dom = m.dom || ''; });
+  return {B, V, E};
+}
+function pintarChips(B, V){
+  const gen = INFORME === 'general', lista = CHIPS[gen ? 'general' : 'afiliados'];
+  if (!lista.some(c => c[0] === INST_CHIP)) INST_CHIP = 'todas';
+  const n = k => (gen && (k === 'todas' || k === 'otras') ? B : [...B, ...V]).filter(o => chipOk(k, o)).length;
+  $('instChips').innerHTML = lista.map(([k, t]) => `<button type="button" class="ichip" data-k="${k}" aria-pressed="${k === INST_CHIP}">${t}<span class="n">${fmt(n(k))}</span></button>`).join('');
+}
+function pintarEmbudo(g, E, rows, q){
+  const card = $('crmCard');
+  if (!EMBV){ card.classList.toggle('hidden', !EMB_CARGA); $('crmBody').classList.add('hidden'); $('crmWait').classList.toggle('hidden', !EMB_CARGA); $('instChips').innerHTML = ''; return; }
+  card.classList.remove('hidden'); $('crmBody').classList.remove('hidden'); $('crmWait').classList.add('hidden');
+  const gen = INFORME === 'general', S = new Set(g.map(o => o.k));
+  const P = E.filter(p => S.has(p.instT)), R = rows.filter(x => S.has(x.inst)), c = cuentaCRM(P);
+  const sepT = R.length, sepC = R.filter(esCert).length, sepPers = new Set(R.map(x => dgt(x.doc) || x.nom)).size;
+  const pc = (a, b) => b ? pctTxt(a / b) : '—';
+  $('crmFunnel').innerHTML = [
+    ['CRM', c.lleg, 'Llegaron', 'personas en EduXcale CRM', ''],
+    ['CRM', c.ins, 'Se inscribieron', `${pc(c.ins, c.lleg)} de las que llegaron`, '--fc:var(--blue)'],
+    ['SEP', sepT, 'Subidos al SEP', `inscripciones de ${fmt(sepPers)} ${sepPers === 1 ? 'persona' : 'personas'}`, '--fc:var(--navy)', 'sep'],
+    ['SEP', sepC, 'Certificados', `${pc(sepC, sepT)} de los subidos`, '--fc:var(--cert);--fv:var(--cert)', 'sep'],
+    ['CRM', c.gest, 'Gestionados sin inscribirse', 'el equipo los contactó o trabajó', '--fc:#9aa6b6;--fv:#4a5a6a'],
+    ['CRM', c.sing, 'Sin gestionar', c.base ? `${fmt(c.base)} de la base inicial` : 'nadie del equipo los trabajó', '--fc:#e4b0aa;--fv:#b3261e']
+  ].map(([s, v, t, nota, st, cl]) => `<div class="fstep ${cl || ''}" style="${st}"><i class="src">${s}</i><b>${fmt(v)}</b><span>${t}</span><small>${nota}</small></div>`).join('');
+  const partes = [['Certificaron', c.cert, 'var(--cert)'], ['No certificaron', c.nocert, 'var(--pend)'], ['Gestionados sin inscribirse', c.gest, '#5a6b8c'], ['Sin gestionar', c.sing, '#b3261e']];
+  $('crmBar').innerHTML = c.lleg ? partes.filter(p => p[1]).map(([t, v, col]) => { const f = v / c.lleg; return `<span style="flex:${v};background:${col}" title="${t}: ${fmt(v)} (${pctTxt(f)})">${f >= .07 ? pctTxt(f) : ''}</span>`; }).join('')
+    : '<span style="flex:1;background:var(--line);color:var(--muted)">Nadie llegó por el CRM en esta selección</span>';
+  $('crmLegend').innerHTML = partes.map(([t, v, col]) => `<span><i style="background:${col}"></i>${t} <b>${fmt(v)}</b></span>`).join('') + '<span>Personas: quien hizo dos acciones cuenta una vez.</span>';
+  const conIns = g.filter(participo).length, conLleg = g.filter(o => o.lleg > 0).length;
+  const libre = !$('fAF').value && !$('fMod').value && !$('fDep').value && !$('fInst').value && !$('fEst').value && !q;
+  const afT = [...INSTM.values()].filter(m => gen ? m.af : true).length, afP = g.filter(o => o.af && participo(o)).length;
+  const caT = [...INSTM.values()].filter(m => m.ca).length, caP = g.filter(o => o.ca && participo(o)).length;
+  $('crmInst').innerHTML = `<span><b>${fmt(conIns)}</b> ${conIns === 1 ? 'institución' : 'instituciones'} con personas inscritas${conLleg > conIns ? `, de ${fmt(conLleg)} con al menos una persona que llegó` : ''}</span>` +
+    `<span><b>${fmt(afP)}</b>${libre ? ` de ${fmt(afT)}` : ''} afiliadas a ADECOPRIA participaron</span>` +
+    `<span><b>${fmt(caP)}</b>${libre ? ` de ${fmt(caT)}` : ''} que dieron carta participaron</span>`;
+  $('crmSub').textContent = `Quiénes llegaron por EduXcale CRM y qué pasó con ellos, institución por institución. Subidos y certificados salen del SEP. Corte del CRM: ${CRM_CORTE}.`;
+}
+
+// ---------- Lista de personas del CRM (detalle de institución y búsqueda) ----------
+let CRMV = {gente:[], tab:'todas', q:'', n:150, titulo:'', conInst:false};
+const CRM_TABS = [['todas','Todas',() => true], ['ins','Se inscribieron',p => p.est === 'CERT' || p.est === 'NOCERT'], ['CERT','Certificaron',p => p.est === 'CERT'], ['NOCERT','No certificaron',p => p.est === 'NOCERT'], ['GEST','Gestionados sin inscribirse',p => p.est === 'GEST'], ['SING','Sin gestionar',p => p.est === 'SING']];
+const CRM_EST = {CERT:['Certificó','c'], NOCERT:['No certificó','p'], GEST:['Gestionado, no se inscribió','g'], SING:['Sin gestionar','s']};
+function abrirCrmLista(gente, titulo, conInst){
+  CRMV = {gente, tab:'todas', q:'', n:150, titulo, conInst}; $('iCrmQ').value = '';
+  const c = cuentaCRM(gente);
+  $('iCrmMini').innerHTML = [['Llegaron', c.lleg], ['Se inscribieron', c.ins], ['Certificaron', c.cert], ['No certificaron', c.nocert], ['Gestionados sin inscribirse', c.gest], ['Sin gestionar', c.sing]]
+    .map(([t, v]) => `<span><b>${fmt(v)}</b>${t}</span>`).join('');
+  pintarCrm();
+}
+function crmLista(){ const f = CRM_TABS.find(x => x[0] === CRMV.tab)[2], q = nrm(CRMV.q);
+  return CRMV.gente.filter(p => f(p) && (!q || p.busca.includes(q))).sort((a, b) => a.nom.localeCompare(b.nom, 'es')); }
+function accHtml(p){
+  if (p.acc.length) return p.acc.map(a => { const t = a.s === 'v' ? 'certificó' : a.s === 'n' ? 'no conforme en el SEP' : 'inscrita en el CRM, sin reporte al SEP';
+    return `<span class="acc ${a.s === 'v' ? 'v' : a.s === 'n' ? 'n' : 's'}" title="${esc(a.af)}: ${t}">${esc(a.af)}${a.s === 'v' ? ' ✓' : ''}</span>`; }).join('');
+  return p.int.map(a => `<span class="acc i" title="Mostró interés en ${esc(a)}">${esc(a)}</span>`).join('') || '<span class="muted">—</span>';
+}
+function pintarCrm(){
+  $('iCrmTabs').innerHTML = CRM_TABS.map(([k, t, f]) => { const n = CRMV.gente.filter(f).length;
+    return (k === 'todas' || n) ? `<button type="button" role="tab" data-k="${k}" aria-selected="${k === CRMV.tab}">${t}<span>${fmt(n)}</span></button>` : ''; }).join('');
+  const L = crmLista();
+  $('iCrm').innerHTML = '<thead><tr><th>Persona</th><th>Identificación</th><th>Contacto</th><th>Departamento · ciudad</th><th>Acciones</th><th>Estado</th></tr></thead><tbody>' +
+    (L.slice(0, CRMV.n).map(p => { const e = CRM_EST[p.est] || ['—', '']; const det = [p.sub, p.por].filter(Boolean).join(': ');
+      return `<tr><td data-l="Persona"><div><div class="pn">${esc(p.nom || '(sin nombre)')}</div>${CRMV.conInst ? `<div class="pi">${esc(p.instT)}</div>` : ''}${p.base && p.est === 'SING' ? '<div class="pi">Contacto de la base inicial</div>' : ''}</div></td>` +
+        `<td data-l="Identificación">${esc(p.doc || '—')}</td>` +
+        `<td data-l="Contacto"><div><div class="pc">${esc(p.mail || 'sin correo')}</div><div class="pc">${esc(p.cel || 'sin teléfono')}</div></div></td>` +
+        `<td data-l="Departamento · ciudad">${esc([p.dep, p.mun].filter(Boolean).join(' · ') || '—')}</td>` +
+        `<td data-l="Acciones"><div>${accHtml(p)}</div></td>` +
+        `<td data-l="Estado"><div><span class="pill ${e[1]}">${e[0]}</span>${det ? `<div class="porque">${esc(det)}</div>` : ''}</div></td></tr>`; }).join('')
+      || `<tr><td colspan="6" class="muted" style="padding:18px">${CRMV.q ? 'Nadie en esta lista coincide con la búsqueda.' : 'No hay personas en esta lista.'}</td></tr>`) + '</tbody>';
+  const falta = L.length - CRMV.n, b = $('iCrmMas'); b.hidden = falta <= 0; b.textContent = falta > 0 ? `Mostrar ${fmt(Math.min(falta, 300))} más (quedan ${fmt(falta)})` : '';
+  $('iCrmN').textContent = `${fmt(L.length)} ${L.length === 1 ? 'persona' : 'personas'} en esta lista.`;
+}
+function abrirBusquedaCrm(q){
+  const t = nrm(q), gente = embFiltrados().filter(p => p.busca.includes(t));
+  INST_ACT = ''; $('iTitle').textContent = `Personas del CRM que coinciden con «${q}»`; $('iSub').textContent = 'En todas las instituciones de este informe y con los filtros actuales.';
+  ['iSepBox', 'iToBase', 'iKpis', 'iCrmLine'].forEach(id => $(id).classList.add('hidden')); $('iCrmBox').classList.remove('hidden');
+  abrirCrmLista(gente, 'Personas que coinciden con ' + q, true);
+  const d = $('instDlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+}
 function iniciar(res){
   INFORME = 'afiliados'; INFORMES.afiliados = parseDatos(res); usarDatos(INFORMES.afiliados);
   $('login').classList.add('hidden'); $('app').classList.remove('hidden'); window._flowStop();
-  render(); calentarPdf();
+  render(); calentarPdf(); cargarEmbudo();
   const hv = location.hash.slice(1); if (['inst','base','resumen'].includes(hv)) verVista(hv, false);
 }
 async function cambiarInforme(k){
@@ -944,7 +1205,7 @@ async function cambiarInforme(k){
       const j = await r.json(); if (!j.ok) throw new Error(j.error || 'No se pudo cargar el informe');
       INFORMES[k] = parseDatos(j);
     }
-    INFORME = k; ['fInst','qInst'].forEach(id=>$(id).value=''); usarDatos(INFORMES[k]); PAGE = 1; render();
+    INFORME = k; INST_CHIP = 'todas'; ['fInst','qInst'].forEach(id=>$(id).value=''); usarDatos(INFORMES[k]); mapEmbudo(); PAGE = 1; render();
   } catch(e){ alert(e.message); }
   finally { seg.classList.remove('loading'); }
 }
@@ -1081,7 +1342,7 @@ function render(){
     tip:i=>`<b>${af[i].k}</b><div><i class="sw" style="background:${COL.cert}"></i>Certificados: <b>${fmt(af[i].c)}</b></div><div><i class="sw" style="background:${COL.pend}"></i>No certificados: <b>${fmt(af[i].p)}</b></div><div><i class="sw" style="background:${COL.navy}"></i>% certificación: <b>${pctTxt(af[i].pct)}</b></div><div class="muted">${fmt(af[i].tot)} inscritos</div>`});
 
   renderGeo(rows); renderMap(rows); renderHeat(rows);
-  $('tabInstN').textContent = fmt(new Set(rows.map(x=>x.inst)).size); $('tabBaseN').textContent = fmt(rows.length);
+  $('tabInstN').textContent = fmt(contarInstituciones(rows)); $('tabBaseN').textContent = fmt(rows.length);
   PAGE = 1; renderVista(); contarFiltros();
 }
 
@@ -1251,44 +1512,65 @@ $('tMun').addEventListener('click', e => { const h = e.target.closest('th[data-k
 const hl = (txt, q) => { const s = esc(txt); if (!q) return s; const i = s.toLowerCase().indexOf(q.toLowerCase()); return i<0 ? s : s.slice(0,i)+'<mark>'+s.slice(i,i+q.length)+'</mark>'+s.slice(i+q.length); };
 function ringSvg(p, size=58){ const r=23, L=2*Math.PI*r; return `<svg class="ring2" viewBox="0 0 58 58"><circle cx="29" cy="29" r="${r}" fill="none" stroke="#fbe3bd" stroke-width="7"/><circle cx="29" cy="29" r="${r}" fill="none" stroke="#1f7a5a" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${(L*(1-p)).toFixed(1)}" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032b7a" font-family="Bricolage Grotesque">${Math.round(p*100)}%</text></svg>`; }
 function renderInst(rows){
-  const q = $('qInst').value.trim();
+  const q = $('qInst').value.trim(), crm = !!EMBV, gen = INFORME === 'general';
+  document.querySelectorAll('.crmonly').forEach(el => el.classList.toggle('hidden', !crm));
+  $('qInst').placeholder = crm ? 'Buscar institución (nombre o NIT) o persona del CRM (nombre, cédula o correo)' : 'Buscar institución por nombre o NIT';
+  if (!crm && instSort === 'lleg') { instSort = 'tot'; [...$('instSeg').children].forEach(x=>x.classList.toggle('on', x.dataset.k==='tot')); }
   let g = agrupar(rows,'inst');
   const dep = {}, afs = {}; rows.forEach(x=>{ (dep[x.inst]=dep[x.inst]||{})[x.dep]=((dep[x.inst]||{})[x.dep]||0)+1; const a=(afs[x.inst]=afs[x.inst]||{}); a[x.af]=a[x.af]||{t:0,c:0}; a[x.af].t++; if(esCert(x)) a[x.af].c++; });
-  if (q){ const ql = q.toLowerCase(); g = g.filter(o => o.k.toLowerCase().includes(ql) || String(o.nit).includes(q)); }
-  g.sort(instSort==='k' ? (a,b)=>a.k.localeCompare(b.k,'es') : instSort==='pct' ? (a,b)=>(b.pct-a.pct)||(b.tot-a.tot) : instSort==='pend' ? (a,b)=>(b.p-a.p)||(b.tot-a.tot) : (a,b)=>(b.tot-a.tot)||(b.pct-a.pct));
-  $('instCount').textContent = `${fmt(g.length)} instituciones · ${fmt(g.reduce((a,o)=>a+o.tot,0))} inscritos. Clic en un título para ordenar; clic en una fila para ver el detalle.`;
-  const top = g.slice(0,12);
+  let E = [];
+  if (crm){ const r = institucionesCRM(g); E = r.E; pintarChips(r.B, r.V);
+    const conVacias = gen ? ['afiliadas','carta'].includes(INST_CHIP) : ['todas','sinpart','carta'].includes(INST_CHIP);
+    g = (conVacias ? [...r.B, ...r.V] : r.B).filter(o => chipOk(INST_CHIP, o)); }
+  if (q){ const ql = q.toLowerCase(); g = g.filter(o => o.k.toLowerCase().includes(ql) || String(o.nit).includes(q) || String(o.dom||'').toLowerCase().includes(ql)); }
+  const hit = $('crmHit');
+  if (crm && q.length >= 3){ const t = nrm(q), n = E.filter(p => p.busca.includes(t)).length; hit.classList.toggle('hidden', !n);
+    hit.innerHTML = n ? `<span>${fmt(n)} ${n===1?'persona del CRM coincide':'personas del CRM coinciden'} con «${esc(q)}».</span><button type="button" class="btn-ghost" id="crmHitBtn">${n===1?'Ver la persona':'Ver las personas'}</button>` : ''; }
+  else { hit.classList.add('hidden'); hit.innerHTML = ''; }
+  pintarEmbudo(g, E, rows, q);
+  g.sort(instSort==='k' ? (a,b)=>a.k.localeCompare(b.k,'es') : instSort==='pct' ? (a,b)=>(b.pct-a.pct)||(b.tot-a.tot) : instSort==='pend' ? (a,b)=>(b.p-a.p)||(b.tot-a.tot) : instSort==='lleg' ? (a,b)=>((b.lleg||0)-(a.lleg||0))||(b.tot-a.tot) : (a,b)=>(b.tot-a.tot)||(b.pct-a.pct)||((b.lleg||0)-(a.lleg||0)));
+  const sumTot = g.reduce((a,o)=>a+o.tot,0), sumLleg = g.reduce((a,o)=>a+(o.lleg||0),0);
+  $('instCount').textContent = `${fmt(g.length)} ${g.length===1?'institución':'instituciones'} · ${fmt(sumTot)} inscritos en el SEP${crm ? ` · ${fmt(sumLleg)} personas llegaron por el CRM` : ''}. Clic en un título para ordenar; clic en una fila para ver el detalle.`;
+  const gs = g.filter(o => o.tot > 0), top = gs.slice(0,12);
   svgChart('cInstTop', {horiz:true, labels:top.map(o=>o.k), maxBar:22,
     stacks:[{label:'Certificados', vals:top.map(o=>o.c), color:COL.cert}, {label:'No certificados', vals:top.map(o=>o.p), color:COL.pend}],
-    tip:i=>{ const o=top[i]; return `<b>${esc(o.k)}</b><div><i class="sw" style="background:${COL.cert}"></i>Certificados: <b>${fmt(o.c)}</b></div><div><i class="sw" style="background:${COL.pend}"></i>No certificados: <b>${fmt(o.p)}</b></div><div class="muted">${fmt(o.tot)} inscritos · ${pctTxt(o.pct)} certificados</div>`; },
+    tip:i=>{ const o=top[i]; return `<b>${esc(o.k)}</b><div><i class="sw" style="background:${COL.cert}"></i>Certificados: <b>${fmt(o.c)}</b></div><div><i class="sw" style="background:${COL.pend}"></i>No certificados: <b>${fmt(o.p)}</b></div><div class="muted">${fmt(o.tot)} inscritos · ${pctTxt(o.pct)} certificados</div>${crm ? `<div class="muted">${fmt(o.lleg||0)} llegaron por el CRM</div>` : ''}`; },
     onClick:i=>abrirInst(top[i].k)});
   const LV = [['100%','Todos sus inscritos certificados',o=>o.pct>=1,'#1f7a5a'],['80% a 99%','certificados',o=>o.pct>=.8&&o.pct<1,'#39a935'],['60% a 79%','certificados',o=>o.pct>=.6&&o.pct<.8,'#b5cf3a'],['Menos de 60%','certificados',o=>o.pct<.6,'#e9a23b']];
-  const nI = Math.max(1, g.length);
-  $('instLvls').innerHTML = LV.map(([r,t,f,c])=>{ const n = g.filter(f).length; return `<div class="lvl"><div class="lt"><b>${r}</b><span>${t}</span></div><div class="lb"><i style="width:${(n/nI*100).toFixed(1)}%;background:${c}"></i></div><div class="ln"><b>${n}</b><span>${Math.round(n/nI*100)}%</span></div></div>`; }).join('');
-  const worst = [...g].filter(o=>o.p>0).sort((a,b)=>(b.p-a.p)||(a.pct-b.pct)).slice(0,5);
+  const nI = Math.max(1, gs.length);
+  $('instLvls').innerHTML = LV.map(([r,t,f,c])=>{ const n = gs.filter(f).length; return `<div class="lvl"><div class="lt"><b>${r}</b><span>${t}</span></div><div class="lb"><i style="width:${(n/nI*100).toFixed(1)}%;background:${c}"></i></div><div class="ln"><b>${n}</b><span>${Math.round(n/nI*100)}%</span></div></div>`; }).join('');
+  const worst = [...gs].filter(o=>o.p>0).sort((a,b)=>(b.p-a.p)||(a.pct-b.pct)).slice(0,5);
   $('instWorst').innerHTML = worst.map(o=>`<button type="button" class="wrow" data-inst="${esc(o.k)}"><span class="wn">${esc(o.k)}</span><span class="wv"><b>${fmt(o.p)}</b> no certificados de ${fmt(o.tot)} inscritos</span></button>`).join('') || '<div class="muted">Todas las instituciones están certificadas.</div>';
   $('instWorst').querySelectorAll('.wrow').forEach(el=>el.onclick=()=>abrirInst(el.dataset.inst));
   // tabla ordenable con una columna por AF
   const AFL = [...new Set(rows.map(x=>x.af))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
   const depInfo = k => { const e = Object.entries(dep[k]||{}).sort((a,b)=>b[1]-a[1]); return {top:(e[0]||[''])[0], n:e.length, txt:e.map(([d,c])=>`${tcase(d)}: ${c}`).join(' · ')}; };
   const depTxt = di => di.n > 1 ? `${esc(tcase(di.top))} <span class="more-dep">+${di.n-1} dptos.</span>` : esc(tcase(di.top));
-  const gt = g.map(o=>{ const di = depInfo(o.k); return {...o, dep: di.n>1 ? 'VARIOS '+String(di.n).padStart(3,'0') : di.top, di}; });
+  const gt = g.map(o=>{ const di = depInfo(o.k); return {...o, dep: di.n ? (di.n>1 ? 'VARIOS '+String(di.n).padStart(3,'0') : di.top) : nrm(o.mdep||''), di}; });
   if (INST_TS){ const {k,d} = INST_TS; gt.sort((a,b)=>{ const va = k.startsWith('AF') ? ((afs[a.k]||{})[k]||{t:-1}).t : a[k], vb = k.startsWith('AF') ? ((afs[b.k]||{})[k]||{t:-1}).t : b[k];
-    return (typeof va==='number' ? (va-vb) : String(va).localeCompare(String(vb),'es',{numeric:true})) * d; }); }
+    return (typeof va==='number' ? (va-vb) : String(va??'').localeCompare(String(vb??''),'es',{numeric:true})) * d; }); }
   const afv = (o,a,kk) => { const v = (afs[o.k]||{})[a]; if (!v) return -1; return kk==='c' ? v.c : kk==='n' ? v.t-v.c : v.t; };
   if (INST_TS && /^AF\d+(_[cn])?$/.test(INST_TS.k)){ const [a,kk] = INST_TS.k.split('_'); gt.sort((x,y)=>(afv(x,a,kk)-afv(y,a,kk))*INST_TS.d || y.tot-x.tot); }
   const cls = k => INST_TS&&INST_TS.k===k?(INST_TS.d>0?'asc':'desc'):'';
   const thS = (k,t,n,extra='') => `<th class="sort ${n?'n':''} ${cls(k)}" data-k="${k}" title="Ordenar por ${t}" ${extra}>${t}</th>`;
-  const T = {tot:0,c:0}, TA = {}; g.forEach(o=>{ T.tot+=o.tot; T.c+=o.c; }); AFL.forEach(a=>{ TA[a]={t:0,c:0}; g.forEach(o=>{ const v=(afs[o.k]||{})[a]; if(v){ TA[a].t+=v.t; TA[a].c+=v.c; } }); });
+  const thC = (k,t,tip) => `<th class="sort n crm ${cls(k)}" data-k="${k}" title="${tip}. Clic para ordenar" rowspan="2">${t}</th>`;
+  const T = {tot:0,c:0,lleg:0,gest:0,sing:0}, TA = {}; g.forEach(o=>{ T.tot+=o.tot; T.c+=o.c; T.lleg+=o.lleg||0; T.gest+=o.gest||0; T.sing+=o.sing||0; }); AFL.forEach(a=>{ TA[a]={t:0,c:0}; g.forEach(o=>{ const v=(afs[o.k]||{})[a]; if(v){ TA[a].t+=v.t; TA[a].c+=v.c; } }); });
   const afCells = v => !v ? '<td class="ac e" title="Sin inscritos en esta AF">—</td><td class="an e">—</td>'
     : `<td class="ac" title="${v.c} certificados de ${v.t} inscritos">${fmt(v.c)}</td><td class="an${v.t-v.c?'':' z'}" title="${v.t-v.c} no certificados de ${v.t} inscritos">${fmt(v.t-v.c)}</td>`;
-  $('tInst').innerHTML = '<thead><tr><th rowspan="2">#</th>' + thS('k','Institución',0,'rowspan="2"') + thS('nit','NIT',0,'rowspan="2"') + thS('dep','Departamento',0,'rowspan="2"') + thS('tot','Inscritos',1,'rowspan="2"') + thS('c','Certificados',1,'rowspan="2"') + thS('p','No certificados',1,'rowspan="2"') + thS('pct','% certificados',0,'rowspan="2"') +
+  const tags = o => !crm ? '' : (gen && o.af ? '<span class="tag af">Afiliada</span>' : '') + (o.ca ? '<span class="tag ca">Dio carta</span>' : '');
+  const sepCells = o => o.tot ? `<td class="n"><b>${fmt(o.tot)}</b></td><td class="n cc">${fmt(o.c)}</td><td class="n cn">${fmt(o.p)}</td><td><div class="pbar"><span style="width:${(o.pct*100).toFixed(1)}%"></span></div><small>${pctTxt(o.pct)}</small></td>`
+    : '<td class="n dash" title="Sin inscritos en el SEP">—</td><td class="n dash">—</td><td class="n dash">—</td><td class="dash">—</td>';
+  const crmA = o => crm ? `<td class="n lg">${fmt(o.lleg||0)}</td>` : '';
+  const crmB = o => crm ? `<td class="n gs${o.gest?'':' z'}">${fmt(o.gest||0)}</td><td class="n sg${o.sing?'':' z'}"${o.base?` title="${fmt(o.base)} de la base inicial"`:''}>${fmt(o.sing||0)}</td>` : '';
+  const nitTxt = o => o.nit ? hl(o.nit,q) : (o.dom ? `<span class="muted">${hl(o.dom,q)}</span>` : '');
+  $('tInst').innerHTML = '<thead><tr><th rowspan="2">#</th>' + thS('k','Institución',0,'rowspan="2"') + thS('nit','NIT',0,'rowspan="2"') + thS('dep','Departamento',0,'rowspan="2"') +
+    (crm ? thC('lleg','Llegaron','Personas que llegaron por el CRM') : '') + thS('tot','Inscritos',1,'rowspan="2"') + thS('c','Certificados',1,'rowspan="2"') + thS('p','No certificados',1,'rowspan="2"') + thS('pct','% certificados',0,'rowspan="2"') +
+    (crm ? thC('gest','Gestionados','Gestionados sin inscribirse: el equipo los contactó') + thC('sing','Sin gestionar','Nadie del equipo los trabajó') : '') +
     AFL.map(a=>`<th colspan="2" class="afg sort ${cls(a)}" data-k="${a}" title="Ordenar por inscritos en ${a}">${a}</th>`).join('') + '</tr><tr>' +
     AFL.map(a=>`<th class="sc sort ${cls(a+'_c')}" data-k="${a}_c" title="Ordenar por certificados en ${a}">Cert.</th><th class="sn sort ${cls(a+'_n')}" data-k="${a}_n" title="Ordenar por no certificados en ${a}">No cert.</th>`).join('') + '</tr></thead><tbody>' +
-    gt.map((o,i)=>`<tr class="click" data-inst="${esc(o.k)}"><td class="muted">${i+1}</td><td class="nm"><b>${hl(o.k,q)}</b></td><td>${hl(o.nit,q)}</td><td title="${esc(o.di.txt)}">${depTxt(o.di)}</td><td class="n"><b>${fmt(o.tot)}</b></td><td class="n cc">${fmt(o.c)}</td><td class="n cn">${fmt(o.p)}</td>
-        <td><div class="pbar"><span style="width:${(o.pct*100).toFixed(1)}%"></span></div><small>${pctTxt(o.pct)}</small></td>${AFL.map(a=>afCells((afs[o.k]||{})[a])).join('')}</tr>`).join('') + '</tbody>' +
-    (g.length ? `<tfoot><tr><td></td><td class="nm"><b>TOTAL</b></td><td></td><td class="muted">${fmt(g.length)} instituciones</td><td class="n"><b>${fmt(T.tot)}</b></td><td class="n cc">${fmt(T.c)}</td><td class="n cn">${fmt(T.tot-T.c)}</td><td><b>${pctTxt(T.tot?T.c/T.tot:0)}</b></td>${AFL.map(a=>`<td class="ac">${fmt(TA[a].c)}</td><td class="an">${fmt(TA[a].t-TA[a].c)}</td>`).join('')}</tr></tfoot>`
-      : `<tfoot><tr><td colspan="${8+AFL.length*2}" class="muted" style="padding:22px">No hay instituciones con ese nombre o NIT.</td></tr></tfoot>`);
+    gt.map((o,i)=>`<tr class="click" data-inst="${esc(o.k)}"><td class="muted">${i+1}</td><td class="nm"${o.rec?` title="${esc(o.rec)}"`:''}><b>${hl(o.k,q)}</b>${tags(o)}</td><td>${nitTxt(o)}</td><td title="${esc(o.di.n ? o.di.txt : tcase(o.mdep||''))}">${o.di.n ? depTxt(o.di) : esc(o.mdep ? tcase(o.mdep) : '—')}</td>${crmA(o)}${sepCells(o)}${crmB(o)}${AFL.map(a=>afCells((afs[o.k]||{})[a])).join('')}</tr>`).join('') + '</tbody>' +
+    (g.length ? `<tfoot><tr><td></td><td class="nm"><b>TOTAL</b></td><td></td><td class="muted">${fmt(g.length)} instituciones</td>${crm?`<td class="n"><b>${fmt(T.lleg)}</b></td>`:''}<td class="n"><b>${fmt(T.tot)}</b></td><td class="n cc">${fmt(T.c)}</td><td class="n cn">${fmt(T.tot-T.c)}</td><td><b>${pctTxt(T.tot?T.c/T.tot:0)}</b></td>${crm?`<td class="n">${fmt(T.gest)}</td><td class="n">${fmt(T.sing)}</td>`:''}${AFL.map(a=>`<td class="ac">${fmt(TA[a].c)}</td><td class="an">${fmt(TA[a].t-TA[a].c)}</td>`).join('')}</tr></tfoot>`
+      : `<tfoot><tr><td colspan="${8+(crm?3:0)+AFL.length*2}" class="muted" style="padding:22px">${q ? 'No hay instituciones con ese nombre o NIT en esta selección.' : 'No hay instituciones en esta selección.'}</td></tr></tfoot>`);
 }
 $('qInst').addEventListener('input', () => renderInst(filtrados()));
 $('instSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; instSort = b.dataset.k; INST_TS = null; [...$('instSeg').children].forEach(x=>x.classList.toggle('on', x===b)); renderInst(filtrados()); });
@@ -1299,16 +1581,28 @@ function filaCert(x){ const id = driveId(x.link);
   return id ? `<div class="acts"><button class="act" type="button" data-id="${id}" data-nom="${esc(x.nom)}" data-af="${esc(x.af)}" aria-label="Previsualizar certificado de ${esc(x.nom)}">${ICON_EYE}<span>Previsualizar certificado</span></button><button class="act dl" type="button" data-dl="${id}" data-nom="${esc(x.nom)}" data-af="${esc(x.af)}" aria-label="Descargar certificado de ${esc(x.nom)}">${ICON_DL}<span>Descargar certificado</span></button></div>` : '<span class="muted">Sin certificado</span>'; }
 function abrirInst(nombre){
   INST_ACT = nombre; const rows = filtrados().filter(x=>x.inst===nombre); const c = rows.filter(esCert).length, t = rows.length;
-  $('iTitle').textContent = nombre; $('iSub').textContent = `NIT ${rows[0]&&rows[0].nit?rows[0].nit:'—'} · ${fmt(new Set(rows.map(x=>x.dep)).size)} departamentos · ${fmt(new Set(rows.map(x=>x.mun)).size)} municipios`;
+  const m = INSTM.get(nombre) || {}, gen = INFORME === 'general', nit = (rows[0] && rows[0].nit) || m.nit || '';
+  $('iTitle').textContent = nombre;
+  const sub = [nit ? 'NIT ' + nit : (m.dom ? m.dom : 'Sin NIT')];
+  if (t) sub.push(`${fmt(new Set(rows.map(x=>x.dep)).size)} departamentos · ${fmt(new Set(rows.map(x=>x.mun)).size)} municipios`); else if (m.dep) sub.push(tcase(m.dep));
+  if (EMBV){ if (gen && m.af) sub.push('Afiliada a ADECOPRIA'); if (m.ca) sub.push('Dio carta'); if (!t) sub.push('Sin inscritos en el SEP'); }
+  $('iSub').textContent = sub.join(' · ');
+  $('iKpis').classList.remove('hidden'); $('iSepBox').classList.toggle('hidden', !t); $('iToBase').classList.toggle('hidden', !t);
   const dg = agrupar(rows,'dep').sort((a,b)=>b.tot-a.tot);
   $('iDep').innerHTML = dg.map(o=>`<div><b>${esc(tcase(o.k))}</b><div>${fmt(o.c)} de ${fmt(o.tot)} certificados</div><div class="bar2"><span style="width:${(o.pct*100).toFixed(1)}%"></span></div></div>`).join('');
-  $('iKpis').innerHTML = `<div><b>${fmt(t)}</b><span>Inscritos</span></div><div style="--kc:var(--cert);--kv:var(--cert)"><b>${fmt(c)}</b><span>Certificados</span></div><div style="--kc:var(--pend);--kv:#b8730f"><b>${fmt(t-c)}</b><span>No certificados</span></div><div style="--kc:var(--sena)"><b>${pctTxt(t?c/t:0)}</b><span>% certificados</span></div>`;
+  $('iKpis').innerHTML = `<div><b>${fmt(t)}</b><span>Inscritos en el SEP</span></div><div style="--kc:var(--cert);--kv:var(--cert)"><b>${fmt(c)}</b><span>Certificados</span></div><div style="--kc:var(--pend);--kv:#b8730f"><b>${fmt(t-c)}</b><span>No certificados</span></div><div style="--kc:var(--sena)"><b>${t?pctTxt(c/t):'—'}</b><span>% certificados</span></div>`;
   const af = agrupar(rows,'af').sort((a,b)=>a.k.localeCompare(b.k,'es',{numeric:true}));
   $('iAF').innerHTML = af.map(o=>`<div><b>${o.k}</b> · ${MOD[o.k]||''}<div>${fmt(o.c)} de ${fmt(o.tot)} certificados</div><div class="bar2"><span style="width:${(o.pct*100).toFixed(1)}%"></span></div></div>`).join('');
   rows.sort((a,b)=>a.af.localeCompare(b.af,'es',{numeric:true}) || a.nom.localeCompare(b.nom,'es'));
   $('iPer').innerHTML = '<thead><tr><th>AF</th><th>Grupo</th><th>Cédula</th><th>Nombre</th><th>Municipio</th><th>Estado</th><th>Certificado</th></tr></thead><tbody>' + rows.map(x=>`<tr><td>${esc(x.af)}</td><td>${esc(x.g)}</td><td>${esc(x.doc)}</td><td>${esc(x.nom)}</td><td>${esc(tcase(x.mun))}</td><td><span class="pill ${esCert(x)?'c':'p'}">${esCert(x)?'Certificado':'No certificado'}</span></td><td>${filaCert(x)}</td></tr>`).join('') + '</tbody>';
   const IL=['AF','Grupo','Cédula','Nombre','Municipio','Estado','Certificado']; $('iPer').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=IL[i]));
+  const crmP = EMBV ? embFiltrados().filter(p => p.instT === nombre) : [], cc = cuentaCRM(crmP);
+  $('iCrmLine').classList.toggle('hidden', !EMBV || !t);
+  $('iCrmLine').innerHTML = EMBV && t ? `<span><b>${fmt(cc.lleg)}</b> llegaron por el CRM</span><span><b>${fmt(cc.gest)}</b> gestionados sin inscribirse</span><span><b>${fmt(cc.sing)}</b> sin gestionar</span><button type="button" class="btn-ghost" id="iCrmIr">Ver personas del CRM</button>` : '';
+  $('iCrmBox').classList.toggle('hidden', !EMBV);
+  if (EMBV) abrirCrmLista(crmP, nombre, false);
   const d = $('instDlg'); if (d.showModal) d.showModal(); else d.setAttribute('open','');
+  const b = d.querySelector('.idlg-body'); if (b) b.scrollTop = 0; d.scrollTop = 0;
 }
 const cerrarInst = () => { const d=$('instDlg'); if (d.close) d.close(); else d.removeAttribute('open'); };
 $('iClose').onclick = cerrarInst;
@@ -1316,6 +1610,22 @@ $('instDlg').addEventListener('click', e => { if (e.target === $('instDlg')) ret
   const p = e.target.closest('button[data-id]'); if (p) return abrirVisor(p.dataset.id, p.dataset.nom, p.dataset.af);
   const dl = e.target.closest('button[data-dl]'); if (dl) return descargar(dl.dataset.dl, dl); });
 $('iToBase').onclick = () => { cerrarInst(); $('fInst').value = INST_ACT; verVista('base'); render(); };
+$('instChips').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; INST_CHIP = b.dataset.k; renderInst(filtrados()); });
+$('crmHit').addEventListener('click', e => { if (e.target.closest('#crmHitBtn')) abrirBusquedaCrm($('qInst').value.trim()); });
+$('iCrmTabs').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; CRMV.tab = b.dataset.k; CRMV.n = 150; pintarCrm(); });
+$('iCrmQ').addEventListener('input', e => { CRMV.q = e.target.value; CRMV.n = 150; pintarCrm(); });
+$('iCrmMas').addEventListener('click', () => { CRMV.n += 300; pintarCrm(); });
+$('iCrmLine').addEventListener('click', e => { if (e.target.closest('#iCrmIr')) $('iCrmBox').scrollIntoView({behavior:'smooth', block:'start'}); });
+$('iCrmCsv').addEventListener('click', () => {
+  const L = crmLista(), q = v => { v = String(v ?? ''); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const tab = CRM_TABS.find(x => x[0] === CRMV.tab)[1];
+  const filas = [['Nombre','Identificación','Correo','Teléfono','Departamento','Ciudad','Institución','Estado','Detalle','Acciones']].concat(L.map(p => [p.nom, p.doc, p.mail, p.cel, p.dep, p.mun, p.instT, (CRM_EST[p.est] || [''])[0], [p.sub, p.por].filter(Boolean).join(': '),
+    p.acc.length ? p.acc.map(a => a.af + (a.s === 'v' ? ' certificó' : a.s === 'n' ? ' no conforme' : ' sin reporte al SEP')).join(', ') : (p.int.length ? 'Interés: ' + p.int.join(', ') : '')]));
+  const csv = '\ufeff' + filas.map(f => f.map(q).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = (CRMV.titulo.replace(/[^\wÁÉÍÓÚÑÜáéíóúñü ]+/g, '').trim().slice(0, 60) || 'personas') + ' - ' + tab + '.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
 
 // ---------- Base de datos ----------
 let PAGE = 1, PER = 50, SORT = {k:'af', d:1};

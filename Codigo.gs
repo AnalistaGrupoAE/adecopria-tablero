@@ -2,7 +2,7 @@
  * Tablero Afiliados PFCE 2026 - ADECOPRIA
  * API de datos para el tablero publicado en GitHub Pages.
  *
- * Lee la pestaña CERTIFICADOS AFILIADOS de este libro y devuelve los datos
+ * Lee las pestañas CERTIFICADOS AFILIADOS, PROYECTO GENERAL y EMBUDO CRM de este libro y devuelve los datos
  * solo si el usuario y la clave son correctos. La página de GitHub no
  * guarda ningún dato: todo se pide aquí después de iniciar sesión.
  *
@@ -13,6 +13,8 @@
 
 const HOJA_UNIVERSO = 'CERTIFICADOS AFILIADOS';
 const HOJA_GENERAL = 'PROYECTO GENERAL';
+// Personas que llegaron por EduXcale CRM (pestaña Instituciones del tablero)
+const HOJA_EMBUDO = 'EMBUDO CRM';
 
 // Las credenciales se leen de Propiedades del script (Configuración del
 // proyecto > Propiedades del script): TABLERO_USUARIO y TABLERO_CLAVE.
@@ -56,7 +58,7 @@ function doPost(e) {
   }
 
   const ss = SpreadsheetApp.getActive();
-  const nombreHoja = body.informe === 'general' ? HOJA_GENERAL : HOJA_UNIVERSO;
+  const nombreHoja = body.informe === 'general' ? HOJA_GENERAL : body.informe === 'embudo' ? HOJA_EMBUDO : HOJA_UNIVERSO;
   const sh = ss.getSheetByName(nombreHoja);
   if (!sh) return json_({ ok: false, error: 'No existe la pestaña ' + nombreHoja });
   const valores = sh.getDataRange().getDisplayValues();
@@ -66,7 +68,7 @@ function doPost(e) {
   return json_({
     ok: true,
     generado: Utilities.formatDate(new Date(), 'America/Bogota', 'yyyy-MM-dd HH:mm'),
-    informe: body.informe === 'general' ? 'general' : 'afiliados',
+    informe: body.informe === 'general' ? 'general' : body.informe === 'embudo' ? 'embudo' : 'afiliados',
     encabezados: encabezados,
     filas: filas
   });
