@@ -264,6 +264,7 @@
   .selbar .sa{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .selbar .lnk{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
   .zipbtn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-weight:600;cursor:pointer}
+  .zipbtn.alt{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
   .zipbtn svg{width:16px;height:16px} .zipbtn:disabled{opacity:.75;cursor:progress}
   #tPer .ck{width:42px;text-align:center} #tPer input[type=checkbox]{width:18px;height:18px;accent-color:var(--navy);cursor:pointer}
   #tPer tr.picked td{background:var(--tp)!important}
@@ -763,7 +764,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '23';
+const BUILD = '24';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
@@ -1214,38 +1215,42 @@ function renderPersonas(){
 }
 const SEL = new Map(); let ZIPPING = false;
 function pintarSel(rows){
-  rows = rows || personasVisibles(); const certs = rows.filter(x=>driveId(x.link)); const n = SEL.size;
-  $('selBar').innerHTML = n
-    ? `<div class="si"><b>${fmt(n)}</b> certificado${n===1?'':'s'} seleccionado${n===1?'':'s'}</div><div class="sa">
-        ${certs.length && certs.some(x=>!SEL.has(driveId(x.link))) ? `<button type="button" class="lnk" data-sel="all">Seleccionar los ${fmt(certs.length)} de esta búsqueda</button>` : ''}
-        <button type="button" class="lnk" data-sel="none">Quitar selección</button>
-        <button type="button" class="zipbtn" id="zipBtn" ${ZIPPING?'disabled':''}>${ICON_DL}<span>${ZIPPING||'Descargar seleccionados (.zip)'}</span></button></div>`
-    : `<div class="si muted">Marca las casillas para descargar varios certificados juntos en un archivo .zip.</div><div class="sa">${certs.length?`<button type="button" class="lnk" data-sel="all">Seleccionar los ${fmt(certs.length)} certificados de esta búsqueda</button>`:''}</div>`;
+  rows = rows || personasVisibles(); const certs = rows.filter(x=>driveId(x.link)); const n = SEL.size, N = certs.length;
+  const btn = (id, txt, cls) => `<button type="button" class="${cls}" id="${id}" ${ZIPPING?'disabled':''}>${ICON_DL}<span>${txt}</span></button>`;
+  $('selBar').innerHTML = ZIPPING
+    ? `<div class="si"><b>${esc(ZIPPING)}</b></div>`
+    : n
+    ? `<div class="si"><b>${fmt(n)}</b> certificado${n===1?'':'s'} seleccionado${n===1?'':'s'} · <button type="button" class="lnk" data-sel="none">Quitar selección</button></div><div class="sa">
+        ${N && N !== n ? btn('zipAll', `Descargar todos los de esta búsqueda (${fmt(N)}) .zip`, 'zipbtn alt') : ''}
+        ${btn('zipBtn', `Descargar seleccionados (${fmt(n)}) .zip`, 'zipbtn')}</div>`
+    : `<div class="si muted">Marca las casillas para descargar solo los certificados que elijas, o descarga todos los de esta búsqueda.</div><div class="sa">${N ? btn('zipAll', `Descargar todos los de esta búsqueda (${fmt(N)}) .zip`, 'zipbtn') : ''}</div>`;
 }
-$('selBar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.sel==='all'){ personasVisibles().forEach(x=>{ const id=driveId(x.link); if(id) SEL.set(id, x); }); renderPersonas(); }
-  else if (b.dataset.sel==='none'){ SEL.clear(); renderPersonas(); }
-  else if (b.id==='zipBtn') descargarZip(); });
+$('selBar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || ZIPPING) return;
+  if (b.dataset.sel==='none'){ SEL.clear(); renderPersonas(); }
+  else if (b.id==='zipBtn') descargarZip([...SEL.keys()]);
+  else if (b.id==='zipAll'){ const ids = personasVisibles().map(x=>driveId(x.link)).filter(Boolean);
+    if (ids.length > 150 && !confirmarZip(ids.length)) return; descargarZip(ids); } });
+function confirmarZip(n){ return window.confirm(`Vas a descargar ${n} certificados en un solo .zip. Puede tardar varios minutos. ¿Continuar?`); }
 $('tPer').addEventListener('change', e => { const c = e.target;
   if (c.id==='ckPage'){ const rows = personasVisibles().slice((PAGE-1)*PER, PAGE*PER); rows.forEach(x=>{ const id=driveId(x.link); if(!id) return; if(c.checked) SEL.set(id,x); else SEL.delete(id); }); renderPersonas(); return; }
   if (c.dataset.ck){ const id = c.dataset.ck; if (c.checked){ const x = DATA.find(r=>driveId(r.link)===id); SEL.set(id, x||{}); } else SEL.delete(id); c.closest('tr').classList.toggle('picked', c.checked); pintarSel(); const pg=$('ckPage'); if (pg){ const ids=[...$('tPer').querySelectorAll('input[data-ck]')].map(i=>i.dataset.ck); pg.checked = ids.length && ids.every(i=>SEL.has(i)); } } });
 let JSZIP_P = null;
 function cargarJSZip(){ return JSZIP_P || (JSZIP_P = new Promise((ok,ko)=>{ if (window.JSZip) return ok(window.JSZip); const sc = document.createElement('script'); sc.src = 'assets/jszip.min.js'; sc.onload = ()=>ok(window.JSZip); sc.onerror = ()=>{ JSZIP_P=null; ko(new Error('No se pudo cargar el compresor .zip')); }; document.head.appendChild(sc); })); }
-async function descargarZip(){
-  if (ZIPPING || !SEL.size) return; const ids = [...SEL.keys()];
+async function descargarZip(ids){
+  if (ZIPPING || !ids || !ids.length) return;
   try {
     const JSZip = await cargarJSZip(); const zip = new JSZip(), usados = new Set(), fallos = []; let hechos = 0;
-    const paso = () => { ZIPPING = `Preparando ${fmt(hechos)} de ${fmt(ids.length)}…`; const b = $('zipBtn'); if (b){ b.disabled = true; b.querySelector('span').textContent = ZIPPING; } };
+    const paso = () => { ZIPPING = `Preparando ${fmt(hechos)} de ${fmt(ids.length)} certificados…`; pintarSel(); };
     paso(); let next = 0;
     const worker = async () => { while (next < ids.length){ const id = ids[next++];
       try { const o = await traerPdf(id); let nm = (o.nombre || ('certificado_'+id+'.pdf')).replace(/[\/:*?"<>|]+/g,'_'); if (!/\.pdf$/i.test(nm)) nm += '.pdf';
         let base = nm, n = 2; while (usados.has(nm.toLowerCase())) nm = base.replace(/\.pdf$/i, ` (${n++}).pdf`); usados.add(nm.toLowerCase());
         zip.file(nm, o.blob); }
-      catch(err){ const x = SEL.get(id) || {}; fallos.push(`${x.nom||''} ${x.doc||''} ${x.af||''} — ${err.message}`); }
+      catch(err){ const x = SEL.get(id) || DATA.find(r=>driveId(r.link)===id) || {}; fallos.push(`${x.nom||''} ${x.doc||''} ${x.af||''} — ${err.message}`); }
       hechos++; paso(); } };
     await Promise.all([worker(), worker(), worker(), worker()]);
     if (fallos.length) zip.file('NO_DESCARGADOS.txt', 'Estos certificados no se pudieron descargar:\r\n' + fallos.join('\r\n'));
-    ZIPPING = 'Comprimiendo…'; paso(); ZIPPING = 'Comprimiendo…'; { const b=$('zipBtn'); if (b) b.querySelector('span').textContent = ZIPPING; }
+    ZIPPING = 'Armando el archivo .zip…'; pintarSel();
     const blob = await zip.generateAsync({type:'blob', compression:'STORE'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Certificados ADECOPRIA PFCE 2026 (${ids.length - fallos.length}).zip`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 60000);
     if (fallos.length) alertaVisor(`Se descargaron ${ids.length - fallos.length} certificados. ${fallos.length} no se pudieron traer; el .zip incluye la lista en NO_DESCARGADOS.txt.`);
