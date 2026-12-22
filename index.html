@@ -95,7 +95,7 @@
   /* modalidad */
   .modal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
   .mod{border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
-  .mod svg{width:100%;max-width:120px;height:auto;display:block;margin:0 auto}
+  .mod svg{width:120px;max-width:100%;height:auto;display:block;margin:0 auto}
   .mod .nm{font-weight:600;color:var(--navy);margin-top:6px}
   .mod .af{font-size:11.5px;color:var(--muted)}
   .mod .nums{font-size:12.5px;margin-top:4px;color:var(--ink)}
@@ -281,7 +281,9 @@
   .svc text{font-size:12px;fill:#5f6b7a}
   .svc text.xl{fill:#3b4656;font-weight:600}
   .svc text.yl{fill:#3b4656;font-size:12px}
-  .svc .gl{stroke:#eef1f5;stroke-width:1} .svc .ax{stroke:#cfd6e0;stroke-width:1}
+  .svc .gl{stroke:#e9edf3;stroke-width:1;shape-rendering:crispEdges} .svc .ax{stroke:#cfd6e0;stroke-width:1;shape-rendering:crispEdges}
+  .svc path,.svc circle,.dn path,.ring2 circle{shape-rendering:geometricPrecision}
+  .svc text{text-rendering:geometricPrecision}
   .svc .hv{fill:transparent} .svc .hv.on{fill:rgba(20,33,61,.05)}
   .sv{position:relative} .sv .dn-tip{min-width:200px} .dn-tip div{margin-top:2px}
   .dn-tip .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
@@ -800,7 +802,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '34';
+const BUILD = '35';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
@@ -899,25 +901,27 @@ function dibujarSvg(el){
   if (!S.horiz){
     const L = S.yTitle ? 58 : 46, Rr = S.line ? 46 : 12, T = 14, B = 28, pw = W-L-Rr, ph = H-T-B;
     const yMax = S.yMax || niceMax(Math.max(...tot)*1.08), steps = S.yMax===100 ? 10 : 5, Y = v => T + ph - v/yMax*ph;
-    for (let k=0;k<=steps;k++){ const v = yMax/steps*k, y = Y(v).toFixed(1); g += `<line x1="${L}" x2="${L+pw}" y1="${y}" y2="${y}" class="gl"/>` + tx(L-8, +y+4, S.yFmt ? S.yFmt(Math.round(v)) : fmt(Math.round(v))); }
+    for (let k=0;k<=steps;k++){ const v = yMax/steps*k, y = Math.round(Y(v))+.5; g += `<line x1="${L}" x2="${Math.round(L+pw)}" y1="${y}" y2="${y}" class="gl"/>` + tx(L-8, Math.round(y)+4, S.yFmt ? S.yFmt(Math.round(v)) : fmt(Math.round(v))); }
     if (S.line){ const Y2 = v => T + ph - v/110*ph; for (let k=0;k<=10;k++) g += tx(L+pw+8, (Y2(k*10)+4).toFixed(1), (k*10)+'%', 'start'); }
     if (S.yTitle) g += `<text transform="translate(14 ${T+ph/2}) rotate(-90)" text-anchor="middle">${S.yTitle}</text>`;
     const band = pw/n, bw = Math.min(S.maxBar||48, band*.62);
     S.labels.forEach((lab,i)=>{ const cx = L + band*i + band/2; let acc = 0; const segs = S.stacks.map(st=>({v:st.vals[i]||0, c:st.colors?st.colors[i]:st.color})).filter(z=>z.v>0);
-      segs.forEach((z,si)=>{ const y0 = Y(acc), y1 = Y(acc+z.v); acc += z.v; const top = si===segs.length-1;
-        g += top ? `<path d="${barPath(cx-bw/2, y1, bw, y0-y1, 6)}" fill="${z.c}"/>` : `<rect x="${(cx-bw/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${(y0-y1).toFixed(1)}" fill="${z.c}"/>`; });
+      const bx = Math.round(cx-bw/2), bW = Math.round(bw);
+      segs.forEach((z,si)=>{ const y0 = Math.round(Y(acc)), y1 = Math.round(Y(acc+z.v)); acc += z.v; const top = si===segs.length-1; if (y0-y1 <= 0) return;
+        g += top ? `<path d="${barPath(bx, y1, bW, y0-y1, 6)}" fill="${z.c}"/>` : `<rect x="${bx}" y="${y1}" width="${bW}" height="${y0-y1}" fill="${z.c}" shape-rendering="crispEdges"/>`; });
       g += tx(cx, T+ph+19, lab, 'middle', 'xl');
       hov += `<rect class="hv" data-i="${i}" x="${(L+band*i).toFixed(1)}" y="${T}" width="${band.toFixed(1)}" height="${ph}"/>`; });
-    g += `<line x1="${L}" x2="${L+pw}" y1="${T+ph}" y2="${T+ph}" class="ax"/>`;
+    g += `<line x1="${L}" x2="${Math.round(L+pw)}" y1="${Math.round(T+ph)+.5}" y2="${Math.round(T+ph)+.5}" class="ax"/>`;
     if (S.line){ const Y2 = v => T + ph - v/110*ph; const P = S.line.vals.map((v,i)=>[L+band*i+band/2, Y2(v)]);
       g += `<path d="${curvaMonotona(P)}" fill="none" stroke="${S.line.color}" stroke-width="2.5" stroke-linecap="round"/>` + P.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${S.line.color}" stroke="#fff" stroke-width="1.5"/>`).join(''); }
   } else {
     const B = 26, T = 6, maxCh = Math.max(14, Math.floor(Math.min(270, W*.36)/6.4)), L = Math.min(270, W*.36) + 10, Rr = 14, pw = W-L-Rr, ph = H-T-B;
     const xMax = niceMax(Math.max(...tot)*1.05), X = v => L + v/xMax*pw, band = ph/Math.max(n,1), bh = Math.min(S.maxBar||22, band*.66);
-    for (let k=0;k<=5;k++){ const v = xMax/5*k, x = X(v).toFixed(1); g += `<line x1="${x}" x2="${x}" y1="${T}" y2="${T+ph}" class="gl"/>` + tx(x, T+ph+17, fmt(Math.round(v)), 'middle'); }
+    for (let k=0;k<=5;k++){ const v = xMax/5*k, x = Math.round(X(v))+.5; g += `<line x1="${x}" x2="${x}" y1="${T}" y2="${Math.round(T+ph)}" class="gl"/>` + tx(x, T+ph+17, fmt(Math.round(v)), 'middle'); }
     S.labels.forEach((lab,i)=>{ const cy = T + band*i + band/2; let acc = 0; const segs = S.stacks.map(st=>({v:st.vals[i]||0, c:st.color})).filter(z=>z.v>0);
-      segs.forEach((z,si)=>{ const x0 = X(acc), x1 = X(acc+z.v); acc += z.v; const last = si===segs.length-1;
-        g += last ? `<path d="${barPath(x0, cy-bh/2, x1-x0, bh, 5, true)}" fill="${z.c}"/>` : `<rect x="${x0.toFixed(1)}" y="${(cy-bh/2).toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="${bh.toFixed(1)}" fill="${z.c}"/>`; });
+      const by = Math.round(cy-bh/2), bH = Math.round(bh);
+      segs.forEach((z,si)=>{ const x0 = Math.round(X(acc)), x1 = Math.round(X(acc+z.v)); acc += z.v; const last = si===segs.length-1; if (x1-x0 <= 0) return;
+        g += last ? `<path d="${barPath(x0, by, x1-x0, bH, 5, true)}" fill="${z.c}"/>` : `<rect x="${x0}" y="${by}" width="${x1-x0}" height="${bH}" fill="${z.c}" shape-rendering="crispEdges"/>`; });
       g += tx(L-10, cy+4, lab.length>maxCh ? lab.slice(0,maxCh-1)+'…' : lab, 'end', 'yl');
       hov += `<rect class="hv" data-i="${i}" x="0" y="${(T+band*i).toFixed(1)}" width="${W}" height="${band.toFixed(1)}"/>`; });
     g += `<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}" class="ax"/>`;
