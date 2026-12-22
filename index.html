@@ -625,9 +625,10 @@
   .flegend b{color:var(--ink)}
   .finst{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12.5px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
   .finst b{color:var(--navy);font-size:14px;font-variant-numeric:tabular-nums}
+  .finst .lbl{font-weight:700;color:var(--ink);margin-right:-8px}
   .howto{margin-top:10px;font-size:12.5px;color:var(--muted)}
   .howto summary{cursor:pointer;color:var(--navy);font-weight:600;width:max-content}
-  .howto dl{display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr);gap:6px 14px;margin:10px 0 0;max-width:980px}
+  .howto dl{display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr);gap:5px 16px;margin:10px 0 2px;max-width:900px}
   .howto dt{font-weight:700;color:var(--ink)} .howto dd{margin:0;line-height:1.45}
   .crm-wait{color:var(--muted);font-size:13px;padding:4px 0 2px}
   .crm-hit{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-2px 0 14px;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
@@ -797,7 +798,7 @@
       </div>
       <div class="crm-hit hidden" id="crmHit"></div>
       <div class="card crm-card hidden" id="crmCard">
-        <div class="head"><div><h2>Del CRM al certificado</h2><p class="sub" id="crmSub">Quiénes llegaron por EduXcale CRM y qué pasó con ellos, institución por institución.</p></div><div class="ichips" id="instChips" role="group" aria-label="Filtrar instituciones"></div></div>
+        <div class="head"><div><h2>Del CRM al certificado</h2><p class="sub" id="crmSub">Qué pasó con cada persona que llegó por EduXcale CRM, con corte al 21 de diciembre de 2026.</p></div><div class="ichips" id="instChips" role="group" aria-label="Filtrar instituciones"></div></div>
         <div class="crm-wait" id="crmWait">Cargando los datos del CRM…</div>
         <div id="crmBody" class="hidden">
           <div class="funnel" id="crmFunnel"></div>
@@ -805,13 +806,14 @@
           <div class="flegend" id="crmLegend"></div>
           <div class="finst" id="crmInst"></div>
           <details class="howto"><summary>Cómo se contó</summary><dl>
-            <dt>Llegaron</dt><dd>Toda persona que está en EduXcale CRM: quien se preinscribió, llegó por la pauta o por un evento, y los contactos de la base inicial de ADECOPRIA. Cada persona cuenta una vez aunque haya llegado varias veces.</dd>
-            <dt>Se inscribieron</dt><dd>Su ficha llegó a inscrita en el CRM, también si después salió del aula, o figura en el reporte al SEP.</dd>
-            <dt>Subidos al SEP y certificados</dt><dd>Salen del cargue del SEP, igual que en el resto del tablero: una fila por persona y acción de formación. Certificado es quien tiene el certificado del SEP.</dd>
-            <dt>Gestionados sin inscribirse</dt><dd>Alguien del equipo los contactó o los trabajó y no llegaron a inscribirse. En el detalle de cada institución se ve el motivo de la última gestión.</dd>
-            <dt>Sin gestionar</dt><dd>Nadie del equipo los trabajó. La mayoría son contactos de la base inicial de ADECOPRIA.</dd>
-            <dt>Institución</dt><dd>Si la persona está en el SEP, la misma del tablero. Si no, la organización con que se inscribió en el CRM (su NIT) o, sin NIT, el dominio de su correo institucional. Los correos personales no identifican institución.</dd>
-            <dt>Afiliadas y carta</dt><dd>Afiliadas: listado de afiliados de ADECOPRIA. Dieron carta: consolidado de instituciones.</dd>
+            <dt>Llegaron</dt><dd>Todas las personas en EduXcale CRM: preinscritos, pauta, eventos y base inicial de ADECOPRIA.</dd>
+            <dt>Se inscribieron</dt><dd>Quedaron inscritas en el CRM, aunque luego salieran del aula, o aparecen en el SEP.</dd>
+            <dt>Subidos y certificados</dt><dd>Del cargue del SEP: una fila por persona y acción de formación.</dd>
+            <dt>Gestionados sin inscribirse</dt><dd>El equipo los contactó o trabajó y no se inscribieron. El motivo está en el detalle de cada institución.</dd>
+            <dt>Sin gestionar</dt><dd>Nadie del equipo los trabajó. La mayoría vienen de la base inicial.</dd>
+            <dt>Barra de colores</dt><dd>Cuenta personas, una vez cada una. Las tarjetas del SEP cuentan inscripciones.</dd>
+            <dt>Institución</dt><dd>La del SEP. Si no está ahí, la del NIT o el dominio del correo que dio en el CRM.</dd>
+            <dt>Afiliadas y carta</dt><dd>Según el listado de afiliados de ADECOPRIA y el consolidado de instituciones.</dd>
           </dl></details>
         </div>
       </div>
@@ -992,7 +994,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '55';
+const BUILD = '56';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 if (location.search || (location.hash && !LLAVE_URL)) history.replaceState(null, '', location.pathname + (LLAVE_URL ? '#k=' + LLAVE_URL : ''));
@@ -1040,7 +1042,7 @@ function usarDatos(datos){
 }
 function calentarPdf(){ try { fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({...SESION, accion:'calentar'})}).catch(()=>{}); } catch(e){} }
 // ---------- Embudo del CRM (EduXcale): quién llegó, quién se inscribió, quién certificó y quién quedó sin gestionar ----------
-const CRM_CORTE = '21 de diciembre de 2026, revisado con EduXcale el 22 de diciembre';
+const CRM_CORTE = '21 de diciembre de 2026';
 let EMB = null, EMBV = null, EMB_CARGA = false, INSTM = new Map(), INST_CHIP = 'todas';
 const CRM0 = {lleg:0, ins:0, cert:0, nocert:0, gest:0, sing:0, base:0};
 const dgt = s => String(s ?? '').replace(/\D/g,'');
@@ -1150,15 +1152,17 @@ function pintarEmbudo(g, E, rows, q){
   const partes = [['Certificaron', c.cert, 'var(--cert)'], ['No certificaron', c.nocert, 'var(--pend)'], ['Gestionados sin inscribirse', c.gest, '#5a6b8c'], ['Sin gestionar', c.sing, '#b3261e']];
   $('crmBar').innerHTML = c.lleg ? partes.filter(p => p[1]).map(([t, v, col]) => { const f = v / c.lleg; return `<span style="flex:${v};background:${col}" title="${t}: ${fmt(v)} (${pctTxt(f)})">${f >= .07 ? pctTxt(f) : ''}</span>`; }).join('')
     : '<span style="flex:1;background:var(--line);color:var(--muted)">Nadie llegó por el CRM en esta selección</span>';
-  $('crmLegend').innerHTML = partes.map(([t, v, col]) => `<span><i style="background:${col}"></i>${t} <b>${fmt(v)}</b></span>`).join('') + '<span>Personas: quien hizo dos acciones cuenta una vez.</span>';
-  const conIns = g.filter(participo).length, conLleg = g.filter(o => o.lleg > 0).length;
+  $('crmLegend').innerHTML = partes.map(([t, v, col]) => `<span><i style="background:${col}"></i>${t} <b>${fmt(v)}</b></span>`).join('') + '<span>Cada persona cuenta una vez.</span>';
+  const conIns = g.filter(participo).length;
   const libre = !$('fAF').value && !$('fMod').value && !$('fDep').value && !$('fInst').value && !$('fEst').value && !q;
   const afT = [...INSTM.values()].filter(m => gen ? m.af : true).length, afP = g.filter(o => o.af && participo(o)).length;
   const caT = [...INSTM.values()].filter(m => m.ca).length, caP = g.filter(o => o.ca && participo(o)).length;
-  $('crmInst').innerHTML = `<span><b>${fmt(conIns)}</b> ${conIns === 1 ? 'institución' : 'instituciones'} con personas inscritas${conLleg > conIns ? `, de ${fmt(conLleg)} con al menos una persona que llegó` : ''}</span>` +
-    `<span><b>${fmt(afP)}</b>${libre ? ` de ${fmt(afT)}` : ''} afiliadas a ADECOPRIA participaron</span>` +
-    `<span><b>${fmt(caP)}</b>${libre ? ` de ${fmt(caT)}` : ''} que dieron carta participaron</span>`;
-  $('crmSub').textContent = `Quiénes llegaron por EduXcale CRM y qué pasó con ellos, institución por institución. Subidos y certificados salen del SEP. Corte del CRM: ${CRM_CORTE}.`;
+  const part = [];
+  if (gen) part.push(`<span><b>${fmt(conIns)}</b>${g.length > conIns ? ` de ${fmt(g.length)} instituciones` : (conIns === 1 ? ' institución' : ' instituciones')}</span>`);
+  part.push(`<span><b>${fmt(afP)}</b>${libre ? ` de ${fmt(afT)} afiliadas` : (afP === 1 ? ' afiliada' : ' afiliadas')}</span>`);
+  part.push(`<span><b>${fmt(caP)}</b>${libre ? ` de ${fmt(caT)}` : ''} que dieron carta</span>`);
+  $('crmInst').innerHTML = '<span class="lbl">Participaron</span>' + part.join('');
+  $('crmSub').textContent = `Qué pasó con cada persona que llegó por EduXcale CRM, con corte al ${CRM_CORTE}.`;
 }
 
 // ---------- Lista de personas del CRM (detalle de institución y búsqueda) ----------
