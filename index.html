@@ -22,6 +22,14 @@
     --t1:#e9f3ec; --t2:#d9ebdf; --t3:#e8f2ea; --t4:#f4f9f5; --th:#e8f5ec; --tp:#e1f1e6; --te:#bfd8c7; --tm:#bfe0c9}
   body.tg .band:not(.gen){background:linear-gradient(115deg,#0f3b2e,#1f7a5a)}
   *{box-sizing:border-box}
+  /* Barras de desplazamiento delgadas */
+  *{scrollbar-width:thin;scrollbar-color:rgba(20,33,61,.22) transparent}
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(20,33,61,.22);border-radius:999px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--navy)}
+  ::-webkit-scrollbar-button{display:none;width:0;height:0}
+  ::-webkit-scrollbar-corner{background:transparent}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;font-family:"Instrument Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
   .wrap{width:100%;max-width:1720px;margin:0 auto;padding-left:clamp(12px,2.6vw,36px);padding-right:clamp(12px,2.6vw,36px)}
@@ -512,7 +520,7 @@
     <div class="logos"><img class="fce" src="assets/fce.png" alt="Formación Continua Especializada, convocatoria DNSFT-0001-FCE-2026"><img class="aliados" src="assets/aliados.png?v=26" alt="ADECOPRIA y Advanced Education"></div>
     <div class="deck" id="deck" aria-hidden="true"><div class="tally" id="tally"></div></div>
     <div class="copy">
-      <h2><span class="w">Resultados de formación</span> <span class="w">y certificación SENA.</span></h2>
+      <h2><span class="w">Resultados de formación</span> <span class="w">y certificación.</span></h2>
     </div>
     <div class="foot"><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></div>
   </div>
@@ -764,7 +772,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '27';
+const BUILD = '28';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
