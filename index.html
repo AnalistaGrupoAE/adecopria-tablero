@@ -613,7 +613,7 @@
 </section>
 
 <div id="app" class="hidden">
-  <div class="rail l" aria-hidden="true"><i></i><span>FORMACIÓN CONTINUA ESPECIALIZADA · PFCE 2026</span><i></i></div><div class="rail r" aria-hidden="true"><i></i><span>CONVENIO CO1.PCCNTR.10056264 · ADECOPRIA</span><i></i></div>
+  <div class="rail l" aria-hidden="true"><i></i></div><div class="rail r" aria-hidden="true"><i></i></div>
   <div class="brand"><div class="wrap">
     <img class="fce" src="assets/fce.png?v=29" alt="Formación Continua Especializada">
     <img class="aliados" src="assets/aliados.png?v=30" alt="SENA, ADECOPRIA y Advanced Education">
@@ -866,7 +866,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '40';
+const BUILD = '41';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
