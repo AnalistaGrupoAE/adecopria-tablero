@@ -875,7 +875,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '44';
+const BUILD = '45';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
@@ -1335,6 +1335,17 @@ function renderPersonas(){
   $('tPer').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=COLS[i]?COLS[i][1]:''));
   $('per').onchange = e => { PER = +e.target.value; PAGE = 1; renderPersonas(); };
   pintarSel(rows);
+  precargarPagina(show);
+}
+// Trae en segundo plano los certificados de la página visible (2 a la vez), para que la vista previa abra al instante
+let PRE_Q = [], PRE_ON = 0;
+function precargarPagina(show){
+  PRE_Q = (show || []).map(x => driveId(x.link)).filter(id => id && !PDFS.has(id)).slice(0, 25);
+  for (let k = PRE_ON; k < 2; k++) sigPre();
+}
+function sigPre(){
+  if (!PRE_Q.length || !SESION || ZIPPING) return; const id = PRE_Q.shift(); if (PDFS.has(id)) return sigPre();
+  PRE_ON++; traerPdf(id).catch(()=>{}).finally(()=>{ PRE_ON--; setTimeout(sigPre, 150); });
 }
 const SEL = new Map(); let ZIPPING = false;
 function pintarSel(rows){

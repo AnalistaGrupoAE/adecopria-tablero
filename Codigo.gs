@@ -41,17 +41,12 @@ function doPost(e) {
     return json_({ ok: false, error: 'Usuario o clave incorrectos' });
   }
 
-  const ss = SpreadsheetApp.getActive();
   // Precalienta la lista de certificados permitidos (se llama al entrar al tablero)
-  if (body.accion === 'calentar') { idsPermitidos_(ss); return json_({ ok: true }); }
-  const nombreHoja = body.informe === 'general' ? HOJA_GENERAL : HOJA_UNIVERSO;
-  const sh = ss.getSheetByName(nombreHoja);
-  if (!sh) return json_({ ok: false, error: 'No existe la pestaña ' + nombreHoja });
-
+  if (body.accion === 'calentar') { idsPermitidos_(); return json_({ ok: true }); }
   // Certificado en PDF: solo se entregan archivos que estén en la columna LINK DRIVE de la hoja
   if (body.accion === 'pdf') {
     const id = String(body.id || '').replace(/[^\w-]/g, '');
-    if (!id || idsPermitidos_(ss).indexOf('|' + id + '|') < 0) return json_({ ok: false, error: 'Certificado no encontrado en la hoja' });
+    if (!id || idsPermitidos_().indexOf('|' + id + '|') < 0) return json_({ ok: false, error: 'Certificado no encontrado en la hoja' });
     try {
       const blob = DriveApp.getFileById(id).getBlob();
       return json_({ ok: true, nombre: blob.getName(), b64: Utilities.base64Encode(blob.getBytes()) });
@@ -60,6 +55,10 @@ function doPost(e) {
     }
   }
 
+  const ss = SpreadsheetApp.getActive();
+  const nombreHoja = body.informe === 'general' ? HOJA_GENERAL : HOJA_UNIVERSO;
+  const sh = ss.getSheetByName(nombreHoja);
+  if (!sh) return json_({ ok: false, error: 'No existe la pestaña ' + nombreHoja });
   const valores = sh.getDataRange().getDisplayValues();
   const encabezados = valores.shift();
   const filas = valores.filter(r => r.some(v => v !== ''));
@@ -88,10 +87,11 @@ function autorizarDrive() { DriveApp.getRootFolder(); }
 
 // Lista de IDs de Drive que aparecen en la columna LINK DRIVE de las dos pestañas.
 // Se guarda 6 horas en caché para que cada certificado se entregue rápido.
-function idsPermitidos_(ss) {
+function idsPermitidos_() {
   const cache = CacheService.getScriptCache();
   const enCache = cache.get('ids_pdf');
   if (enCache) return enCache;
+  const ss = SpreadsheetApp.getActive();
   const ids = [];
   [HOJA_UNIVERSO, HOJA_GENERAL].forEach(n => {
     const h = ss.getSheetByName(n); if (!h) return;
