@@ -764,7 +764,7 @@
     </section>
   </main>
 
-  <footer class="foot"><div class="wrap"><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><div class="src">Informe de Grupo AE para ADECOPRIA · Convenio CO1.PCCNTR.10056264 · Fuente: cargue SEP y certificados SEP</div><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></div></footer>
+  <footer class="foot"><div class="wrap"><img class="hash" src="assets/formacion-continua.png" alt="#FormaciónContinua"><div class="src">Informe de Grupo AE para ADECOPRIA · Convenio CO1.PCCNTR.10056264 · Fuente: SEP SENA y EduXcale CRM</div><img class="anos" src="assets/25-anos.png" alt="Más de 25 años"></div></footer>
 
 
   <dialog id="instDlg" aria-label="Detalle de la institución">
@@ -881,7 +881,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '50';
+const BUILD = '51';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
