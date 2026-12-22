@@ -197,6 +197,7 @@
   .pager button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
   .pager button:disabled{opacity:.4;cursor:default}
   .pager select{border:1px solid var(--line);border-radius:8px;height:34px;padding:0 8px}
+  .pager .perl{display:flex;align-items:center;gap:6px;margin-right:6px;color:var(--muted)} .pager .perl select{font-weight:600;color:var(--navy);cursor:pointer}
 
   .pbar{height:8px;border-radius:4px;background:var(--pend-soft);overflow:hidden;margin-bottom:3px}
   .pbar span{display:block;height:100%;background:linear-gradient(90deg,var(--cert),var(--sena));border-radius:4px}
@@ -881,7 +882,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '51';
+const BUILD = '52';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 const COL = {cert:'#1f7a5a', pend:'#e9a23b', navy:'#032b7a', sena:'#39a935', blue:'#0048a8'};
@@ -1326,18 +1327,19 @@ function personasVisibles(){
 }
 function renderPersonas(){
   const rows = personasVisibles(), q = $('q').value.trim();
-  const pages = Math.max(1, Math.ceil(rows.length/PER)); if (PAGE > pages) PAGE = pages;
-  const show = rows.slice((PAGE-1)*PER, PAGE*PER);
+  const per = PER || Math.max(rows.length, 1);
+  const pages = Math.max(1, Math.ceil(rows.length/per)); if (PAGE > pages) PAGE = pages;
+  const show = rows.slice((PAGE-1)*per, PAGE*per);
   const pageIds = show.map(x=>driveId(x.link)).filter(Boolean), allOn = pageIds.length && pageIds.every(id=>SEL.has(id));
   $('tPer').innerHTML = '<thead><tr>' + COLS.map(([k,t],ci)=>ci===0?`<th class="ck"><input type="checkbox" id="ckPage" ${allOn?'checked':''} ${pageIds.length?'':'disabled'} title="Seleccionar los certificados de esta página" aria-label="Seleccionar los certificados de esta página"></th>`:k?`<th class="sort ${SORT.k===k?(SORT.d>0?'asc':'desc'):''}" data-k="${k}">${t}</th>`:`<th>${t}</th>`).join('') + '</tr></thead><tbody>' +
     show.map(x => { const id = driveId(x.link); return `<tr class="${id&&SEL.has(id)?'picked':''}"><td class="ck">${id?`<input type="checkbox" data-ck="${id}" ${SEL.has(id)?'checked':''} aria-label="Seleccionar certificado de ${esc(x.nom)}">`:'<span class="muted">—</span>'}</td><td>${esc(x.af)}</td><td>${esc(x.mod)}</td><td>${esc(x.g)}</td><td>${hl(x.doc,q)}</td><td>${hl(x.nom,q)}</td><td>${hl(x.mail,q)}</td><td>${hl(x.inst,q)}</td><td>${hl(tcase(x.mun),q)}</td>
       <td><span class="pill ${esCert(x)?'c':'p'}">${esCert(x)?'Certificado':'No certificado'}</span></td><td>${filaCert(x)}</td></tr>`; }).join('') + '</tbody>' +
     (rows.length ? '' : `<tfoot><tr><td colspan="11" class="muted" style="padding:24px">No hay participantes con esa búsqueda.</td></tr></tfoot>`);
-  const from = rows.length ? (PAGE-1)*PER+1 : 0, to = Math.min(PAGE*PER, rows.length);
+  const from = rows.length ? (PAGE-1)*per+1 : 0, to = Math.min(PAGE*per, rows.length);
   const nums = []; for (let i=Math.max(1,PAGE-2); i<=Math.min(pages,PAGE+2); i++) nums.push(i);
   $('pager').innerHTML = `<div>Mostrando <b>${fmt(from)}–${fmt(to)}</b> de <b>${fmt(rows.length)}</b> participantes</div>
-    <div class="pg"><select id="per" aria-label="Filas por página">${[25,50,100,200].map(n=>`<option ${n===PER?'selected':''}>${n}</option>`).join('')}</select>
-    <button type="button" data-p="${PAGE-1}" ${PAGE<=1?'disabled':''} aria-label="Anterior">‹</button>${nums.map(n=>`<button type="button" data-p="${n}" class="${n===PAGE?'on':''}">${n}</button>`).join('')}<button type="button" data-p="${PAGE+1}" ${PAGE>=pages?'disabled':''} aria-label="Siguiente">›</button></div>`;
+    <div class="pg"><label class="perl">Ver <select id="per" aria-label="Filas por página">${[25,50,100,200,0].map(n=>`<option value="${n}" ${n===PER?'selected':''}>${n?n:'Todos'}</option>`).join('')}</select></label>${pages>1?`
+    <button type="button" data-p="${PAGE-1}" ${PAGE<=1?'disabled':''} aria-label="Anterior">‹</button>${nums.map(n=>`<button type="button" data-p="${n}" class="${n===PAGE?'on':''}">${n}</button>`).join('')}<button type="button" data-p="${PAGE+1}" ${PAGE>=pages?'disabled':''} aria-label="Siguiente">›</button>`:''}</div>`;
   $('tPer').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=COLS[i]?COLS[i][1]:''));
   $('per').onchange = e => { PER = +e.target.value; PAGE = 1; renderPersonas(); };
   pintarSel(rows);
@@ -1372,7 +1374,7 @@ $('selBar').addEventListener('click', e => { const b = e.target.closest('button'
     if (ids.length > 150 && !confirmarZip(ids.length)) return; descargarZip(ids); } });
 function confirmarZip(n){ return window.confirm(`Vas a descargar ${n} certificados en un solo .zip. Puede tardar varios minutos. ¿Continuar?`); }
 $('tPer').addEventListener('change', e => { const c = e.target;
-  if (c.id==='ckPage'){ const rows = personasVisibles().slice((PAGE-1)*PER, PAGE*PER); rows.forEach(x=>{ const id=driveId(x.link); if(!id) return; if(c.checked) SEL.set(id,x); else SEL.delete(id); }); renderPersonas(); return; }
+  if (c.id==='ckPage'){ const per = PER || 1e9, rows = personasVisibles().slice((PAGE-1)*per, PAGE*per); rows.forEach(x=>{ const id=driveId(x.link); if(!id) return; if(c.checked) SEL.set(id,x); else SEL.delete(id); }); renderPersonas(); return; }
   if (c.dataset.ck){ const id = c.dataset.ck; if (c.checked){ const x = DATA.find(r=>driveId(r.link)===id); SEL.set(id, x||{}); } else SEL.delete(id); c.closest('tr').classList.toggle('picked', c.checked); pintarSel(); const pg=$('ckPage'); if (pg){ const ids=[...$('tPer').querySelectorAll('input[data-ck]')].map(i=>i.dataset.ck); pg.checked = ids.length && ids.every(i=>SEL.has(i)); } } });
 let JSZIP_P = null;
 function cargarJSZip(){ return JSZIP_P || (JSZIP_P = new Promise((ok,ko)=>{ if (window.JSZip) return ok(window.JSZip); const sc = document.createElement('script'); sc.src = 'assets/jszip.min.js'; sc.onload = ()=>ok(window.JSZip); sc.onerror = ()=>{ JSZIP_P=null; ko(new Error('No se pudo cargar el compresor .zip')); }; document.head.appendChild(sc); })); }
