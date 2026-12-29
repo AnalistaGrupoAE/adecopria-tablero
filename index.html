@@ -1090,7 +1090,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '63';
+const BUILD = '64';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 if (location.search || (location.hash && !LLAVE_URL)) history.replaceState(null, '', location.pathname + (LLAVE_URL ? '#k=' + LLAVE_URL : ''));
@@ -1112,14 +1112,87 @@ if (window.Chart) {
 $('logout').onclick = () => { DATA = []; SESION = null; EMB = null; EMBV = null; INSTM = new Map(); INST_CHIP = 'todas'; SOLO_PART = false; Object.values(charts).forEach(c=>c.destroy()); charts = {}; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); window._flowStart(); window.scrollTo(0,0); };
 
 let INFORME = 'general'; const INFORMES = {};
+// ---------- Las 58 IE afiliadas (IE revisadas, 29 de diciembre de 2026) ----------
+const IE_LISTA = [
+  ["800136782", "INSTITUCIÓN EDUCATIVA DE FORMACIÓN PARA LA VIDA - CEVIDA"],
+  ["860019021", "COLEGIO BILINGÜE ASPAEN GIMNASIO LOS ALCÁZARES"],
+  ["890936732", "GUARDERÍA PREESCOLAR CASCANUECES"],
+  ["890900842", "COLEGIO COMFENALCO ANTIOQUIA"],
+  ["811038236", "CENTRO EDUCATIVO HOLA NIÑOS"],
+  ["900236493", "CENTRO EDUCATIVO INTEGRAL BUCARELLY"],
+  ["800183767", "CENTRO PSICOTÉCNICO COLEGIO FONTÁN S.A.S."],
+  ["890901933", "COLEGIO ADVENTISTA ICOLVEN (INSTITUTO COLOMBO VENEZOLANO)"],
+  ["901337408", "COLEGIO ANTARES INTELIGENCIAS MULTIPLES"],
+  ["890911450", "COLEGIO CAMPESTRE LA COLINA"],
+  ["811033272", "GÉNESIS CENTRO INFANTIL DE EDUCACIÓN INTEGRAL"],
+  ["890928735", "COLEGIO JOSE MARIA BERRIO"],
+  ["800085711", "COLEGIO LONDRES"],
+  ["901706438", "COLEGIO MUSICAL LAS COMETAS SAS"],
+  ["811002787", "COLEGIO SAGRADO CORAZÓN MONTEMAYOR"],
+  ["860009468", "COLEGIO TERESIANO DE ENVIGADO / COLEGIO TERESIANO NUESTRA SEÑORA DE LA CANDELARIA"],
+  ["890901130", "COLEGIO SAN JOSÉ DE LA SALLE"],
+  ["890901130", "COLEGIO LA SALLE DE ENVIGADO"],
+  ["900803171", "CENTRO EDUCACIONAL CONQUISTADORES"],
+  ["890982518", "COLEGIO COOPERATIVO SIMON BOLIVAR"],
+  ["800055169", "COLEGIO COOPERATIVO SAN ANTONIO DE PRADO"],
+  ["811007767", "COLEGIO PINARES ALTOVERDE"],
+  ["800170807", "COLEGIO MONTEFAURA"],
+  ["890906574", "DEUTSCHE SCHULE MEDELLÍN / COLEGIO ALEMÁN MEDELLÍN"],
+  ["890902829", "THE COLUMBUS SCHOOL"],
+  ["800250016", "COLEGIO CUMBRES"],
+  ["890916768", "COLEGIO MONTESSORI MEDELLÍN / ORIENTE"],
+  ["800106740", "COLEGIO ALCARAVANES"],
+  ["890982209", "COLEGIO BENEDICTINO DE SANTA MARÍA"],
+  ["890900938", "COLEGIO COLOMBO BRITÁNICO"],
+  ["890984760", "COLEGIO EL TRIANGULO"],
+  ["890901195", "INSTITUTO JORGE ROBLEDO"],
+  ["800084408", "COLEGIO SAN JOSE DE LAS VEGAS"],
+  ["800132248", "I.E NATASHA Y MICHAEL D"],
+  ["800254249", "COLEGIO MANO AMIGA BELLO"],
+  ["890985730", "COLEGIO MARYMOUNT"],
+  ["860007390", "COLEGIO PANAMERICANO COLOMBO SUECO"],
+  ["901442182", "CONEXIONES EDUCATIVAS SAS"],
+  ["900673949", "INSTITUCIÓN DE EDUCACIÓN PARA EL TRABAJO Y EL DESARROLLO HUMANO FUNDACIÓN AVANCEMOS SERVICIOS INTEGRALES"],
+  ["811013335", "COLEGIO TERCER MILENIO"],
+  ["800009090", "COLEGIO BÁSICO CAMINO DE PAZ"],
+  ["890981239", "INSTITUTO MUSICAL DIEGO ECHAVARRÍA"],
+  ["890895568", "INSTITUTO PARROQUIAL NUESTRA SEÑORA DE LA PRESENTACION"],
+  ["890981556", "CENTRO EDUCATIVO CAMPESTRE COLOMBO ITALIANO"],
+  ["800014656", "INSTITUTO UNIBÁN"],
+  ["900623460", "LICEO BILINGÜE MENDEL SAS"],
+  ["901562568", "LICEO FREIRE SAS"],
+  ["900337028", "LICEO TALLER SAN MIGUEL"],
+  ["900620017", "LYCEE FRANCAIS MEDELLIN"],
+  ["32510136", "INSTITUTO PEDAGOGICO CLARET"],
+  ["901253850", "COLEGIATURA"],
+  ["901155508", "COLEGIO GIMNASIO VERMONT MEDELLIN"],
+  ["811016793", "SER EDUCAMOS EN LA FELICIDAD"],
+  ["800251720", "COLEGIO CAMPESTRE HORIZONTES"],
+  ["901421752", "THE FARM COUNTRY SCHOOL"],
+  ["890902916", "COLEGIO THEODORO HERTZL"],
+  ["890902922", "COLEGIO DE LA UNIVERSIDAD PONTIFICIA BOLIVARIANA"],
+  ["890942272", "COLEGIO CAMPESTRE MANZANARES"],
+];
+// NIT con que llegan en el SEP o el CRM -> NIT de la lista (Aspaen, Bucarelly, Theodoro Hertzl)
+const IE_ALIAS = {'900656960':'860019021', '901535515':'900236493', '860001022':'890902916'};
+// La Salle tiene dos colegios con un solo NIT: se distinguen por el nombre
+function ieDe(nit, nombre){
+  let n = String(nit ?? '').split('-')[0].replace(/\D/g,'').slice(0, 9); n = IE_ALIAS[n] || n;
+  const c = IE_LISTA.filter(x => x[0] === n);
+  if (c.length < 2) return c[0] || null;
+  return c.find(x => /ENVIGADO/i.test(x[1]) === !/JOS[EÉ]/i.test(String(nombre || ''))) || c[0];
+}
+
 function parseDatos(res){
   const h = res.encabezados.map(x => x.trim().toUpperCase());
   const ix = (...ns) => { for (const n of ns){ const i = h.indexOf(n); if (i>=0) return i; } return -1; };
   const col = {af:ix('NUMERO AF'), acc:ix('ACCION DE FORMACION'), g:ix('GRUPO'), doc:ix('NÚMERO IDENTIFICACIÓN'), nom:ix('NOMBRE COMPLETO'),
     mail:ix('CORREO CRM'), inst:ix('INSTITUCIÓN AFILIADA','INSTITUCIÓN'), nit:ix('NIT INSTITUCIÓN'), est:ix('ESTADO'), link:ix('LINK DRIVE'), dep:ix('DEPARTAMENTO'), mun:ix('MUNICIPIO'), afil:ix('AFILIADO'), como:ix('CÓMO SE IDENTIFICÓ')};
-  return res.filas.map(r => ({af:r[col.af], acc:r[col.acc], g:r[col.g], doc:r[col.doc], nom:r[col.nom], mail:r[col.mail],
+  const filas = res.filas.map(r => ({af:r[col.af], acc:r[col.acc], g:r[col.g], doc:r[col.doc], nom:r[col.nom], mail:r[col.mail],
     inst:r[col.inst]||'SIN DATO', nit:r[col.nit], est:(r[col.est]||'').toUpperCase(), link:col.link>=0?r[col.link]:'', mod:MOD[r[col.af]]||'',
     dep:col.dep>=0?(r[col.dep]||'SIN DATO'):'SIN DATO', mun:col.mun>=0?(r[col.mun]||'SIN DATO'):'SIN DATO', afil: col.afil>=0 ? (r[col.afil]==='SI') : true, como: col.como>=0 ? (r[col.como]||'') : ''}));
+  filas.forEach(x => { const e = ieDe(x.nit, x.inst); x.afil = !!e; if (e){ x.nit = e[0]; x.inst = e[1]; } });
+  return res.informe === 'general' ? filas : filas.filter(x => x.afil);
 }
 function usarDatos(datos){
   DATA = datos;
@@ -1187,10 +1260,17 @@ function mapEmbudo(){
       else if (p.af && n && byNit.has(n)) k = byNit.get(n);
       else if (dm && byDom.has(dm)) k = byDom.get(dm);
       else if (p.af) k = p.in; }
+    const e = p.af || !gen ? ieDe(p.nit, p.in) : null;
+    if (!(d && byDoc.has(d))){ if (e) k = e[1]; else if (!gen) k = ''; }
+    else if (!gen && !IE_LISTA.some(x => x[1] === k)) k = '';
     if (k){ const m = meta(k); if (!m.sep && p.af) m.af = true; if (p.ca) m.ca = true; if (!m.nit && p.nit && p.t === 'NIT') m.nit = p.nit;
       if (!m.dep && p.idep && (p.t === 'NIT' || p.t === 'DOMINIO')) m.dep = p.idep; if (!m.sep && !m.rec && p.rec){ m.rec = p.rec; m.dom = p.dom; } }
     return {...p, instT:k};
   });
+  // Las afiliadas son exactamente las 58 de la lista, tengan o no inscritos
+  IE_LISTA.forEach(([nit, nombre]) => { const m = meta(nombre); m.nit = nit; m.af = true; });
+  const enLista = new Set(IE_LISTA.map(x => x[1]));
+  [...M.keys()].forEach(k => { if (!enLista.has(k)){ if (gen) M.get(k).af = false; else M.delete(k); } });
   // Las 8 IE que entregaron carta de concertación (IE revisadas, 29 de diciembre de 2026). Manda esta lista sobre la columna DIO CARTA.
   // Theodoro Hertzl (890902916) aparece también con el NIT 860001022.
   const CARTAS = new Set(['890982209','890985730','890916768','890900938','890902916','890906574','890902829','800084408']);
