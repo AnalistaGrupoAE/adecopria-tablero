@@ -1090,7 +1090,7 @@ $('loginForm').addEventListener('submit', async ev => {
 });
 
 const MOD = {AF1:'Virtual',AF2:'Virtual',AF3:'Presencial',AF4:'Presencial',AF5:'Presencial',AF6:'Presencial',AF7:'Híbrida'};
-const BUILD = '64';
+const BUILD = '65';
 // Si el navegador abrió una copia vieja de la página, se recarga sola con la versión publicada
 (async () => { try { const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text(); const m = t.match(/const BUILD = '(\d+)'/); if (m && m[1] !== BUILD && !sessionStorage.getItem('rl'+m[1])) { sessionStorage.setItem('rl'+m[1],'1'); location.replace(location.pathname + '?v=' + m[1] + location.hash); } } catch(e){} })();
 if (location.search || (location.hash && !LLAVE_URL)) history.replaceState(null, '', location.pathname + (LLAVE_URL ? '#k=' + LLAVE_URL : ''));
@@ -1130,8 +1130,8 @@ const IE_LISTA = [
   ["901706438", "COLEGIO MUSICAL LAS COMETAS SAS"],
   ["811002787", "COLEGIO SAGRADO CORAZÓN MONTEMAYOR"],
   ["860009468", "COLEGIO TERESIANO DE ENVIGADO / COLEGIO TERESIANO NUESTRA SEÑORA DE LA CANDELARIA"],
-  ["890901130", "COLEGIO SAN JOSÉ DE LA SALLE"],
-  ["890901130", "COLEGIO LA SALLE DE ENVIGADO"],
+  ["890901130", "COLEGIOS LA SALLE (SAN JOSÉ Y ENVIGADO)"],
+  ["901535515", "BUCARELLI - EDUFORMARTE S.A.S."],
   ["900803171", "CENTRO EDUCACIONAL CONQUISTADORES"],
   ["890982518", "COLEGIO COOPERATIVO SIMON BOLIVAR"],
   ["800055169", "COLEGIO COOPERATIVO SAN ANTONIO DE PRADO"],
@@ -1173,9 +1173,9 @@ const IE_LISTA = [
   ["890902922", "COLEGIO DE LA UNIVERSIDAD PONTIFICIA BOLIVARIANA"],
   ["890942272", "COLEGIO CAMPESTRE MANZANARES"],
 ];
-// NIT con que llegan en el SEP o el CRM -> NIT de la lista (Aspaen, Bucarelly, Theodoro Hertzl)
-const IE_ALIAS = {'900656960':'860019021', '901535515':'900236493', '860001022':'890902916'};
-// La Salle tiene dos colegios con un solo NIT: se distinguen por el nombre
+// NIT con que llegan en el SEP o el CRM -> NIT de la lista (Aspaen, Theodoro Hertzl)
+const IE_ALIAS = {'900656960':'860019021', '860001022':'890902916'};
+// El conteo es por NIT: La Salle (dos colegios, un NIT) va una vez y Bucarelly (dos NIT) dos veces
 function ieDe(nit, nombre){
   let n = String(nit ?? '').split('-')[0].replace(/\D/g,'').slice(0, 9); n = IE_ALIAS[n] || n;
   const c = IE_LISTA.filter(x => x[0] === n);
