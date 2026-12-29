@@ -1191,11 +1191,11 @@ function mapEmbudo(){
       if (!m.dep && p.idep && (p.t === 'NIT' || p.t === 'DOMINIO')) m.dep = p.idep; if (!m.sep && !m.rec && p.rec){ m.rec = p.rec; m.dom = p.dom; } }
     return {...p, instT:k};
   });
-  if (!gen){ // Colegio Theodoro Herzl dio la carta con el NIT 860001022 (así está también en el SEP); la afiliada es Colegio Theodoro Hertzl, NIT 890902916
-    const ALIAS = {'860001022': '890902916'}, n9 = x => dgt(x).slice(0, 9);
-    const cartas = new Set(EMB.filter(p => p.ca && p.nit).map(p => ALIAS[n9(p.nit)] || n9(p.nit)));
-    M.forEach(m => { if (!m.ca && m.nit && cartas.has(n9(m.nit))) m.ca = true; });
-  }
+  // Las 8 IE que entregaron carta de concertación (IE revisadas, 29 de diciembre de 2026). Manda esta lista sobre la columna DIO CARTA.
+  // Theodoro Hertzl (890902916) aparece también con el NIT 860001022.
+  const CARTAS = new Set(['890982209','890985730','890916768','890900938','890902916','890906574','890902829','800084408']);
+  const ALIAS = {'860001022': '890902916'}, n9 = x => dgt(x).slice(0, 9);
+  M.forEach(m => { const n = n9(m.nit); m.ca = CARTAS.has(ALIAS[n] || n); });
   INSTM = M;
 }
 async function cargarEmbudo(){
